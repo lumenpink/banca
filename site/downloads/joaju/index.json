@@ -4,9 +4,32 @@
   "description": "Compilador vetorial de diagramas, tabelas e heredogramas",
   "repo": "https://gambi.2lp.in/lumen/joaju",
   "stable_latest": "",
-  "nightly_latest": "0.2.0-dev.254+20261128.ee1cba3",
+  "nightly_latest": "0.2.0-dev.254+20261128.1b5149c",
   "stables": [],
   "nightlies": [
+    {
+      "version": "0.2.0-dev.254+20261128.1b5149c",
+      "date": "2026-11-28",
+      "sha256": "b41dac5a9b040956af2fdbdada7603bf4736e597776b351eea763ba337fa6713",
+      "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.254+20261128.1b5149c-linux-amd64.tar.gz",
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.254+20261128.1b5149c-linux-amd64.tar.gz",
+          "binary_url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.254+20261128.1b5149c-linux-amd64.tar.gz",
+          "sha256": "b41dac5a9b040956af2fdbdada7603bf4736e597776b351eea763ba337fa6713"
+        },
+        "linux-arm64": {
+          "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.254+20261128.1b5149c-linux-arm64.tar.gz",
+          "binary_url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.254+20261128.1b5149c-linux-arm64.tar.gz",
+          "sha256": "631b1eda2bdabc1dc6f6583c7abefa408b17de8c13c9457fbe9f28a8c5a07dc9"
+        },
+        "windows-x86_64": {
+          "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.254+20261128.1b5149c-windows-amd64.zip",
+          "binary_url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.254+20261128.1b5149c-windows-amd64.zip",
+          "sha256": "902303627917454501f577885de0b97dc10f256dcac4f7f3bf77ec0236a57758"
+        }
+      }
+    },
     {
       "version": "0.2.0-dev.254+20261128.ee1cba3",
       "date": "2026-11-28",
@@ -211,29 +234,6 @@
           "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.140+20261122.bcc7115-windows-amd64.zip",
           "binary_url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.140+20261122.bcc7115-windows-amd64.zip",
           "sha256": "1a597d73921be541b97d96cb2778c4a4b411b1441dfb0194235083199752815a"
-        }
-      }
-    },
-    {
-      "version": "0.2.0-dev.140+20261122.03a3b97",
-      "date": "2026-11-22",
-      "sha256": "f1e0204fe1cdc97455e7a922f29f80fe7ffcc9d0b40f78ce91acb80b1ec310d8",
-      "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.140+20261122.03a3b97-linux-amd64.tar.gz",
-      "artifacts": {
-        "linux-amd64": {
-          "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.140+20261122.03a3b97-linux-amd64.tar.gz",
-          "binary_url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.140+20261122.03a3b97-linux-amd64.tar.gz",
-          "sha256": "f1e0204fe1cdc97455e7a922f29f80fe7ffcc9d0b40f78ce91acb80b1ec310d8"
-        },
-        "linux-arm64": {
-          "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.140+20261122.03a3b97-linux-arm64.tar.gz",
-          "binary_url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.140+20261122.03a3b97-linux-arm64.tar.gz",
-          "sha256": "a1effda6ac57967e2895bf23beb320648b92ae25678ec438ef75338915515d1b"
-        },
-        "windows-x86_64": {
-          "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.140+20261122.03a3b97-windows-amd64.zip",
-          "binary_url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.140+20261122.03a3b97-windows-amd64.zip",
-          "sha256": "c158cf90c8759b7e55395355c9c43e186dfb51ba3e12a0409b90c5f181bd345c"
         }
       }
     }
