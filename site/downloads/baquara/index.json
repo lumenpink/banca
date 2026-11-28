@@ -4,9 +4,32 @@
   "description": "Plataforma de gestão de conhecimento e biblioteca",
   "repo": "https://gambi.2lp.in/lumen/baquara",
   "stable_latest": "",
-  "nightly_latest": "0.1.0-dev.21+20261024.4f708b3",
+  "nightly_latest": "0.1.0-dev.21+20261128.4f708b3",
   "stables": [],
   "nightlies": [
+    {
+      "version": "0.1.0-dev.21+20261128.4f708b3",
+      "date": "2026-11-28",
+      "sha256": "f14c4785724d620f3aa612f02f1a4aa0fb019ab99e3401350da05dd6f9182b4c",
+      "url": "https://bucket.2lp.in/downloads/baquara/nightly/baquara-0.1.0-dev.21+20261128.4f708b3-linux-amd64.tar.gz",
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://bucket.2lp.in/downloads/baquara/nightly/baquara-0.1.0-dev.21+20261128.4f708b3-linux-amd64.tar.gz",
+          "binary_url": "https://bucket.2lp.in/downloads/baquara/nightly/baquara-0.1.0-dev.21+20261128.4f708b3-linux-amd64.tar.gz",
+          "sha256": "f14c4785724d620f3aa612f02f1a4aa0fb019ab99e3401350da05dd6f9182b4c"
+        },
+        "linux-arm64": {
+          "url": "https://bucket.2lp.in/downloads/baquara/nightly/baquara-0.1.0-dev.21+20261128.4f708b3-linux-arm64.tar.gz",
+          "binary_url": "https://bucket.2lp.in/downloads/baquara/nightly/baquara-0.1.0-dev.21+20261128.4f708b3-linux-arm64.tar.gz",
+          "sha256": "226dac1d797025f051c149d36cfe054a547d6db2e758e9ae7be13ce7e020868c"
+        },
+        "windows-x86_64": {
+          "url": "https://bucket.2lp.in/downloads/baquara/nightly/baquara-0.1.0-dev.21+20261128.4f708b3-windows-amd64.zip",
+          "binary_url": "https://bucket.2lp.in/downloads/baquara/nightly/baquara-0.1.0-dev.21+20261128.4f708b3-windows-amd64.zip",
+          "sha256": "1c87e5ead2ac0be2a37e1a17e1bfcd5ca465a75fe072e3598c1750e9653d6e82"
+        }
+      }
+    },
     {
       "version": "0.1.0-dev.21+20261024.4f708b3",
       "date": "2026-10-24",
