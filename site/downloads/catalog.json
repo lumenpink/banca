@@ -1,6 +1,6 @@
 {
   "$schema": "./catalog.schema.json",
-  "updated_at": "2026-11-28T13:07:06.240201+00:00",
+  "updated_at": "2026-11-28T13:13:58.538147+00:00",
   "apps": {
     "cccp": {
       "metadata": {
@@ -1443,9 +1443,46 @@
         },
         "dev": {
           "label": "Versão Experimental",
-          "latest_version": "0.2.0-dev.254+20261128.060ec60",
+          "latest_version": "0.2.0-dev.254+20261128.ee1cba3",
           "history_limit": 10,
           "versions": [
+            {
+              "version": "0.2.0-dev.254+20261128.ee1cba3",
+              "released_at": "2026-11-28T12:00:00Z",
+              "commit": "ee1cba3",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "joaju-0.2.0-dev.254+20261128.ee1cba3-linux-amd64.tar.gz",
+                  "alias": "joaju-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.254+20261128.ee1cba3-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "514920eff58360815ccd691cd5fec11ed17ba07e70b95b93fe7e3112c73dcfef"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "joaju-0.2.0-dev.254+20261128.ee1cba3-linux-arm64.tar.gz",
+                  "alias": "joaju-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.254+20261128.ee1cba3-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "2da42a2e55c1c1e6512a9ab5f8cece3ed3bffe583af69eebd9321ae139d02d1d"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "joaju-0.2.0-dev.254+20261128.ee1cba3-windows-amd64.zip",
+                  "alias": "joaju-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.254+20261128.ee1cba3-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-windows-x86_64.zip",
+                  "sha256": "f16ca5080f784068d688e9b0867b9f0b0a843cef7596a1981b35bbe573065697"
+                }
+              ]
+            },
             {
               "version": "0.2.0-dev.254+20261128.060ec60",
               "released_at": "2026-11-28T12:00:00Z",
@@ -1776,43 +1813,6 @@
                   "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.140+20261122.03a3b97-windows-amd64.zip",
                   "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-windows-x86_64.zip",
                   "sha256": "c158cf90c8759b7e55395355c9c43e186dfb51ba3e12a0409b90c5f181bd345c"
-                }
-              ]
-            },
-            {
-              "version": "0.2.0-dev.139+20261122.73d1df9",
-              "released_at": "2026-11-22T12:00:00Z",
-              "commit": "73d1df9",
-              "assets": [
-                {
-                  "target": "linux-x86_64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "joaju-0.2.0-dev.139+20261122.73d1df9-linux-amd64.tar.gz",
-                  "alias": "joaju-dev-latest-linux-x86_64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.139+20261122.73d1df9-linux-amd64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "48538e262c364c22d809545fc08c61f7a52a226ae896a3f35cd67ee3efb2850d"
-                },
-                {
-                  "target": "linux-arm64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "joaju-0.2.0-dev.139+20261122.73d1df9-linux-arm64.tar.gz",
-                  "alias": "joaju-dev-latest-linux-arm64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.139+20261122.73d1df9-linux-arm64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "8c759d8bee0f061028e233d72a29b328af3d01789983c61a3b3881b34c52165c"
-                },
-                {
-                  "target": "windows-x86_64",
-                  "type": "archive",
-                  "format": "zip",
-                  "filename": "joaju-0.2.0-dev.139+20261122.73d1df9-windows-amd64.zip",
-                  "alias": "joaju-dev-latest-windows-x86_64.zip",
-                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.139+20261122.73d1df9-windows-amd64.zip",
-                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-windows-x86_64.zip",
-                  "sha256": "d249f1771d4a19084a9a9221d1fbc4c3cd47a5d3929cd34125686abb8a5d7703"
                 }
               ]
             }
