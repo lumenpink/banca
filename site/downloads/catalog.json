@@ -1,6 +1,6 @@
 {
   "$schema": "./catalog.schema.json",
-  "updated_at": "2026-11-24T03:06:26.195004+00:00",
+  "updated_at": "2026-11-28T12:38:26.732999+00:00",
   "apps": {
     "cccp": {
       "metadata": {
@@ -411,9 +411,46 @@
         },
         "dev": {
           "label": "Versão Experimental",
-          "latest_version": "0.1.0-dev.119+20261120.2eade12",
+          "latest_version": "0.1.0-dev.91+20261128.2c4cf8c",
           "history_limit": 10,
           "versions": [
+            {
+              "version": "0.1.0-dev.91+20261128.2c4cf8c",
+              "released_at": "2026-11-28T12:00:00Z",
+              "commit": "2c4cf8c",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "navalha-0.1.0-dev.91+20261128.2c4cf8c-linux-amd64.tar.gz",
+                  "alias": "navalha-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/navalha/nightly/navalha-0.1.0-dev.91+20261128.2c4cf8c-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/navalha/dev/navalha-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "7481c4c947271cf2bb90b374020087fc2e5d3260caafb27c24a50eb963504d56"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "navalha-0.1.0-dev.91+20261128.2c4cf8c-linux-arm64.tar.gz",
+                  "alias": "navalha-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/navalha/nightly/navalha-0.1.0-dev.91+20261128.2c4cf8c-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/navalha/dev/navalha-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "f7fdd7577258152e916db0408c2ab9d73f3660f3e9de32aefa7a4376695d93e7"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "navalha-0.1.0-dev.91+20261128.2c4cf8c-windows-amd64.zip",
+                  "alias": "navalha-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/navalha/nightly/navalha-0.1.0-dev.91+20261128.2c4cf8c-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/navalha/dev/navalha-dev-latest-windows-x86_64.zip",
+                  "sha256": "80a4c9345f46620d06880b76f1b1d30fa8f7a9dadd6440f403c62cd6ffefb997"
+                }
+              ]
+            },
             {
               "version": "0.1.0-dev.119+20261120.2eade12",
               "released_at": "2026-11-20T12:00:00Z",
@@ -620,9 +657,46 @@
         },
         "dev": {
           "label": "Versão Experimental",
-          "latest_version": "0.6.0-dev.90+20261119.5a998c7",
+          "latest_version": "0.6.0-dev.24+20261112.12581f9",
           "history_limit": 10,
           "versions": [
+            {
+              "version": "0.6.0-dev.24+20261112.12581f9",
+              "released_at": "2026-11-28T12:00:00Z",
+              "commit": "12581f9",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "lauda-0.6.0-dev.24+20261112.12581f9-linux-amd64.tar.gz",
+                  "alias": "lauda-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/lauda/nightly/lauda-0.6.0-dev.24+20261112.12581f9-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/lauda/dev/lauda-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "d5504443bb94641aecf55799e81de5adb7dfb1c9e4e4c6235dfcc4a4b1fdb8c6"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "lauda-0.6.0-dev.24+20261112.12581f9-linux-arm64.tar.gz",
+                  "alias": "lauda-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/lauda/nightly/lauda-0.6.0-dev.24+20261112.12581f9-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/lauda/dev/lauda-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "bb9ee14557b1d84a9ccc001c5352806b04317e916b3aa5dd3d3a41e0d7f5ae17"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "lauda-0.6.0-dev.24+20261112.12581f9-windows-amd64.zip",
+                  "alias": "lauda-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/lauda/nightly/lauda-0.6.0-dev.24+20261112.12581f9-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/lauda/dev/lauda-dev-latest-windows-x86_64.zip",
+                  "sha256": "5dd20929eecc3052736bd19171c67b8fe05239683e82d1770459b9425425d137"
+                }
+              ]
+            },
             {
               "version": "0.6.0-dev.90+20261119.5a998c7",
               "released_at": "2026-11-20T12:00:00Z",
@@ -747,7 +821,7 @@
                   "alias": "lauda-dev-latest-linux-x86_64.tar.gz",
                   "url": "https://bucket.2lp.in/downloads/lauda/nightly/lauda-0.6.0-dev.44+20261113.2622488-linux-amd64.tar.gz",
                   "alias_url": "https://dist.2lp.in/lauda/dev/lauda-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "e1f9535339daac1c6162add201de3345c714765d152c532f5abc286e72df0a74"
+                  "sha256": "d98ecbcb5bf6145416e6b57b5dd1d67a5ccad6906863b6d015b51196ad684ceb"
                 },
                 {
                   "target": "linux-arm64",
@@ -757,7 +831,7 @@
                   "alias": "lauda-dev-latest-linux-arm64.tar.gz",
                   "url": "https://bucket.2lp.in/downloads/lauda/nightly/lauda-0.6.0-dev.44+20261113.2622488-linux-arm64.tar.gz",
                   "alias_url": "https://dist.2lp.in/lauda/dev/lauda-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "edc21da7c01c3237f174cd52c1c95501b9a2b487063c77094cf30db3fef9a030"
+                  "sha256": "f2e30dc5a2c0dcff58043623ec98a5113b45cd2a960682cba271d6df9a90fdf2"
                 },
                 {
                   "target": "windows-x86_64",
@@ -767,7 +841,7 @@
                   "alias": "lauda-dev-latest-windows-x86_64.zip",
                   "url": "https://bucket.2lp.in/downloads/lauda/nightly/lauda-0.6.0-dev.44+20261113.2622488-windows-amd64.zip",
                   "alias_url": "https://dist.2lp.in/lauda/dev/lauda-dev-latest-windows-x86_64.zip",
-                  "sha256": "5d560f5d11421037a8a7a727a664b828e2a90bb91f9b299f47d4967aa63ff4d2"
+                  "sha256": "a234dc7a31d166e5a25640dfb306f7827cf654b4bbc1f4e2efa7264eb9e3f114"
                 }
               ]
             },
@@ -784,7 +858,7 @@
                   "alias": "lauda-dev-latest-linux-x86_64.tar.gz",
                   "url": "https://bucket.2lp.in/downloads/lauda/nightly/lauda-0.6.0-dev.40+20261113.1d8351d-linux-amd64.tar.gz",
                   "alias_url": "https://dist.2lp.in/lauda/dev/lauda-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "b2a0efd9077d6d9ec9708e894d595a159d2d81e6dae345695dca8cffeed76c3b"
+                  "sha256": "622ff6787c2ef77ebcb77a31d9258e9b32c7a6df598def37d6c584b5243de208"
                 },
                 {
                   "target": "linux-arm64",
@@ -794,7 +868,7 @@
                   "alias": "lauda-dev-latest-linux-arm64.tar.gz",
                   "url": "https://bucket.2lp.in/downloads/lauda/nightly/lauda-0.6.0-dev.40+20261113.1d8351d-linux-arm64.tar.gz",
                   "alias_url": "https://dist.2lp.in/lauda/dev/lauda-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "f4c5d8be8d365f4374fcfa3dbd7e68d3a3f7b72bf93a501c768829bb3793833c"
+                  "sha256": "9ce3cec5e3ddb31134c5bf88ab0d452c601630955b49645a53673ea88e56321b"
                 },
                 {
                   "target": "windows-x86_64",
@@ -804,7 +878,7 @@
                   "alias": "lauda-dev-latest-windows-x86_64.zip",
                   "url": "https://bucket.2lp.in/downloads/lauda/nightly/lauda-0.6.0-dev.40+20261113.1d8351d-windows-amd64.zip",
                   "alias_url": "https://dist.2lp.in/lauda/dev/lauda-dev-latest-windows-x86_64.zip",
-                  "sha256": "d5ee3ffa70190e7af8eab1a18ceea50bca6da2732420444e6a15a5b4ab44f3d3"
+                  "sha256": "7757442e93403ea7027506c530e52b303a5dc04837c79a0f34b960dd55109176"
                 }
               ]
             },
@@ -895,7 +969,7 @@
                   "alias": "lauda-dev-latest-linux-x86_64.tar.gz",
                   "url": "https://bucket.2lp.in/downloads/lauda/nightly/lauda-0.6.0-dev.8+20261111.7157704-linux-amd64.tar.gz",
                   "alias_url": "https://dist.2lp.in/lauda/dev/lauda-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "6c472a17e7e2cd235afe900269446413f6ee53abfbc9cfc7238025ef9ae07898"
+                  "sha256": "1109c4782bd69f47df4388dbaf7d4ba001cb3f8c12a652b45812e26a3e5da903"
                 },
                 {
                   "target": "linux-arm64",
@@ -905,7 +979,7 @@
                   "alias": "lauda-dev-latest-linux-arm64.tar.gz",
                   "url": "https://bucket.2lp.in/downloads/lauda/nightly/lauda-0.6.0-dev.8+20261111.7157704-linux-arm64.tar.gz",
                   "alias_url": "https://dist.2lp.in/lauda/dev/lauda-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "a2b862a0df8a3fa26dcf5eb8c73895fd28879f83867e8ca5f8dda8881fd0e9b6"
+                  "sha256": "14a83f88b3ed7ce0edcadab104669948e209bfec2d26ab96a6ecd7f633fed965"
                 },
                 {
                   "target": "windows-x86_64",
@@ -915,7 +989,7 @@
                   "alias": "lauda-dev-latest-windows-x86_64.zip",
                   "url": "https://bucket.2lp.in/downloads/lauda/nightly/lauda-0.6.0-dev.8+20261111.7157704-windows-amd64.zip",
                   "alias_url": "https://dist.2lp.in/lauda/dev/lauda-dev-latest-windows-x86_64.zip",
-                  "sha256": "a9a88fe2884bf66ee71a6112796e799798023ee4caf274a8a2b1ed0b8c04fdcd"
+                  "sha256": "852fb232e52ac407fa845230e8426105e1cfca05b1c69db888027a0ae795f717"
                 }
               ]
             },
@@ -953,43 +1027,6 @@
                   "url": "https://bucket.2lp.in/downloads/lauda/nightly/lauda-0.5.1-dev.20261110.6a5d1fc-windows-amd64.zip",
                   "alias_url": "https://dist.2lp.in/lauda/dev/lauda-dev-latest-windows-x86_64.zip",
                   "sha256": "c74255775ce706755cec1451d3b4a07d7331648750b5175a31a76319a9cc89ca"
-                }
-              ]
-            },
-            {
-              "version": "0.1.0-dev.563+20261110.b603587",
-              "released_at": "2026-11-10T12:00:00Z",
-              "commit": "b603587",
-              "assets": [
-                {
-                  "target": "linux-x86_64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "lauda-0.1.0-dev.563+20261110.b603587-linux-amd64.tar.gz",
-                  "alias": "lauda-dev-latest-linux-x86_64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/lauda/nightly/lauda-0.1.0-dev.563+20261110.b603587-linux-amd64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/lauda/dev/lauda-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "782e259f85ade507a4dd4cfe7c0a7f075aa652ce62b2c04e24429b53bcad3395"
-                },
-                {
-                  "target": "linux-arm64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "lauda-0.1.0-dev.563+20261110.b603587-linux-arm64.tar.gz",
-                  "alias": "lauda-dev-latest-linux-arm64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/lauda/nightly/lauda-0.1.0-dev.563+20261110.b603587-linux-arm64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/lauda/dev/lauda-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "15cb27107091d5091a73c5635f206a7e0554d6a7423de92d9d51bfbdbb676f91"
-                },
-                {
-                  "target": "windows-x86_64",
-                  "type": "archive",
-                  "format": "zip",
-                  "filename": "lauda-0.1.0-dev.563+20261110.b603587-windows-amd64.zip",
-                  "alias": "lauda-dev-latest-windows-x86_64.zip",
-                  "url": "https://bucket.2lp.in/downloads/lauda/nightly/lauda-0.1.0-dev.563+20261110.b603587-windows-amd64.zip",
-                  "alias_url": "https://dist.2lp.in/lauda/dev/lauda-dev-latest-windows-x86_64.zip",
-                  "sha256": "79618dba6e9525f2b340c97094cf81eb3c290336a11b91dc60510ec85c4a05e5"
                 }
               ]
             }
@@ -1406,9 +1443,83 @@
         },
         "dev": {
           "label": "Versão Experimental",
-          "latest_version": "0.2.0-dev.254+20261124.5f90379",
+          "latest_version": "0.2.0-dev.254+20261128.4dd4d8f",
           "history_limit": 10,
           "versions": [
+            {
+              "version": "0.2.0-dev.254+20261128.4dd4d8f",
+              "released_at": "2026-11-28T12:00:00Z",
+              "commit": "4dd4d8f",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "joaju-0.2.0-dev.254+20261128.4dd4d8f-linux-amd64.tar.gz",
+                  "alias": "joaju-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.254+20261128.4dd4d8f-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "6b1a1f496efc52dce038bdf9458421d498269dff04fd4ca2697f35564eaa72ee"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "joaju-0.2.0-dev.254+20261128.4dd4d8f-linux-arm64.tar.gz",
+                  "alias": "joaju-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.254+20261128.4dd4d8f-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "a5035e37db95f0385517113803ca0cd4c83994e74d50f078bf692a8f2838eb3a"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "joaju-0.2.0-dev.254+20261128.4dd4d8f-windows-amd64.zip",
+                  "alias": "joaju-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.254+20261128.4dd4d8f-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-windows-x86_64.zip",
+                  "sha256": "3f80712b43f6ebfd78c19a5212c4a2a40b7eb5523ae5c85726f17dd2f80475d8"
+                }
+              ]
+            },
+            {
+              "version": "0.2.0-dev.91+20261128.f22346a",
+              "released_at": "2026-11-28T12:00:00Z",
+              "commit": "f22346a",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "joaju-0.2.0-dev.91+20261128.f22346a-linux-amd64.tar.gz",
+                  "alias": "joaju-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.91+20261128.f22346a-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "b5b8a5f6c8276fa95849ea761d59471d011980d78631d015cb474d8a99c49887"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "joaju-0.2.0-dev.91+20261128.f22346a-linux-arm64.tar.gz",
+                  "alias": "joaju-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.91+20261128.f22346a-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "60d8c4263b30d7ef50a73d0659f7a5f61912a7ce64474902f239f765e81bebd4"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "joaju-0.2.0-dev.91+20261128.f22346a-windows-amd64.zip",
+                  "alias": "joaju-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.91+20261128.f22346a-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-windows-x86_64.zip",
+                  "sha256": "d8f35f5734384b8bcfff5a6699116a801a41aff1a0c84a7fb8a6737eb8924f67"
+                }
+              ]
+            },
             {
               "version": "0.2.0-dev.254+20261124.5f90379",
               "released_at": "2026-11-24T12:00:00Z",
@@ -1704,80 +1815,6 @@
                   "sha256": "3c752c35c3be29e7a330bd963c27d697d281acc838d9b08506f02379ef85b98f"
                 }
               ]
-            },
-            {
-              "version": "0.2.0-dev.138+20261119.69acc9e",
-              "released_at": "2026-11-19T12:00:00Z",
-              "commit": "69acc9e",
-              "assets": [
-                {
-                  "target": "linux-x86_64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "joaju-0.2.0-dev.138+20261119.69acc9e-linux-amd64.tar.gz",
-                  "alias": "joaju-dev-latest-linux-x86_64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.138+20261119.69acc9e-linux-amd64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "c2d9db9a1b7e5b4440bc64fae1d08ac4303de00413157ff4482f9cc5131cfaef"
-                },
-                {
-                  "target": "linux-arm64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "joaju-0.2.0-dev.138+20261119.69acc9e-linux-arm64.tar.gz",
-                  "alias": "joaju-dev-latest-linux-arm64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.138+20261119.69acc9e-linux-arm64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "ddadda7dd4368b4781e6f6172f765903db4955010bd342397d3786ea1a858547"
-                },
-                {
-                  "target": "windows-x86_64",
-                  "type": "archive",
-                  "format": "zip",
-                  "filename": "joaju-0.2.0-dev.138+20261119.69acc9e-windows-amd64.zip",
-                  "alias": "joaju-dev-latest-windows-x86_64.zip",
-                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.138+20261119.69acc9e-windows-amd64.zip",
-                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-windows-x86_64.zip",
-                  "sha256": "7fb4c7882950b3c2da5f5b0e58a51a9c869b758a6c19d2b56743c09699da4082"
-                }
-              ]
-            },
-            {
-              "version": "0.2.0-dev.138+20261119.092ab5d",
-              "released_at": "2026-11-19T12:00:00Z",
-              "commit": "092ab5d",
-              "assets": [
-                {
-                  "target": "linux-x86_64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "joaju-0.2.0-dev.138+20261119.092ab5d-linux-amd64.tar.gz",
-                  "alias": "joaju-dev-latest-linux-x86_64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.138+20261119.092ab5d-linux-amd64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "54f44ce6d9e87c71583d1483f31858e439f73eec1ea66fe77b4318b19013ade2"
-                },
-                {
-                  "target": "linux-arm64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "joaju-0.2.0-dev.138+20261119.092ab5d-linux-arm64.tar.gz",
-                  "alias": "joaju-dev-latest-linux-arm64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.138+20261119.092ab5d-linux-arm64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "47083da30e11d43f1c86898d825d78ef5e55ef0ccc923a4d419422f9adf36dcb"
-                },
-                {
-                  "target": "windows-x86_64",
-                  "type": "archive",
-                  "format": "zip",
-                  "filename": "joaju-0.2.0-dev.138+20261119.092ab5d-windows-amd64.zip",
-                  "alias": "joaju-dev-latest-windows-x86_64.zip",
-                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.138+20261119.092ab5d-windows-amd64.zip",
-                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-windows-x86_64.zip",
-                  "sha256": "d6d16b4d3e68f7ce12cde6fdc1d10a96e5d134dd6d519c0e70522af66d0be035"
-                }
-              ]
             }
           ]
         }
@@ -1799,9 +1836,46 @@
         },
         "dev": {
           "label": "Versão Experimental",
-          "latest_version": "0.1.0-dev.32+20261120.ee8d2d8",
+          "latest_version": "0.1.0-dev.30+20261128.0906a73",
           "history_limit": 10,
           "versions": [
+            {
+              "version": "0.1.0-dev.30+20261128.0906a73",
+              "released_at": "2026-11-28T12:00:00Z",
+              "commit": "0906a73",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "svyaz-0.1.0-dev.30+20261128.0906a73-linux-amd64.tar.gz",
+                  "alias": "svyaz-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/svyaz/nightly/svyaz-0.1.0-dev.30+20261128.0906a73-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/svyaz/dev/svyaz-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "1ed4dee788eba9ff1adcf3f704763c3b471ce30f8dc13a1168b05c16522cf156"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "svyaz-0.1.0-dev.30+20261128.0906a73-linux-arm64.tar.gz",
+                  "alias": "svyaz-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/svyaz/nightly/svyaz-0.1.0-dev.30+20261128.0906a73-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/svyaz/dev/svyaz-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "dfa6ebb5f69ee6367a1bb0ea9cff3bc1e90be342f7dd899e5a1d2f24ec434229"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "svyaz-0.1.0-dev.30+20261128.0906a73-windows-amd64.zip",
+                  "alias": "svyaz-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/svyaz/nightly/svyaz-0.1.0-dev.30+20261128.0906a73-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/svyaz/dev/svyaz-dev-latest-windows-x86_64.zip",
+                  "sha256": "28bc6e5cac9b183914ea9e1c7ce171450be21e9f40b25147b8e07e2038725d7d"
+                }
+              ]
+            },
             {
               "version": "0.1.0-dev.32+20261120.ee8d2d8",
               "released_at": "2026-11-20T12:00:00Z",
@@ -2141,9 +2215,36 @@
         },
         "dev": {
           "label": "Versão Experimental",
-          "latest_version": "0.1.0-dev.34+20261120.8a65047",
+          "latest_version": "0.1.0-dev.32+20261128.c067b40",
           "history_limit": 10,
           "versions": [
+            {
+              "version": "0.1.0-dev.32+20261128.c067b40",
+              "released_at": "2026-11-28T12:00:00Z",
+              "commit": "c067b40",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "kvant-0.1.0-dev.32+20261128.c067b40-linux-amd64.tar.gz",
+                  "alias": "kvant-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/kvant/nightly/kvant-0.1.0-dev.32+20261128.c067b40-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/kvant/dev/kvant-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "659407aeb47cca46cdcbb062fc1a2f67e6461bee9f117ef3640c9f779b8ab8ef"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "kvant-0.1.0-dev.32+20261128.c067b40-linux-arm64.tar.gz",
+                  "alias": "kvant-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/kvant/nightly/kvant-0.1.0-dev.32+20261128.c067b40-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/kvant/dev/kvant-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "ac86b0ce6990795d3435a6de41233e401a6c1714aa18d6aa9823607683a31d54"
+                }
+              ]
+            },
             {
               "version": "0.1.0-dev.34+20261120.8a65047",
               "released_at": "2026-11-20T12:00:00Z",
@@ -3188,9 +3289,46 @@
         },
         "dev": {
           "label": "Versão Experimental",
-          "latest_version": "0.1.0-dev.76+20261025.a2f00a8",
+          "latest_version": "0.1.0-dev.74+20261128.b0858aa",
           "history_limit": 10,
           "versions": [
+            {
+              "version": "0.1.0-dev.74+20261128.b0858aa",
+              "released_at": "2026-11-28T12:00:00Z",
+              "commit": "b0858aa",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "hendu-0.1.0-dev.74+20261128.b0858aa-linux-amd64.tar.gz",
+                  "alias": "hendu-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/hendu/nightly/hendu-0.1.0-dev.74+20261128.b0858aa-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/hendu/dev/hendu-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "f49df74a98632604f945a2573374b34f177d650c8f5b9d500b90b6c4458f5073"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "hendu-0.1.0-dev.74+20261128.b0858aa-linux-arm64.tar.gz",
+                  "alias": "hendu-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/hendu/nightly/hendu-0.1.0-dev.74+20261128.b0858aa-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/hendu/dev/hendu-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "0d3436da7aa14e7abe6528cff132a992859a2a449cb458fe401bf88ad79da29c"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "hendu-0.1.0-dev.74+20261128.b0858aa-windows-amd64.zip",
+                  "alias": "hendu-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/hendu/nightly/hendu-0.1.0-dev.74+20261128.b0858aa-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/hendu/dev/hendu-dev-latest-windows-x86_64.zip",
+                  "sha256": "04f9aad4bbd5981d25e08f462456c1647bc0bdd3556b7be971734d717803591f"
+                }
+              ]
+            },
             {
               "version": "0.1.0-dev.76+20261025.a2f00a8",
               "released_at": "2026-10-25T12:00:00Z",
