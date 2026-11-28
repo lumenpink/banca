@@ -6,6 +6,20 @@
   },
   "nightlies": [
     {
+      "version": "0.1.0-dev.28+20261128.8ed3ce5",
+      "url": "https://bucket.2lp.in/downloads/mandu-server/nightly/mandu-server-0.1.0-dev.28+20261128.8ed3ce5-linux-amd64.tar.gz",
+      "date": "2026-11-28",
+      "sha256": "9f654c6ad8b345432fe16084609db1c00501e80acff2c8ebc27c0232d3fe1bbd",
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://bucket.2lp.in/downloads/mandu-server/nightly/mandu-server-0.1.0-dev.28+20261128.8ed3ce5-linux-amd64.tar.gz",
+          "binary_url": "https://bucket.2lp.in/downloads/mandu-server/nightly/mandu-server-0.1.0-dev.28+20261128.8ed3ce5-linux-amd64.tar.gz",
+          "sha256": "9f654c6ad8b345432fe16084609db1c00501e80acff2c8ebc27c0232d3fe1bbd"
+        }
+      },
+      "tarball": "mandu-server-0.1.0-dev.28+20261128.8ed3ce5-linux-amd64.tar.gz"
+    },
+    {
       "version": "0.1.0-dev.26+20261128.e239b61",
       "url": "https://bucket.2lp.in/downloads/mandu-server/nightly/mandu-server-0.1.0-dev.26+20261128.e239b61-linux-amd64.tar.gz",
       "date": "2026-11-28",
@@ -125,5 +139,5 @@
       "tarball": "mandu-server-0.1.0-dev.8+20261108.3647dd9-linux-amd64.tar.gz"
     }
   ],
-  "nightly_latest": "0.1.0-dev.26+20261128.e239b61"
+  "nightly_latest": "0.1.0-dev.28+20261128.8ed3ce5"
 }
