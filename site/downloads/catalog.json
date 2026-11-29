@@ -1,6 +1,6 @@
 {
   "$schema": "./catalog.schema.json",
-  "updated_at": "2026-11-28T23:03:25.161889+00:00",
+  "updated_at": "2026-11-29T05:58:35.470887+00:00",
   "apps": {
     "cccp": {
       "metadata": {
@@ -1443,9 +1443,46 @@
         },
         "dev": {
           "label": "Versão Experimental",
-          "latest_version": "0.2.0-dev.254+20261128.1b5149c",
+          "latest_version": "0.2.0-dev.254+20261129.273abc8",
           "history_limit": 10,
           "versions": [
+            {
+              "version": "0.2.0-dev.254+20261129.273abc8",
+              "released_at": "2026-11-29T12:00:00Z",
+              "commit": "273abc8",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "joaju-0.2.0-dev.254+20261129.273abc8-linux-amd64.tar.gz",
+                  "alias": "joaju-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.254+20261129.273abc8-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "5e8b9dc3b9f9805086c3ba0bfcb9e020daa6b27e2325b18d4f4bdb1d662be811"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "joaju-0.2.0-dev.254+20261129.273abc8-linux-arm64.tar.gz",
+                  "alias": "joaju-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.254+20261129.273abc8-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "102d3204cb3176db5d65e0b8b7f7a068b727e5f168f0f56993472e5f3e6027d3"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "joaju-0.2.0-dev.254+20261129.273abc8-windows-amd64.zip",
+                  "alias": "joaju-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.254+20261129.273abc8-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-windows-x86_64.zip",
+                  "sha256": "1e6751c028ceee983e3776d166f083a90747577a5b25a1da78741226760eca10"
+                }
+              ]
+            },
             {
               "version": "0.2.0-dev.254+20261128.1b5149c",
               "released_at": "2026-11-28T12:00:00Z",
@@ -1776,43 +1813,6 @@
                   "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.245+20261122.8b35c48-windows-amd64.zip",
                   "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-windows-x86_64.zip",
                   "sha256": "bb588b81218a4e6652b8420318b6daf41a574fc15292f3b29eef8c5bb88cf4f6"
-                }
-              ]
-            },
-            {
-              "version": "0.2.0-dev.140+20261122.bcc7115",
-              "released_at": "2026-11-22T12:00:00Z",
-              "commit": "bcc7115",
-              "assets": [
-                {
-                  "target": "linux-x86_64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "joaju-0.2.0-dev.140+20261122.bcc7115-linux-amd64.tar.gz",
-                  "alias": "joaju-dev-latest-linux-x86_64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.140+20261122.bcc7115-linux-amd64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "b93547ee5ca6170388ac650559e0587a4d1efdf58a262d03b7263c8a148a9cf1"
-                },
-                {
-                  "target": "linux-arm64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "joaju-0.2.0-dev.140+20261122.bcc7115-linux-arm64.tar.gz",
-                  "alias": "joaju-dev-latest-linux-arm64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.140+20261122.bcc7115-linux-arm64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "ba093f66f5b7a235f4551728787c8793db42629535d8c9a7fc9ba4d66601573d"
-                },
-                {
-                  "target": "windows-x86_64",
-                  "type": "archive",
-                  "format": "zip",
-                  "filename": "joaju-0.2.0-dev.140+20261122.bcc7115-windows-amd64.zip",
-                  "alias": "joaju-dev-latest-windows-x86_64.zip",
-                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.140+20261122.bcc7115-windows-amd64.zip",
-                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-windows-x86_64.zip",
-                  "sha256": "1a597d73921be541b97d96cb2778c4a4b411b1441dfb0194235083199752815a"
                 }
               ]
             }
@@ -2836,9 +2836,83 @@
         },
         "dev": {
           "label": "Versão Experimental",
-          "latest_version": "0.1.0-dev.21+20261128.4f708b3",
+          "latest_version": "0.1.0-dev.21+20261129.c8704cf",
           "history_limit": 10,
           "versions": [
+            {
+              "version": "0.1.0-dev.21+20261129.c8704cf",
+              "released_at": "2026-11-29T12:00:00Z",
+              "commit": "c8704cf",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "baquara-0.1.0-dev.21+20261129.c8704cf-linux-amd64.tar.gz",
+                  "alias": "baquara-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/baquara/nightly/baquara-0.1.0-dev.21+20261129.c8704cf-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/baquara/dev/baquara-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "52c106427bbf8ddb7d977e64d57bc561ba3526fe660b8ccc9a09970c970cebd6"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "baquara-0.1.0-dev.21+20261129.c8704cf-linux-arm64.tar.gz",
+                  "alias": "baquara-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/baquara/nightly/baquara-0.1.0-dev.21+20261129.c8704cf-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/baquara/dev/baquara-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "71585ad4f01f5728750fa5be6228dcd94d5b6da1d9e24dca50709a11c277aff5"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "baquara-0.1.0-dev.21+20261129.c8704cf-windows-amd64.zip",
+                  "alias": "baquara-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/baquara/nightly/baquara-0.1.0-dev.21+20261129.c8704cf-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/baquara/dev/baquara-dev-latest-windows-x86_64.zip",
+                  "sha256": "b025debbd9cd3f7539f0de1677c0014218860ce926a3646ff4c9f01bc90d2a37"
+                }
+              ]
+            },
+            {
+              "version": "0.1.0-dev.21+20261129.a70bfc3",
+              "released_at": "2026-11-29T12:00:00Z",
+              "commit": "a70bfc3",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "baquara-0.1.0-dev.21+20261129.a70bfc3-linux-amd64.tar.gz",
+                  "alias": "baquara-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/baquara/nightly/baquara-0.1.0-dev.21+20261129.a70bfc3-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/baquara/dev/baquara-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "18d7dfd75560a1e8ecc8c8364d334d10557de491d59da11f5a1c0f936d29badd"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "baquara-0.1.0-dev.21+20261129.a70bfc3-linux-arm64.tar.gz",
+                  "alias": "baquara-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/baquara/nightly/baquara-0.1.0-dev.21+20261129.a70bfc3-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/baquara/dev/baquara-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "bba4b7a66a0c288c9304d80c37522cc553e98a4223c09eeaccb719c548399b7e"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "baquara-0.1.0-dev.21+20261129.a70bfc3-windows-amd64.zip",
+                  "alias": "baquara-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/baquara/nightly/baquara-0.1.0-dev.21+20261129.a70bfc3-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/baquara/dev/baquara-dev-latest-windows-x86_64.zip",
+                  "sha256": "3a51e4be9db2ba2e24ce387b9a045be3e7735bb8aecc22e6083e02f937863e83"
+                }
+              ]
+            },
             {
               "version": "0.1.0-dev.21+20261128.4f708b3",
               "released_at": "2026-11-28T12:00:00Z",
