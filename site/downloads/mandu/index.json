@@ -22,6 +22,11 @@
           "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.436+20261201.bf6300d-linux-arm64.tar.gz",
           "binary_url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.436+20261201.bf6300d-linux-arm64.tar.gz",
           "sha256": "4630dd4701a7850fd99e09267e2f7db2c7bf366dc2c88e5fd1b5b529a6b1f0b7"
+        },
+        "windows-x86_64": {
+          "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.436+20261201.bf6300d-windows-amd64.zip",
+          "binary_url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.436+20261201.bf6300d-windows-amd64.zip",
+          "sha256": "3df410a638fd1a5bfab74cf0a0573cf12a4a015f407274b2dbed43ef5d3146ca"
         }
       }
     },
