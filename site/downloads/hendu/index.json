@@ -4,9 +4,32 @@
   "description": "Bot de acessibilidade e audiodescrição comunitária",
   "repo": "https://gambi.2lp.in/lumen/hendu",
   "stable_latest": "",
-  "nightly_latest": "0.1.0-dev.76+20261129.a2f00a8",
+  "nightly_latest": "0.1.0-dev.77+20261212.aba29fa",
   "stables": [],
   "nightlies": [
+    {
+      "version": "0.1.0-dev.77+20261212.aba29fa",
+      "date": "2026-12-12",
+      "sha256": "447894d5384c82d4474dcc10bb2b129f2966975aa6eb8cfd2a6823a85db68ad2",
+      "url": "https://bucket.2lp.in/downloads/hendu/nightly/hendu-0.1.0-dev.77+20261212.aba29fa-linux-amd64.tar.gz",
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://bucket.2lp.in/downloads/hendu/nightly/hendu-0.1.0-dev.77+20261212.aba29fa-linux-amd64.tar.gz",
+          "binary_url": "https://bucket.2lp.in/downloads/hendu/nightly/hendu-0.1.0-dev.77+20261212.aba29fa-linux-amd64.tar.gz",
+          "sha256": "447894d5384c82d4474dcc10bb2b129f2966975aa6eb8cfd2a6823a85db68ad2"
+        },
+        "linux-arm64": {
+          "url": "https://bucket.2lp.in/downloads/hendu/nightly/hendu-0.1.0-dev.77+20261212.aba29fa-linux-arm64.tar.gz",
+          "binary_url": "https://bucket.2lp.in/downloads/hendu/nightly/hendu-0.1.0-dev.77+20261212.aba29fa-linux-arm64.tar.gz",
+          "sha256": "ada576a2ec40832fe9d252ce31e96fea6be9de96dd6581c391df254e1fa9abf9"
+        },
+        "windows-x86_64": {
+          "url": "https://bucket.2lp.in/downloads/hendu/nightly/hendu-0.1.0-dev.77+20261212.aba29fa-windows-amd64.zip",
+          "binary_url": "https://bucket.2lp.in/downloads/hendu/nightly/hendu-0.1.0-dev.77+20261212.aba29fa-windows-amd64.zip",
+          "sha256": "42a7e77c75a7e43758f503f23c7e890a140ce4f064e477cd11125761ac4cf322"
+        }
+      }
+    },
     {
       "version": "0.1.0-dev.76+20261129.a2f00a8",
       "date": "2026-11-29",
