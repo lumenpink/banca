@@ -4,9 +4,32 @@
   "description": "Agregador e leitor de feeds RSS/Atom minimalista",
   "repo": "https://gambi.2lp.in/lumen/tuitata",
   "stable_latest": "",
-  "nightly_latest": "0.1.0-dev.42+20261026.447f942",
+  "nightly_latest": "0.1.0-dev.42+20261212.050a82a",
   "stables": [],
   "nightlies": [
+    {
+      "version": "0.1.0-dev.42+20261212.050a82a",
+      "date": "2026-12-12",
+      "sha256": "d24d03f2a4ac03ba2b56d17bfe0bb3c724e6d213e926add814a38713b84220f1",
+      "url": "https://bucket.2lp.in/downloads/tuitata/nightly/tuitata-0.1.0-dev.42+20261212.050a82a-linux-amd64.tar.gz",
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://bucket.2lp.in/downloads/tuitata/nightly/tuitata-0.1.0-dev.42+20261212.050a82a-linux-amd64.tar.gz",
+          "binary_url": "https://bucket.2lp.in/downloads/tuitata/nightly/tuitata-0.1.0-dev.42+20261212.050a82a-linux-amd64.tar.gz",
+          "sha256": "d24d03f2a4ac03ba2b56d17bfe0bb3c724e6d213e926add814a38713b84220f1"
+        },
+        "linux-arm64": {
+          "url": "https://bucket.2lp.in/downloads/tuitata/nightly/tuitata-0.1.0-dev.42+20261212.050a82a-linux-arm64.tar.gz",
+          "binary_url": "https://bucket.2lp.in/downloads/tuitata/nightly/tuitata-0.1.0-dev.42+20261212.050a82a-linux-arm64.tar.gz",
+          "sha256": "ec87f622550f663dbbee9865f6e352c6744f5cb83160f452f6464f4f5a1b7e2d"
+        },
+        "windows-x86_64": {
+          "url": "https://bucket.2lp.in/downloads/tuitata/nightly/tuitata-0.1.0-dev.42+20261212.050a82a-windows-amd64.zip",
+          "binary_url": "https://bucket.2lp.in/downloads/tuitata/nightly/tuitata-0.1.0-dev.42+20261212.050a82a-windows-amd64.zip",
+          "sha256": "5ccfde5d98b49e2b3b9b4834e84925e42bd638a59f179af2269e5027b0ec4ca7"
+        }
+      }
+    },
     {
       "version": "0.1.0-dev.42+20261026.447f942",
       "date": "2026-10-26",
