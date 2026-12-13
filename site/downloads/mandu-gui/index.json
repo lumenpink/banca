@@ -6,6 +6,20 @@
   },
   "nightlies": [
     {
+      "version": "0.1.0-dev.41+20261213.2c49010",
+      "url": "https://bucket.2lp.in/downloads/mandu-gui/nightly/mandu-gui-0.1.0-dev.41+20261213.2c49010-linux-amd64.tar.gz",
+      "date": "2026-12-13",
+      "sha256": "3e96ae876b507ac02626a6f1564d4cf703958ea21304d3a71dd5dddb9f19c249",
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://bucket.2lp.in/downloads/mandu-gui/nightly/mandu-gui-0.1.0-dev.41+20261213.2c49010-linux-amd64.tar.gz",
+          "binary_url": "https://bucket.2lp.in/downloads/mandu-gui/nightly/mandu-gui-0.1.0-dev.41+20261213.2c49010-linux-amd64.tar.gz",
+          "sha256": "3e96ae876b507ac02626a6f1564d4cf703958ea21304d3a71dd5dddb9f19c249"
+        }
+      },
+      "tarball": "mandu-gui-0.1.0-dev.41+20261213.2c49010-linux-amd64.tar.gz"
+    },
+    {
       "version": "0.1.0-dev.41+20261129.7428ccd",
       "url": "https://bucket.2lp.in/downloads/mandu-gui/nightly/mandu-gui-0.1.0-dev.41+20261129.7428ccd-linux-amd64.tar.gz",
       "date": "2026-11-29",
@@ -188,5 +202,5 @@
       "tarball": "mandu-gui-0.1.0-dev.8+20261108.0b9d900-linux-amd64.tar.gz"
     }
   ],
-  "nightly_latest": "0.1.0-dev.41+20261129.7428ccd"
+  "nightly_latest": "0.1.0-dev.41+20261213.2c49010"
 }
