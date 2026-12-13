@@ -96,6 +96,11 @@ Um JSON por canal em `downloads/mocambo/<canal>.json`
 - `.forgejo/workflows/dispatch.yml`: o passo "Publicar Alterações no
   Catálogo" passa a versionar também `site/downloads/*/*.json`
   (cobre `index.json` e os `<canal>.json`).
+- Correção no caminho: `banca_pipeline` chamava
+  `sync_compat_manifests(catalog, downloads_dir)` com os argumentos
+  trocados em relação à assinatura `(downloads_dir, catalog_data)`;
+  com `site/downloads/<app>` existente, a sincronização lançaria
+  `TypeError`. A chamada é corrigida no encaixe.
 
 ### 3. Retenção dos binários puros
 
