@@ -15,6 +15,11 @@
           "url": "https://bucket.2lp.in/downloads/mandu-server/nightly/mandu-server-0.1.0-dev.28+20261213.0a3dd02-linux-amd64.tar.gz",
           "binary_url": "https://bucket.2lp.in/downloads/mandu-server/nightly/mandu-server-0.1.0-dev.28+20261213.0a3dd02-linux-amd64.tar.gz",
           "sha256": "be7fc50e322a0a60c4122349ae7716f5a20199b0f25bb99f42bb84b9fd1468bc"
+        },
+        "linux-arm64": {
+          "url": "https://bucket.2lp.in/downloads/mandu-server/nightly/mandu-server-0.1.0-dev.28+20261213.0a3dd02-linux-arm64.tar.gz",
+          "binary_url": "https://bucket.2lp.in/downloads/mandu-server/nightly/mandu-server-0.1.0-dev.28+20261213.0a3dd02-linux-arm64.tar.gz",
+          "sha256": "b3311a65fa8cf9d1703b0b5f05835ca3dacf558690b4767e51e7593e1dde1399"
         }
       },
       "tarball": "mandu-server-0.1.0-dev.28+20261213.0a3dd02-linux-amd64.tar.gz"
