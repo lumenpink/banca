@@ -20,6 +20,11 @@
           "url": "https://bucket.2lp.in/downloads/mandu-gui/nightly/mandu-gui-0.1.0-dev.41+20261213.2c49010-linux-arm64.tar.gz",
           "binary_url": "https://bucket.2lp.in/downloads/mandu-gui/nightly/mandu-gui-0.1.0-dev.41+20261213.2c49010-linux-arm64.tar.gz",
           "sha256": "1aa67bbd880c0e357a768ff5530fd11254527fd7bcf12655162842a8d6e13475"
+        },
+        "windows-amd64": {
+          "url": "https://bucket.2lp.in/downloads/mandu-gui/nightly/mandu-gui-0.1.0-dev.41+20261213.2c49010-windows-amd64.zip",
+          "binary_url": "https://bucket.2lp.in/downloads/mandu-gui/nightly/mandu-gui-0.1.0-dev.41+20261213.2c49010-windows-amd64.zip",
+          "sha256": "211d0e14a15ac3135714615321c72d128c23f64943049f035ae790f6e06a5d67"
         }
       },
       "tarball": "mandu-gui-0.1.0-dev.41+20261213.2c49010-linux-amd64.tar.gz"
