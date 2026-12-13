@@ -21,6 +21,7 @@ from typing import Dict, Any, Tuple, Optional
 import scripts.banca_audit as audit_lib
 import scripts.banca_storage as storage_lib
 import scripts.banca_catalog as catalog_lib
+import scripts.banca_channel_manifest as channel_lib
 
 DEFAULT_CATALOG_PATH = "site/downloads/catalog.json"
 DEFAULT_FORGE_URL = "https://gambi.2lp.in"
@@ -152,7 +153,7 @@ def run_pipeline(
         url = a.get("url") or f"{base_prefix}/{filename}"
         alias_url = a.get("alias_url") or (f"{base_prefix}/{alias}" if alias else "")
 
-        new_assets.append({
+        asset_node = {
             "target": target,
             "type": atype,
             "format": aformat,
@@ -161,7 +162,12 @@ def run_pipeline(
             "url": url,
             "alias_url": alias_url,
             "sha256": sha
-        })
+        }
+        # Tamanho do artefato, quando declarado pelo produtor: é
+        # obrigatório no manifesto de canal v1 (#73).
+        if isinstance(a.get("size"), int) and a["size"] > 0:
+            asset_node["size"] = a["size"]
+        new_assets.append(asset_node)
 
     version_node = {
         "version": version,
@@ -184,7 +190,13 @@ def run_pipeline(
     downloads_dir = path.parent
     app_manifest_dir = downloads_dir / app
     if app_manifest_dir.exists():
-        catalog_lib.sync_compat_manifests(catalog, downloads_dir)
+        catalog_lib.sync_compat_manifests(downloads_dir, catalog)
+
+    # Manifesto de canal v1 (#73): site/downloads/{app}/<canal>.json a
+    # partir dos binários puros da última versão de cada canal.
+    written_channels = channel_lib.sync_channel_manifests(catalog, downloads_dir)
+    for written in written_channels:
+        print(f"-> Manifesto de canal v1 atualizado: {written}")
 
     print(f"✔ Pipeline de publicação de {app} ({version} - {channel}) concluído com sucesso!")
     return True, "Publicação aprovada e catálogo atualizado com sucesso."
