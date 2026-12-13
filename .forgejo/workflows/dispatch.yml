@@ -44,8 +44,8 @@ jobs:
         run: |
           git config user.name "Banca Curator Bot"
           git config user.email "bot@2lp.in"
-          if ! git diff --quiet site/downloads/catalog.json site/downloads/*/index.json; then
-            git add site/downloads/catalog.json site/downloads/*/index.json
+          if ! git diff --quiet site/downloads/catalog.json site/downloads/*/index.json site/downloads/*/*.json; then
+            git add site/downloads/catalog.json site/downloads/*/index.json site/downloads/*/*.json
             git commit -m "chore(catalog): atualizar catalogo via release-published dispatch"
             git push origin main
           fi
