@@ -1,6 +1,6 @@
 {
   "$schema": "./catalog.schema.json",
-  "updated_at": "2026-12-14T09:20:07.615345+00:00",
+  "updated_at": "2026-12-14T09:34:30.286314+00:00",
   "apps": {
     "cccp": {
       "metadata": {
@@ -4754,6 +4754,28 @@
         "description": "Gerador de sites estáticos ágil e minimalista em Rust",
         "homepage": "https://2lp.in/tachinha",
         "repo": "https://gambi.2lp.in/lumen/tachinha"
+      },
+      "channels": {
+        "stable": {
+          "label": "Versão Recomendada",
+          "latest_version": "",
+          "history_limit": 5,
+          "versions": []
+        },
+        "dev": {
+          "label": "Versão Experimental",
+          "latest_version": "",
+          "history_limit": 10,
+          "versions": []
+        }
+      }
+    },
+    "fuxico": {
+      "metadata": {
+        "name": "Fuxico",
+        "description": "Compartilhamento rápido de arquivos e encurtador de links sem burocracia nem complicação",
+        "homepage": "https://2lp.in/fuxico",
+        "repo": "https://gambi.2lp.in/lumen/fuxico"
       },
       "channels": {
         "stable": {

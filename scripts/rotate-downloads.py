@@ -33,7 +33,8 @@ DEFAULT_APPS = [
     ("mandu", "Mandu", "Editor brutalista de notas em texto puro, Markdown e Joaju", "editorial"),
     ("tatupeba", "Tatupeba", "Blindagem e firewall de borda com regras atômicas", "security"),
     ("jornaleira", "Jornaleira", "Gestor central de aplicativos e auto-update da Banca", "system"),
-    ("pult", "Pult", "Estação de trabalho TUI e mediadora de contexto AST", "terminal")
+    ("pult", "Pult", "Estação de trabalho TUI e mediadora de contexto AST", "terminal"),
+    ("fuxico", "Fuxico", "Compartilhamento rápido de arquivos e encurtador de links sem burocracia nem complicação", "indieweb")
 ]
 
 def is_real_release(entry):

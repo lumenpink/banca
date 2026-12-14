@@ -33,7 +33,8 @@ DEFAULT_APPS = [
     ("tatupeba", "Tatupeba", "Blindagem e firewall de borda com regras atômicas", "security"),
     ("jornaleira", "Jornaleira", "Gestor central de aplicativos e auto-update da Banca", "system"),
     ("pult", "Pult", "Estação de trabalho TUI e mediadora de contexto AST", "terminal"),
-    ("tachinha", "Tachinha", "Gerador de sites estáticos ágil e minimalista em Rust", "editorial")
+    ("tachinha", "Tachinha", "Gerador de sites estáticos ágil e minimalista em Rust", "editorial"),
+    ("fuxico", "Fuxico", "Compartilhamento rápido de arquivos e encurtador de links sem burocracia nem complicação", "indieweb")
 ]
 
 
