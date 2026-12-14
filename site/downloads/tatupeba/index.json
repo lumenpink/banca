@@ -1,7 +1,7 @@
 {
   "app": "tatupeba",
   "name": "Tatupeba",
-  "description": "Blindagem e firewall de borda com regras atômicas",
+  "description": "Extrator e sincronizador contínuo do acervo Zotero para o cofre Obsidian e base de conhecimento",
   "repo": "https://gambi.2lp.in/lumen/tatupeba",
   "stable_latest": "",
   "nightly_latest": "0.1.0-dev.84+20261120.d48c60a-dev.20261120.5576682",
