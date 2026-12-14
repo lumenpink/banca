@@ -1,6 +1,6 @@
 {
   "$schema": "./catalog.schema.json",
-  "updated_at": "2026-11-30T15:31:00.384910+00:00",
+  "updated_at": "2026-12-14T07:06:58.014829+00:00",
   "apps": {
     "cccp": {
       "metadata": {
@@ -1443,9 +1443,46 @@
         },
         "dev": {
           "label": "Versão Experimental",
-          "latest_version": "0.2.0-dev.266+20261130.ce4dd38",
+          "latest_version": "0.2.0-dev.266+20261214.2f6d6f1",
           "history_limit": 10,
           "versions": [
+            {
+              "version": "0.2.0-dev.266+20261214.2f6d6f1",
+              "released_at": "2026-12-14T12:00:00Z",
+              "commit": "2f6d6f1",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "joaju-0.2.0-dev.266+20261214.2f6d6f1-linux-amd64.tar.gz",
+                  "alias": "joaju-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.266+20261214.2f6d6f1-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "1b4e288bff24d727c110c4d735390a22992babc79965a1a21d8a6983b1475f94"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "joaju-0.2.0-dev.266+20261214.2f6d6f1-linux-arm64.tar.gz",
+                  "alias": "joaju-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.266+20261214.2f6d6f1-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "10b7935a06f6e3b58ed036bfa3650011048cd1938c1d02f15b30673fbf9358b8"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "joaju-0.2.0-dev.266+20261214.2f6d6f1-windows-amd64.zip",
+                  "alias": "joaju-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.266+20261214.2f6d6f1-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-windows-x86_64.zip",
+                  "sha256": "47157c628fd990034c0f06b28ff0b1d9c3678886c62e5174c4afab29ca5bfaec"
+                }
+              ]
+            },
             {
               "version": "0.2.0-dev.266+20261130.ce4dd38",
               "released_at": "2026-11-30T12:00:00Z",
@@ -1776,43 +1813,6 @@
                   "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.249+20261123.e632233-windows-amd64.zip",
                   "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-windows-x86_64.zip",
                   "sha256": "4480f73e6e1fc0e8052ec05360254e1a2ebc7db9e2751193b5876db8eddb333e"
-                }
-              ]
-            },
-            {
-              "version": "0.2.0-dev.249+20261123.973dda4",
-              "released_at": "2026-11-23T12:00:00Z",
-              "commit": "973dda4",
-              "assets": [
-                {
-                  "target": "linux-x86_64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "joaju-0.2.0-dev.249+20261123.973dda4-linux-amd64.tar.gz",
-                  "alias": "joaju-dev-latest-linux-x86_64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.249+20261123.973dda4-linux-amd64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "6f88e2d1c17e8504f3ee9d9ac7dbfd2d90c09b17ce31ffca57699c32e5e56b8e"
-                },
-                {
-                  "target": "linux-arm64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "joaju-0.2.0-dev.249+20261123.973dda4-linux-arm64.tar.gz",
-                  "alias": "joaju-dev-latest-linux-arm64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.249+20261123.973dda4-linux-arm64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "17fa7246fb73745c1414b97695151b720d903037c2d82425fc0a4e9778d09aab"
-                },
-                {
-                  "target": "windows-x86_64",
-                  "type": "archive",
-                  "format": "zip",
-                  "filename": "joaju-0.2.0-dev.249+20261123.973dda4-windows-amd64.zip",
-                  "alias": "joaju-dev-latest-windows-x86_64.zip",
-                  "url": "https://bucket.2lp.in/downloads/joaju/nightly/joaju-0.2.0-dev.249+20261123.973dda4-windows-amd64.zip",
-                  "alias_url": "https://dist.2lp.in/joaju/dev/joaju-dev-latest-windows-x86_64.zip",
-                  "sha256": "40e69c0732f039e30657ff95ffc678927132f957a630fcbaeb10855458eeef94"
                 }
               ]
             }
@@ -2702,9 +2702,46 @@
         },
         "dev": {
           "label": "Versão Experimental",
-          "latest_version": "0.1.0-dev.42+20261026.447f942",
+          "latest_version": "0.1.0-dev.42+20261212.050a82a",
           "history_limit": 10,
           "versions": [
+            {
+              "version": "0.1.0-dev.42+20261212.050a82a",
+              "released_at": "2026-12-12T12:00:00Z",
+              "commit": "050a82a",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "tuitata-0.1.0-dev.42+20261212.050a82a-linux-amd64.tar.gz",
+                  "alias": "tuitata-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/tuitata/nightly/tuitata-0.1.0-dev.42+20261212.050a82a-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/tuitata/dev/tuitata-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "d24d03f2a4ac03ba2b56d17bfe0bb3c724e6d213e926add814a38713b84220f1"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "tuitata-0.1.0-dev.42+20261212.050a82a-linux-arm64.tar.gz",
+                  "alias": "tuitata-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/tuitata/nightly/tuitata-0.1.0-dev.42+20261212.050a82a-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/tuitata/dev/tuitata-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "ec87f622550f663dbbee9865f6e352c6744f5cb83160f452f6464f4f5a1b7e2d"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "tuitata-0.1.0-dev.42+20261212.050a82a-windows-amd64.zip",
+                  "alias": "tuitata-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/tuitata/nightly/tuitata-0.1.0-dev.42+20261212.050a82a-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/tuitata/dev/tuitata-dev-latest-windows-x86_64.zip",
+                  "sha256": "5ccfde5d98b49e2b3b9b4834e84925e42bd638a59f179af2269e5027b0ec4ca7"
+                }
+              ]
+            },
             {
               "version": "0.1.0-dev.42+20261026.447f942",
               "released_at": "2026-10-26T12:00:00Z",
@@ -3400,9 +3437,46 @@
         },
         "dev": {
           "label": "Versão Experimental",
-          "latest_version": "0.1.0-dev.76+20261129.a2f00a8",
+          "latest_version": "0.1.0-dev.77+20261212.aba29fa",
           "history_limit": 10,
           "versions": [
+            {
+              "version": "0.1.0-dev.77+20261212.aba29fa",
+              "released_at": "2026-12-12T12:00:00Z",
+              "commit": "aba29fa",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "hendu-0.1.0-dev.77+20261212.aba29fa-linux-amd64.tar.gz",
+                  "alias": "hendu-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/hendu/nightly/hendu-0.1.0-dev.77+20261212.aba29fa-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/hendu/dev/hendu-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "447894d5384c82d4474dcc10bb2b129f2966975aa6eb8cfd2a6823a85db68ad2"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "hendu-0.1.0-dev.77+20261212.aba29fa-linux-arm64.tar.gz",
+                  "alias": "hendu-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/hendu/nightly/hendu-0.1.0-dev.77+20261212.aba29fa-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/hendu/dev/hendu-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "ada576a2ec40832fe9d252ce31e96fea6be9de96dd6581c391df254e1fa9abf9"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "hendu-0.1.0-dev.77+20261212.aba29fa-windows-amd64.zip",
+                  "alias": "hendu-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/hendu/nightly/hendu-0.1.0-dev.77+20261212.aba29fa-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/hendu/dev/hendu-dev-latest-windows-x86_64.zip",
+                  "sha256": "42a7e77c75a7e43758f503f23c7e890a140ce4f064e477cd11125761ac4cf322"
+                }
+              ]
+            },
             {
               "version": "0.1.0-dev.76+20261129.a2f00a8",
               "released_at": "2026-11-29T12:00:00Z",
@@ -3571,9 +3645,305 @@
         },
         "dev": {
           "label": "Versão Experimental",
-          "latest_version": "0.1.0-dev.426+20261120.e6db895",
+          "latest_version": "0.1.0-dev.437+20261214.83f8bdc",
           "history_limit": 10,
           "versions": [
+            {
+              "version": "0.1.0-dev.437+20261214.83f8bdc",
+              "released_at": "2026-12-14T12:00:00Z",
+              "commit": "83f8bdc",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "mandu-0.1.0-dev.437+20261214.83f8bdc-linux-amd64.tar.gz",
+                  "alias": "mandu-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261214.83f8bdc-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "7596280a322e4c6172bf0aa7564a67b268f915c0d9f27b82e367058e4bf684da"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "mandu-0.1.0-dev.437+20261214.83f8bdc-linux-arm64.tar.gz",
+                  "alias": "mandu-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261214.83f8bdc-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "ccf5fd283e8a7c77de0608e684f5f447547220cd3fcc34410b681610c34993b5"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "mandu-0.1.0-dev.437+20261214.83f8bdc-windows-amd64.zip",
+                  "alias": "mandu-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261214.83f8bdc-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-windows-x86_64.zip",
+                  "sha256": "b8ffdec78a17713bee384f4253dc06f2836d76dc9c6171657db98b7cd9d1edf4"
+                }
+              ]
+            },
+            {
+              "version": "0.1.0-dev.437+20261214.64f5d43",
+              "released_at": "2026-12-14T12:00:00Z",
+              "commit": "64f5d43",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "mandu-0.1.0-dev.437+20261214.64f5d43-linux-amd64.tar.gz",
+                  "alias": "mandu-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261214.64f5d43-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "6bb535302ee2582a0187ba7b6df1907f54ca16c60e518576a0808162335d69ae"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "mandu-0.1.0-dev.437+20261214.64f5d43-linux-arm64.tar.gz",
+                  "alias": "mandu-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261214.64f5d43-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "7eddc5f775529dff609746df7f38b1420d8676b2424c7d38b7f8712314e94198"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "mandu-0.1.0-dev.437+20261214.64f5d43-windows-amd64.zip",
+                  "alias": "mandu-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261214.64f5d43-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-windows-x86_64.zip",
+                  "sha256": "25f0919dfdcf24e2c234ed841a5b979bc1da8fb5038c642feef77066330e9023"
+                }
+              ]
+            },
+            {
+              "version": "0.1.0-dev.437+20261213.d775055",
+              "released_at": "2026-12-13T12:00:00Z",
+              "commit": "d775055",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "mandu-0.1.0-dev.437+20261213.d775055-linux-amd64.tar.gz",
+                  "alias": "mandu-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261213.d775055-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "1fb8eee022e90bf491e5996cc5ce35a80293d7f0c7c51674268954ce072df2d5"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "mandu-0.1.0-dev.437+20261213.d775055-linux-arm64.tar.gz",
+                  "alias": "mandu-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261213.d775055-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "b63803d2bc6d61d90687b8a96cf22ba1bfee7ab98408e17d34b88650d2f184f9"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "mandu-0.1.0-dev.437+20261213.d775055-windows-amd64.zip",
+                  "alias": "mandu-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261213.d775055-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-windows-x86_64.zip",
+                  "sha256": "7aa1e8b4932b22036a5212bb2a3740ecf591b5267e4ac55c95b1de20d75e15bf"
+                }
+              ]
+            },
+            {
+              "version": "0.1.0-dev.437+20261212.2fd69d7",
+              "released_at": "2026-12-12T12:00:00Z",
+              "commit": "2fd69d7",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "mandu-0.1.0-dev.437+20261212.2fd69d7-linux-amd64.tar.gz",
+                  "alias": "mandu-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261212.2fd69d7-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "54639f7da9aa9bfeb7659f1da54a13c5a30ee8ad560192699dc8c3dfe0bd34af"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "mandu-0.1.0-dev.437+20261212.2fd69d7-linux-arm64.tar.gz",
+                  "alias": "mandu-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261212.2fd69d7-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "fd8ad92941807a953ba1b0254ba26aeda13e5199635cfc4b9a7a3d5bf505e56e"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "mandu-0.1.0-dev.437+20261212.2fd69d7-windows-amd64.zip",
+                  "alias": "mandu-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261212.2fd69d7-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-windows-x86_64.zip",
+                  "sha256": "7fc7ecf6caf26f016eaaf46b1b8d731a1fbd3c894b6d3ede8e64daa8349323ca"
+                }
+              ]
+            },
+            {
+              "version": "0.1.0-dev.437+20261212.e74aa8c",
+              "released_at": "2026-12-12T12:00:00Z",
+              "commit": "e74aa8c",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "mandu-0.1.0-dev.437+20261212.e74aa8c-linux-amd64.tar.gz",
+                  "alias": "mandu-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261212.e74aa8c-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "c77c1bc748e8f8e92c0bc7f40929e47d52b45908d3e24b764e8f31b938bf7577"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "mandu-0.1.0-dev.437+20261212.e74aa8c-linux-arm64.tar.gz",
+                  "alias": "mandu-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261212.e74aa8c-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "4e7e4f3367563deb94a8059253d869f6f7a6784f44e3f1faef2dd6ac0ca9e225"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "mandu-0.1.0-dev.437+20261212.e74aa8c-windows-amd64.zip",
+                  "alias": "mandu-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261212.e74aa8c-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-windows-x86_64.zip",
+                  "sha256": "6c10831d24f4705cd2ec0980cfcdaba4d19ce9549e141f314480b07bfd7abde4"
+                }
+              ]
+            },
+            {
+              "version": "0.1.0-dev.437+20261212.4e1c6a0",
+              "released_at": "2026-12-12T12:00:00Z",
+              "commit": "4e1c6a0",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "mandu-0.1.0-dev.437+20261212.4e1c6a0-linux-amd64.tar.gz",
+                  "alias": "mandu-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261212.4e1c6a0-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "c45ec757799405a8cb881b2800b1f0049bab38298a42fb8bf9a34ca5d3dbfab6"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "mandu-0.1.0-dev.437+20261212.4e1c6a0-linux-arm64.tar.gz",
+                  "alias": "mandu-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261212.4e1c6a0-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "7350ab0625dab0017822a187ef1b90a89e09ad5fdd4b5ab480a251277cd3f2e9"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "mandu-0.1.0-dev.437+20261212.4e1c6a0-windows-amd64.zip",
+                  "alias": "mandu-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261212.4e1c6a0-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-windows-x86_64.zip",
+                  "sha256": "6d60b6fb78ca39a423b2771370021267ca725227e8b1f8900e71a97457d90385"
+                }
+              ]
+            },
+            {
+              "version": "0.1.0-dev.437+20261212.0172c5c",
+              "released_at": "2026-12-12T12:00:00Z",
+              "commit": "0172c5c",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "mandu-0.1.0-dev.437+20261212.0172c5c-linux-amd64.tar.gz",
+                  "alias": "mandu-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261212.0172c5c-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "6db2b94bd065ead9839bd43b395ab73adea4a09eaf64dd4a93e32898f013d445"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "mandu-0.1.0-dev.437+20261212.0172c5c-linux-arm64.tar.gz",
+                  "alias": "mandu-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261212.0172c5c-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "d12045f9c1c01947d3699646fb6a0b24b14e6be95a8d566ae8435ee3b0baa0da"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "mandu-0.1.0-dev.437+20261212.0172c5c-windows-amd64.zip",
+                  "alias": "mandu-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261212.0172c5c-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-windows-x86_64.zip",
+                  "sha256": "5fc5e4d6be289377efe703ebca7b4cff87828c616b3acc9d61cf47990e390023"
+                }
+              ]
+            },
+            {
+              "version": "0.1.0-dev.436+20261201.bf6300d",
+              "released_at": "2026-12-01T12:00:00Z",
+              "commit": "bf6300d",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "mandu-0.1.0-dev.436+20261201.bf6300d-linux-amd64.tar.gz",
+                  "alias": "mandu-dev-latest-linux-x86_64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.436+20261201.bf6300d-linux-amd64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-x86_64.tar.gz",
+                  "sha256": "9b489521040c183731c099ddd46edbbcbe90a41463d8e4f956a37e0f242a148b"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "archive",
+                  "format": "tar.gz",
+                  "filename": "mandu-0.1.0-dev.436+20261201.bf6300d-linux-arm64.tar.gz",
+                  "alias": "mandu-dev-latest-linux-arm64.tar.gz",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.436+20261201.bf6300d-linux-arm64.tar.gz",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-arm64.tar.gz",
+                  "sha256": "4630dd4701a7850fd99e09267e2f7db2c7bf366dc2c88e5fd1b5b529a6b1f0b7"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "archive",
+                  "format": "zip",
+                  "filename": "mandu-0.1.0-dev.436+20261201.bf6300d-windows-amd64.zip",
+                  "alias": "mandu-dev-latest-windows-x86_64.zip",
+                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.436+20261201.bf6300d-windows-amd64.zip",
+                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-windows-x86_64.zip",
+                  "sha256": "3df410a638fd1a5bfab74cf0a0573cf12a4a015f407274b2dbed43ef5d3146ca"
+                }
+              ]
+            },
             {
               "version": "0.1.0-dev.426+20261120.e6db895",
               "released_at": "2026-11-20T12:00:00Z",
@@ -3645,302 +4015,6 @@
                   "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.421+20261120.3491bf6-windows-amd64.zip",
                   "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-windows-x86_64.zip",
                   "sha256": "ca847298c4063ba32ece6d149688349c376bf3e8bd23fb95498dc443c0add755"
-                }
-              ]
-            },
-            {
-              "version": "0.1.0-dev.412+20261118.4bd0013",
-              "released_at": "2026-11-18T12:00:00Z",
-              "commit": "4bd0013",
-              "assets": [
-                {
-                  "target": "linux-x86_64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "mandu-0.1.0-dev.412+20261118.4bd0013-linux-amd64.tar.gz",
-                  "alias": "mandu-dev-latest-linux-x86_64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.412+20261118.4bd0013-linux-amd64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "b906769315e3dfe9d9ad54e3857995589b147fb29e0c193edbea9dcf54034b14"
-                },
-                {
-                  "target": "linux-arm64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "mandu-0.1.0-dev.412+20261118.4bd0013-linux-arm64.tar.gz",
-                  "alias": "mandu-dev-latest-linux-arm64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.412+20261118.4bd0013-linux-arm64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "de8b8463200981726ae2384e984a8f471db68377d3d9cd4e7647a60398a327a1"
-                },
-                {
-                  "target": "windows-x86_64",
-                  "type": "archive",
-                  "format": "zip",
-                  "filename": "mandu-0.1.0-dev.412+20261118.4bd0013-windows-amd64.zip",
-                  "alias": "mandu-dev-latest-windows-x86_64.zip",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.412+20261118.4bd0013-windows-amd64.zip",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-windows-x86_64.zip",
-                  "sha256": "6e444409ac74cdd9a0fcc8e794203f362c94cbcb5472de46f1baef38dc552ed0"
-                }
-              ]
-            },
-            {
-              "version": "0.1.0-dev.405+20261118.15c68c4",
-              "released_at": "2026-11-18T12:00:00Z",
-              "commit": "15c68c4",
-              "assets": [
-                {
-                  "target": "linux-x86_64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "mandu-0.1.0-dev.405+20261118.15c68c4-linux-amd64.tar.gz",
-                  "alias": "mandu-dev-latest-linux-x86_64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.405+20261118.15c68c4-linux-amd64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "42e6e2341c05f9a40ff5c313f566c3e499970630dbc03454af74b97594bc36e4"
-                },
-                {
-                  "target": "linux-arm64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "mandu-0.1.0-dev.405+20261118.15c68c4-linux-arm64.tar.gz",
-                  "alias": "mandu-dev-latest-linux-arm64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.405+20261118.15c68c4-linux-arm64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "f17a5013ff645968f264c34fc3131ffec3f6623f22354beae76c5c197e77feb4"
-                },
-                {
-                  "target": "windows-x86_64",
-                  "type": "archive",
-                  "format": "zip",
-                  "filename": "mandu-0.1.0-dev.405+20261118.15c68c4-windows-amd64.zip",
-                  "alias": "mandu-dev-latest-windows-x86_64.zip",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.405+20261118.15c68c4-windows-amd64.zip",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-windows-x86_64.zip",
-                  "sha256": "4b1122550d8ea459e68b63190014ae3c042984028c6bc56287e102a64e8e412b"
-                }
-              ]
-            },
-            {
-              "version": "0.1.0-dev.398+20261109.af807c8",
-              "released_at": "2026-11-09T12:00:00Z",
-              "commit": "af807c8",
-              "assets": [
-                {
-                  "target": "linux-x86_64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "mandu-0.1.0-dev.398+20261109.af807c8-linux-amd64.tar.gz",
-                  "alias": "mandu-dev-latest-linux-x86_64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.398+20261109.af807c8-linux-amd64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "1c7744461656f1c12c85f25cde028de61f6e904851569439911f9c298b0e8cf7"
-                },
-                {
-                  "target": "linux-arm64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "mandu-0.1.0-dev.398+20261109.af807c8-linux-arm64.tar.gz",
-                  "alias": "mandu-dev-latest-linux-arm64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.398+20261109.af807c8-linux-arm64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "a071c7f4bc48d5d15d830f47861ef06a32a169f654b80351b48408a0d6de9c66"
-                },
-                {
-                  "target": "windows-x86_64",
-                  "type": "archive",
-                  "format": "zip",
-                  "filename": "mandu-0.1.0-dev.398+20261109.af807c8-windows-amd64.zip",
-                  "alias": "mandu-dev-latest-windows-x86_64.zip",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.398+20261109.af807c8-windows-amd64.zip",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-windows-x86_64.zip",
-                  "sha256": "d405e6447f2c48c6e9e579aca7c82c6e57b5fe007ed18a7ba3837e5136dc8418"
-                }
-              ]
-            },
-            {
-              "version": "0.1.0-dev.388+20261109.ed41900",
-              "released_at": "2026-11-09T12:00:00Z",
-              "commit": "ed41900",
-              "assets": [
-                {
-                  "target": "linux-x86_64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "mandu-0.1.0-dev.388+20261109.ed41900-linux-amd64.tar.gz",
-                  "alias": "mandu-dev-latest-linux-x86_64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.388+20261109.ed41900-linux-amd64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "210ce406d292d8c04f3276e8905c19a6aa0a282ba994c41153d1635e137386db"
-                },
-                {
-                  "target": "linux-arm64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "mandu-0.1.0-dev.388+20261109.ed41900-linux-arm64.tar.gz",
-                  "alias": "mandu-dev-latest-linux-arm64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.388+20261109.ed41900-linux-arm64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "f27c0d503e274cd703c1845b7a5ea0c592fcf3e40bf57e62a5776f7f239d5bff"
-                },
-                {
-                  "target": "windows-x86_64",
-                  "type": "archive",
-                  "format": "zip",
-                  "filename": "mandu-0.1.0-dev.388+20261109.ed41900-windows-amd64.zip",
-                  "alias": "mandu-dev-latest-windows-x86_64.zip",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.388+20261109.ed41900-windows-amd64.zip",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-windows-x86_64.zip",
-                  "sha256": "056b1a4239332256a6e370ae422abfd9bb76116dbc6c550ff2cff292b5ec5877"
-                }
-              ]
-            },
-            {
-              "version": "0.1.0-dev.381+20261109.83b75ef",
-              "released_at": "2026-11-09T12:00:00Z",
-              "commit": "83b75ef",
-              "assets": [
-                {
-                  "target": "linux-x86_64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "mandu-0.1.0-dev.381+20261109.83b75ef-linux-amd64.tar.gz",
-                  "alias": "mandu-dev-latest-linux-x86_64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.381+20261109.83b75ef-linux-amd64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "c4054b832ef53ef7552901eb46a58f46ea2adebacb247d75891acef8e3b71a55"
-                },
-                {
-                  "target": "linux-arm64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "mandu-0.1.0-dev.381+20261109.83b75ef-linux-arm64.tar.gz",
-                  "alias": "mandu-dev-latest-linux-arm64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.381+20261109.83b75ef-linux-arm64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "e78f1c0f2aa5b81aaed787aa3373d9839fe514c83aac232cf197631255db5606"
-                },
-                {
-                  "target": "windows-x86_64",
-                  "type": "archive",
-                  "format": "zip",
-                  "filename": "mandu-0.1.0-dev.381+20261109.83b75ef-windows-amd64.zip",
-                  "alias": "mandu-dev-latest-windows-x86_64.zip",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.381+20261109.83b75ef-windows-amd64.zip",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-windows-x86_64.zip",
-                  "sha256": "a731938b21a92a79f7ca4f263f9911f6b331c51ae43d7bbbfdd754780125b8f8"
-                }
-              ]
-            },
-            {
-              "version": "0.1.0-dev.375+20261109.f2f75c7",
-              "released_at": "2026-11-09T12:00:00Z",
-              "commit": "f2f75c7",
-              "assets": [
-                {
-                  "target": "linux-x86_64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "mandu-0.1.0-dev.375+20261109.f2f75c7-linux-amd64.tar.gz",
-                  "alias": "mandu-dev-latest-linux-x86_64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.375+20261109.f2f75c7-linux-amd64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "fc08c8f1b912d2195f42022c338083801abe6c6a7930d094634f188ee4f37c01"
-                },
-                {
-                  "target": "linux-arm64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "mandu-0.1.0-dev.375+20261109.f2f75c7-linux-arm64.tar.gz",
-                  "alias": "mandu-dev-latest-linux-arm64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.375+20261109.f2f75c7-linux-arm64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "81a592d96224afa2e222acb60d27e30198c6c8d30cbf3b7301c785f3dba0a7b4"
-                },
-                {
-                  "target": "windows-x86_64",
-                  "type": "archive",
-                  "format": "zip",
-                  "filename": "mandu-0.1.0-dev.375+20261109.f2f75c7-windows-amd64.zip",
-                  "alias": "mandu-dev-latest-windows-x86_64.zip",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.375+20261109.f2f75c7-windows-amd64.zip",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-windows-x86_64.zip",
-                  "sha256": "d729281dbe2a406b1c4e0494c81336acea9c0c0d5b5745189400fdd603bb1314"
-                }
-              ]
-            },
-            {
-              "version": "0.1.0-dev.368+20261108.4187779",
-              "released_at": "2026-11-08T12:00:00Z",
-              "commit": "4187779",
-              "assets": [
-                {
-                  "target": "linux-x86_64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "mandu-0.1.0-dev.368+20261108.4187779-linux-amd64.tar.gz",
-                  "alias": "mandu-dev-latest-linux-x86_64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.368+20261108.4187779-linux-amd64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "8dc5045788239a1e717ddd5c0a4dd2314018376a682a95006bb4860366347239"
-                },
-                {
-                  "target": "linux-arm64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "mandu-0.1.0-dev.368+20261108.4187779-linux-arm64.tar.gz",
-                  "alias": "mandu-dev-latest-linux-arm64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.368+20261108.4187779-linux-arm64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "be99f09611bc0c98acd3df8531636adc0e18674d09d47cbe4a9e8e1cb6bc50ae"
-                },
-                {
-                  "target": "windows-x86_64",
-                  "type": "archive",
-                  "format": "zip",
-                  "filename": "mandu-0.1.0-dev.368+20261108.4187779-windows-amd64.zip",
-                  "alias": "mandu-dev-latest-windows-x86_64.zip",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.368+20261108.4187779-windows-amd64.zip",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-windows-x86_64.zip",
-                  "sha256": "203597fdf25756e2452e14aaf6e2a1213c249a21684f7841ec670bd4f8cf3d1f"
-                }
-              ]
-            },
-            {
-              "version": "0.1.0-dev.354+20261103.06bb129",
-              "released_at": "2026-11-03T12:00:00Z",
-              "commit": "06bb129",
-              "assets": [
-                {
-                  "target": "linux-x86_64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "mandu-0.1.0-dev.354+20261103.06bb129-linux-amd64.tar.gz",
-                  "alias": "mandu-dev-latest-linux-x86_64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.354+20261103.06bb129-linux-amd64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "5aa9a4c7c57bceda894aaae3316da35b7eca8df8182ff52c6c3732c97348b192"
-                },
-                {
-                  "target": "linux-arm64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "mandu-0.1.0-dev.354+20261103.06bb129-linux-arm64.tar.gz",
-                  "alias": "mandu-dev-latest-linux-arm64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.354+20261103.06bb129-linux-arm64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "16bb5d692372e71473e977be872f3a0627014213048f8a56536bc3de359ca3ec"
-                },
-                {
-                  "target": "windows-x86_64",
-                  "type": "archive",
-                  "format": "zip",
-                  "filename": "mandu-0.1.0-dev.354+20261103.06bb129-windows-amd64.zip",
-                  "alias": "mandu-dev-latest-windows-x86_64.zip",
-                  "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.354+20261103.06bb129-windows-amd64.zip",
-                  "alias_url": "https://dist.2lp.in/mandu/dev/mandu-dev-latest-windows-x86_64.zip",
-                  "sha256": "db4861f346aee65a138a4d8296e7994968841659393026b5410814f8c023d18e"
                 }
               ]
             }
