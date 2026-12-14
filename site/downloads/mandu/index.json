@@ -4,9 +4,22 @@
   "description": "Editor brutalista de notas em texto puro, Markdown e Joaju",
   "repo": "https://gambi.2lp.in/lumen/mandu",
   "stable_latest": "",
-  "nightly_latest": "0.1.0-dev.437+20261213.d775055",
+  "nightly_latest": "0.1.0-dev.437+20261214.64f5d43",
   "stables": [],
   "nightlies": [
+    {
+      "version": "0.1.0-dev.437+20261214.64f5d43",
+      "date": "2026-12-14",
+      "sha256": "6bb535302ee2582a0187ba7b6df1907f54ca16c60e518576a0808162335d69ae",
+      "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261214.64f5d43-linux-amd64.tar.gz",
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261214.64f5d43-linux-amd64.tar.gz",
+          "binary_url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.437+20261214.64f5d43-linux-amd64.tar.gz",
+          "sha256": "6bb535302ee2582a0187ba7b6df1907f54ca16c60e518576a0808162335d69ae"
+        }
+      }
+    },
     {
       "version": "0.1.0-dev.437+20261213.d775055",
       "date": "2026-12-13",
@@ -211,29 +224,6 @@
           "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.412+20261118.4bd0013-windows-amd64.zip",
           "binary_url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.412+20261118.4bd0013-windows-amd64.zip",
           "sha256": "6e444409ac74cdd9a0fcc8e794203f362c94cbcb5472de46f1baef38dc552ed0"
-        }
-      }
-    },
-    {
-      "version": "0.1.0-dev.405+20261118.15c68c4",
-      "date": "2026-11-18",
-      "sha256": "42e6e2341c05f9a40ff5c313f566c3e499970630dbc03454af74b97594bc36e4",
-      "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.405+20261118.15c68c4-linux-amd64.tar.gz",
-      "artifacts": {
-        "linux-amd64": {
-          "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.405+20261118.15c68c4-linux-amd64.tar.gz",
-          "binary_url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.405+20261118.15c68c4-linux-amd64.tar.gz",
-          "sha256": "42e6e2341c05f9a40ff5c313f566c3e499970630dbc03454af74b97594bc36e4"
-        },
-        "linux-arm64": {
-          "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.405+20261118.15c68c4-linux-arm64.tar.gz",
-          "binary_url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.405+20261118.15c68c4-linux-arm64.tar.gz",
-          "sha256": "f17a5013ff645968f264c34fc3131ffec3f6623f22354beae76c5c197e77feb4"
-        },
-        "windows-x86_64": {
-          "url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.405+20261118.15c68c4-windows-amd64.zip",
-          "binary_url": "https://bucket.2lp.in/downloads/mandu/nightly/mandu-0.1.0-dev.405+20261118.15c68c4-windows-amd64.zip",
-          "sha256": "4b1122550d8ea459e68b63190014ae3c042984028c6bc56287e102a64e8e412b"
         }
       }
     }
