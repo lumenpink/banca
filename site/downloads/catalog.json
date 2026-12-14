@@ -1,6 +1,6 @@
 {
   "$schema": "./catalog.schema.json",
-  "updated_at": "2026-12-14T10:04:51.170997+00:00",
+  "updated_at": "2026-12-14T10:11:54.841048+00:00",
   "apps": {
     "cccp": {
       "metadata": {
@@ -4025,7 +4025,7 @@
     "tatupeba": {
       "metadata": {
         "name": "Tatupeba",
-        "description": "Blindagem e firewall de borda com regras atômicas",
+        "description": "Extrator e sincronizador contínuo do acervo Zotero para o cofre Obsidian e base de conhecimento",
         "homepage": "https://2lp.in/tatupeba",
         "repo": "https://gambi.2lp.in/lumen/tatupeba"
       },
