@@ -19,7 +19,7 @@ jobs:
     name: "Curate Release & Update Catalog"
     runs-on: ubuntu-latest
     container:
-      image: gambi.2lp.in/lumen/gost-ci-banca:latest
+      image: ghcr.io/lumenpink/gost-ci-banca:latest
     steps:
       - uses: actions/checkout@v4
       - name: "Executar Orquestrador da Banca"

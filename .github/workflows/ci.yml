@@ -1,0 +1,57 @@
+# Espelho de checks pro GitHub Actions.
+# Contrato: docs/dev/ci-e-espelho-github.md
+# Canonico (Gambi): .forgejo/workflows/ci.yml — este arquivo espelha
+# SOMENTE o job de checks (`test`) de la, na mesma imagem hermetica
+# publicada no GHCR. O job `deploy-site` (publish do bundle pro
+# Kombinat) e o dispatch.yml inteiro nao rodam aqui: publicacao e
+# despacho continuam exclusivos de casa. Nenhum segredo neste arquivo.
+name: CI (checks)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: "Validate Banca Site & Build"
+    # Guarda: se a Forgejo ler este arquivo pelo fallback, o job e pulado.
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/lumenpink/gost-ci-banca:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Passo so do espelho (contrato, ticket #80): em job de conteiner o
+      # safe.directory que o checkout registra vale so pra HOME temporaria
+      # dele; sem registrar de novo, o git do conteiner recusa o workspace
+      # por dubious ownership e o cccp nao encontra o repositorio.
+      - name: "Registrar workspace como safe.directory"
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: "Verify Essential Files & Build"
+        run: |
+          test -f .gost/GOST.md || { echo ".gost/GOST.md missing"; exit 1; }
+          cccp hook -i
+          cccp check --strict
+          black --check scripts/ || true
+          ./tests/test-ci-hooks-install.sh
+          test -f README.md || { echo "README.md missing"; exit 1; }
+          test -f LICENSE || { echo "LICENSE missing"; exit 1; }
+          test -f VERSION || { echo "VERSION missing"; exit 1; }
+          test -f site/_headers || { echo "site/_headers missing"; exit 1; }
+          sh -n build.sh || { echo "Syntax error in build.sh"; exit 1; }
+          ./build.sh
+          test -f site/index.html || { echo "site/index.html missing after build"; exit 1; }
+          python3 scripts/gerar-pratilera.py
+          ./tests/test-pratilera.sh
+          echo "All essential files, static build and Pratilera F-Droid store validated successfully."
+
+      # Passo so do espelho (contrato, ticket #80): confere o proprio
+      # contrato do espelho a cada run — guarda, imagem GHCR, nenhum
+      # segredo, nenhum publish/dispatch fora de casa.
+      - name: "Contract Test (Mirror)"
+        run: ./tests/test-github-workflow.sh

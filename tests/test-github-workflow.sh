@@ -53,7 +53,7 @@ if [ -f "$GH_WORKFLOW" ]; then
     check "espelho não publica bundle (sem cccp package upload)" \
         bash -c "! grep -q 'cccp package upload' '$GH_WORKFLOW'"
     check "espelho não tem job deploy-site" \
-        bash -c "! grep -q 'deploy-site' '$GH_WORKFLOW'"
+        bash -c "! grep -qE '^[[:space:]]+deploy-site:' '$GH_WORKFLOW'"
     check "espelho não tem mecanismo de dispatch" \
         bash -c "! grep -qi 'repository_dispatch' '$GH_WORKFLOW'"
     check "espelho roda os checks (cccp check --strict)" \
