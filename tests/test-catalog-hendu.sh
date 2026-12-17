@@ -28,8 +28,8 @@ with open('$DATA_FILE') as f:
     data = json.load(f)
 hendu = next((p for p in data if p.get('name') == 'hendu'), None)
 assert hendu is not None, 'hendu não encontrado em data/projects.json'
-assert hendu.get('slug') == 'lumenpink/hendu', f'slug {hendu.get(\"slug\")} != lumenpink/hendu'
-assert hendu.get('forge') == 'codeberg', 'forge != codeberg'
+assert hendu.get('slug') == 'lumen/hendu', f'slug {hendu.get(\"slug\")} != lumen/hendu'
+assert hendu.get('forge') == 'gambi', 'forge != gambi'
 assert hendu.get('category') in ['apps', 'terminal', 'indieweb', 'editorial', 'pesquisa', 'governance'], 'categoria inválida'
 assert 'accessibility' in hendu.get('topics', []), 'tópico accessibility ausente'
 assert hendu.get('banner') == 'assets/banners/hendu-banner.png', 'banner incorreto'
@@ -71,7 +71,7 @@ fi
 # 4. Validar renderização do cartão na vitrine compilada
 echo -n "-> 4. Verificando renderização do Hendu na vitrine site/index.html... "
 if [ -f "$SITE_HTML" ]; then
-    if grep -qi "hendu" "$SITE_HTML" && grep -q "lumenpink/hendu" "$SITE_HTML"; then
+    if grep -qi "hendu" "$SITE_HTML" && grep -q "gambi.2lp.in/lumen/hendu" "$SITE_HTML"; then
         echo "✅ OK"
     else
         echo "❌ FALHOU (Hendu não encontrado em site/index.html)"
