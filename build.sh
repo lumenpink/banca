@@ -180,6 +180,10 @@ cat << 'EOF' > "$OUTPUT_HTML"
       padding: 0;
     }
 
+    /* Mobile-first (ticket #120): a base é o telemóvel; os valores de
+       desktop entram por @media (min-width: …) no fim desta folha. */
+    img { max-width: 100%; }
+
     body {
       background-color: var(--bg);
       background-image: 
@@ -189,7 +193,7 @@ cat << 'EOF' > "$OUTPUT_HTML"
       color: var(--ink);
       font-family: var(--font-mono);
       line-height: 1.5;
-      padding: 1.5rem 1rem 4rem;
+      padding: 1rem 0.75rem 3rem;
     }
 
     .container {
@@ -201,8 +205,8 @@ cat << 'EOF' > "$OUTPUT_HTML"
     header {
       background: var(--paper);
       border: var(--border);
-      box-shadow: 8px 8px 0px var(--ink);
-      padding: 2rem 1.5rem;
+      box-shadow: 5px 5px 0px var(--ink);
+      padding: 1.25rem 1rem;
       margin-bottom: 2rem;
       position: relative;
       transform: rotate(-0.3deg);
@@ -211,10 +215,11 @@ cat << 'EOF' > "$OUTPUT_HTML"
     .tape-top {
       position: absolute;
       top: -14px;
-      left: 30px;
+      left: 12px;
+      max-width: calc(100% - 2rem);
       background: var(--tape);
       border: 1px dashed rgba(0,0,0,0.4);
-      padding: 4px 20px;
+      padding: 4px 10px;
       font-size: 0.75rem;
       font-weight: bold;
       transform: rotate(-3deg);
@@ -246,9 +251,11 @@ cat << 'EOF' > "$OUTPUT_HTML"
       background: var(--ink);
       color: var(--yellow);
       padding: 0.4rem 0.8rem;
-      font-size: 0.9rem;
+      font-size: 0.8rem;
       font-weight: bold;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
+      max-width: 100%;
+      overflow-wrap: break-word;
       display: inline-block;
       margin-top: 0.5rem;
     }
@@ -281,12 +288,13 @@ cat << 'EOF' > "$OUTPUT_HTML"
       background: var(--paper);
       border: var(--border);
       box-shadow: var(--shadow);
-      padding: 1.25rem;
+      padding: 1rem;
       margin-bottom: 2rem;
       display: flex;
+      flex-direction: column;
       flex-wrap: wrap;
       gap: 1rem;
-      align-items: center;
+      align-items: stretch;
       justify-content: space-between;
     }
 
@@ -323,9 +331,10 @@ cat << 'EOF' > "$OUTPUT_HTML"
     }
 
     .search-box {
-      flex: 1;
-      min-width: 260px;
-      max-width: 400px;
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: none;
+      width: 100%;
     }
 
     .search-input {
@@ -389,8 +398,8 @@ cat << 'EOF' > "$OUTPUT_HTML"
     /* GRID DE PROJETOS */
     .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 1.75rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+      gap: 1.25rem;
     }
 
     /* CARD INDIVIDUAL */
@@ -506,7 +515,7 @@ cat << 'EOF' > "$OUTPUT_HTML"
 
     /* CORPO DO CARD */
     .zine-body {
-      padding: 1.25rem;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -552,6 +561,7 @@ cat << 'EOF' > "$OUTPUT_HTML"
 
     .zine-actions {
       display: flex;
+      flex-direction: column;
       flex-wrap: wrap;
       gap: 0.6rem;
       border-top: 1px solid #e0ded8;
@@ -602,7 +612,7 @@ cat << 'EOF' > "$OUTPUT_HTML"
       background: var(--paper);
       border: var(--border);
       box-shadow: var(--shadow);
-      padding: 2rem 1.5rem;
+      padding: 1.25rem 1rem;
       text-align: center;
       transform: rotate(0.2deg);
     }
@@ -610,6 +620,7 @@ cat << 'EOF' > "$OUTPUT_HTML"
     .footer-line {
       font-size: 0.95rem;
       margin-bottom: 0.6rem;
+      overflow-wrap: break-word;
     }
 
     .footer-identity {
@@ -630,6 +641,71 @@ cat << 'EOF' > "$OUTPUT_HTML"
       font-size: 1.2rem;
       font-weight: bold;
       display: none;
+    }
+
+    /* PRATILERA (contrapartida CSS dos estilos inline, ticket #120) */
+    .pratilera-actions > * {
+      max-width: 100%;
+    }
+
+    .pratilera-url {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    /* =========================================================================
+       BREAKPOINTS MOBILE-FIRST (ticket #120)
+       A base acima é o telemóvel; daqui para baixo só se acrescenta largura.
+       ========================================================================= */
+    @media (min-width: 640px) {
+      body {
+        padding: 1.5rem 1rem 4rem;
+      }
+
+      header {
+        padding: 2rem 1.5rem;
+        box-shadow: 8px 8px 0px var(--ink);
+      }
+
+      .tape-top {
+        left: 30px;
+        padding: 4px 20px;
+      }
+
+      .brand-sub {
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+      }
+
+      .controls-panel {
+        padding: 1.25rem;
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .search-box {
+        min-width: 260px;
+        max-width: 400px;
+        width: auto;
+      }
+
+      .zine-body {
+        padding: 1.25rem;
+      }
+
+      .zine-actions {
+        flex-direction: row;
+      }
+
+      footer {
+        padding: 2rem 1.5rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .catalog-grid {
+        gap: 1.75rem;
+      }
     }
   </style>
 </head>
@@ -666,14 +742,14 @@ cat << 'EOF' > "$OUTPUT_HTML"
         <p style="margin: 0 0 0.8rem 0; font-size: 0.92rem; line-height: 1.5; color: #222;">
           A prateleira de aplicativos Android dos projetos da Banca (La Craia, Simbiótyka, Lauda, Mocambo...). Direto no seu celular, sem rastreamento nem loja de big tech, com atualizações automáticas via <strong>Droid-ify</strong>, <strong>Neo Store</strong> ou <strong>F-Droid</strong>.
         </p>
-        <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.8rem;">
+        <div class="pratilera-actions" style="display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.8rem;">
           <button type="button" onclick="navigator.clipboard.writeText('https://banca.2lp.in/pratilera'); const b=this; const orig=b.innerHTML; b.innerHTML='✓ COPIADO!'; setTimeout(()=>b.innerHTML=orig, 2000);" style="background: #e60050; color: #fff; border: 2px solid #000; padding: 0.6rem 1.2rem; font-weight: bold; font-family: monospace; font-size: 0.9rem; box-shadow: 2px 2px 0 #000; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">
             📋 COPIAR ENDEREÇO DA PRATILERA
           </button>
           <a href="/pratilera/index-v1.json" style="background: #f0f0f0; border: 2px solid #000; color: #000; text-decoration: none; padding: 0.55rem 1rem; font-family: monospace; font-size: 0.85rem; font-weight: bold;">
             📋 ÍNDICE JSON
           </a>
-          <code style="background: #eee; padding: 0.55rem 0.8rem; border: 1px dashed #000; font-size: 0.85rem; color: #000;">https://banca.2lp.in/pratilera</code>
+          <code class="pratilera-url" style="background: #eee; padding: 0.55rem 0.8rem; border: 1px dashed #000; font-size: 0.85rem; color: #000;">https://banca.2lp.in/pratilera</code>
         </div>
         <div style="background: #f9f9f9; border-left: 4px solid #e60050; padding: 0.6rem 0.8rem; font-size: 0.82rem; font-family: monospace; color: #333;">
           💡 <strong>Aceite de rotas &amp; Dica da calçada:</strong> A Pratilera aceita erros para mais e para menos! Digitou <em>/patilera</em> na correria (erro para menos) ou <em>/prateleira</em> no português fino (erro para mais) — ou até <em>/repo</em> —, relaxa que nossos redirecionamentos 301 levam tudo certinho pro mesmo lugar. Só lembre que no formulário do Droid-ify/F-Droid deve ser sempre o endereço canônico <code>https://banca.2lp.in/pratilera</code>.
