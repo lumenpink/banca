@@ -24,7 +24,15 @@ chk "grelha fluida no HTML gerado" grep -q "minmax(min(340px, 100%), 1fr)" "$H"
 chk "sem minmax(340px nu" sh -c "! grep -Eq 'minmax\(340px,' $B"
 
 # Busca: sem min-width que estoure o painel na base
-chk "search-box sem min-width 260px na base" sh -c "! grep -q 'min-width: 260px' $B"
+chk "search-box sem min-width 260px na base" python3 -c "
+css=open('$B').read()
+base=css.split('@media (min-width: 640px)')[0]
+import sys; sys.exit(0 if 'min-width: 260px' not in base else 1)
+"
+chk "min-width 260px só dentro do breakpoint" python3 -c "
+css=open('$B').read()
+import sys; sys.exit(0 if 'min-width: 260px' in css.split('@media (min-width: 640px)',1)[1] else 1)
+"
 chk "search-box com min-width 0" grep -q "min-width: 0" "$B"
 
 # Fita decorativa contida
