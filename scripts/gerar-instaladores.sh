@@ -32,6 +32,44 @@ APPS=(
   "pult"
 )
 
+# banca#102: apps com o canal nightly SUSPENSO. O manifesto/alias
+# nightly-latest destes apps está inexistente (404) na origem; enquanto o
+# manifesto não voltar (200) — correção do gossnab#103 + re-despacho por
+# quem tem acesso ao servidor — o instalador nightly NÃO é oferecido: é
+# gerado um aviso de indisponibilidade. Para reverter: retirar o app desta
+# lista, retirar a guarda correspondente no instalador genérico abaixo e
+# regenerar. Ver docs/dev/tatupeba-nightly-suspenso-102.md
+NIGHTLY_SUSPENDED_APPS=("tatupeba")
+
+nightly_suspended() {
+  local candidate="$1" suspended
+  for suspended in "${NIGHTLY_SUSPENDED_APPS[@]}"; do
+    [ "$suspended" = "$candidate" ] && return 0
+  done
+  return 1
+}
+
+# Gera o aviso de indisponibilidade que substitui o instalador nightly
+# de um app suspenso (banca#102): sem nenhuma lógica de download.
+gerar_stub_nightly_suspenso() {
+  local app="$1"
+  local outfile="$2"
+
+  cat << EOF_STUB > "$outfile"
+#!/bin/sh
+# ==============================================================================
+# BANCA - Canal nightly temporariamente indisponível (banca#102)
+# App: $app | Canal: nightly (suspenso)
+# ==============================================================================
+printf "\n\033[1;33m[AVISO BANCA]\033[0m O canal nightly do $app está temporariamente indisponível.\n" >&2
+printf "O manifesto nightly deste app não existe neste momento (banca#102).\n" >&2
+printf "Usa o canal estável: curl -fsSL https://banca.2lp.in/install/$app | sh\n\n" >&2
+exit 1
+EOF_STUB
+
+  chmod 755 "$outfile"
+}
+
 gerar_script_app() {
   local app="$1"
   local channel="$2"
@@ -238,7 +276,12 @@ EOF_BODY
 # 1. Gerar instaladores dedicados (estável e nightly) para cada app
 for app in "${APPS[@]}"; do
   gerar_script_app "$app" "stable" "$INSTALL_DIR/$app"
-  gerar_script_app "$app" "nightly" "$INSTALL_DIR/${app}-nightly"
+  if nightly_suspended "$app"; then
+    # banca#102: nightly suspenso — aviso em vez de instalador
+    gerar_stub_nightly_suspenso "$app" "$INSTALL_DIR/${app}-nightly"
+  else
+    gerar_script_app "$app" "nightly" "$INSTALL_DIR/${app}-nightly"
+  fi
 done
 
 # 2. Gerar instalador genérico site/install.sh
@@ -271,6 +314,14 @@ for arg in "$@"; do
             ;;
     esac
 done
+
+# banca#102: canal nightly suspenso (manifesto nightly-latest inexistente).
+# Manter em sincronia com NIGHTLY_SUSPENDED_APPS no topo deste gerador.
+if [ "$CHANNEL" = "nightly" ] && [ "$APP" = "tatupeba" ]; then
+    printf "\n\033[1;33m[AVISO BANCA]\033[0m O canal nightly do tatupeba está temporariamente indisponível (banca#102).\n" >&2
+    printf "Usa o canal estável: curl -fsSL https://banca.2lp.in/install.sh | sh -s -- tatupeba\n\n" >&2
+    exit 1
+fi
 
 BANCA_URL="https://banca.2lp.in"
 
