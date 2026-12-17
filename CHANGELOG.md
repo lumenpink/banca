@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixes
+  - (vitrine) rodapé canónico de duas linhas (GOST §9.4) com versão do VERSION e selo NORMA GOST v3.2.0 (closes #106)
   - (vitrine) migrar forge/slug dos verbetes para a Gambi e fail-fast de forja desconhecida no build (closes #82, #83)
   - (ci) delegar deploy do site da Banca ao Kombinat via Generic Packages (`cccp package upload site`) (closes #66)
   - (ci) instalar hooks do maestro antes da auditoria de conformidade (closes #65)
