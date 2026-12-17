@@ -44,3 +44,12 @@ projeto é decisão posterior.
   família/doença da auditoria de 2026-12-17.
 - Lote (#111): restantes, por família, cada um com cena temática
   própria desenhada a partir do tema do projeto.
+
+## Estado após o lote de 2026-12-17
+
+- 53/53 banners em 1200×630, nenhum acima de 250 KB (média ~22 KB nos
+  desenhados; cccp 238 KB a partir do cartaz original).
+- Soma dos ficheiros servidos por defeito: ~5,0 MB → ~1,3 MB; com as
+  variantes WebP/600w ligadas por `srcset`, ~20 KB por cartão.
+- Verificação: `tests/test-banners-modelo.sh` verde; amostra visual
+  conferida em contact sheet.
