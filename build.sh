@@ -94,7 +94,7 @@ PROJECTS_HTML=$(jq -r '
   "<article class=\"zine-card" + (if .group == "comrades" then " is-comrade" else "" end) + "\" data-name=\"" + (.name | ascii_downcase) + "\" data-group=\"" + .group + "\" data-category=\"" + .category + "\" data-topics=\"" + (.topics | join(" ") | ascii_downcase) + "\" data-has-banner=\"" + (if .banner != "" then "true" else "false" end) + "\">" +
   "  <div class=\"zine-header\">" +
   (if .group == "comrades" then "    <span class=\"badge comrade-badge\">★ CCCP COMRADE</span>" else "" end) +
-  "    <span class=\"badge category-badge category-" + .category + "\">" + (if .category == "apps" then "📱 APPS" elif .category == "terminal" then "⚡ TERMINAL" elif .category == "indieweb" then "🌐 INDIEWEB" elif .category == "editorial" then "✂ EDITORIAL" elif .category == "pesquisa" then "📚 PESQUISA" elif .category == "governance" then "☭ GOST" else .category end) + "</span>" +
+  "    <span class=\"badge category-badge category-" + .category + "\">" + (if .category == "apps" then "📱 APPS" elif .category == "terminal" then "⚡ TERMINAL" elif .category == "indieweb" then "🌐 INDIEWEB" elif .category == "editorial" then "✂ EDITORIAL" elif .category == "pesquisa" then "📚 PESQUISA" elif .category == "governance" then "☭ GOST" elif .category == "hardware" then "🔧 HARDWARE" else .category end) + "</span>" +
   "    <span class=\"badge forge-badge\">" + .forge + "</span>" +
   "    <span class=\"badge license-badge\">" + .license + "</span>" +
   "  </div>" +
@@ -417,6 +417,7 @@ cat << 'EOF' > "$OUTPUT_HTML"
     .category-editorial { background: #ffd700; color: #000; border-color: #000; }
     .category-pesquisa { background: #c28e46; color: #fff; border-color: #000; }
     .category-governance { background: var(--yellow); color: #000; border-color: #000; }
+    .category-hardware { background: #ff8c42; color: #000; border-color: #000; }
 
     /* PÔSTER OU STANDBY */
     .zine-media {
@@ -667,6 +668,7 @@ cat << 'EOF' > "$OUTPUT_HTML"
         <button class="filter-btn" data-filter="editorial">✂ Editorial &amp; Arte</button>
         <button class="filter-btn" data-filter="pesquisa">📚 Pesquisa &amp; Ciência</button>
         <button class="filter-btn" data-filter="governance">☭ Governança Gosplan</button>
+        <button class="filter-btn" data-filter="hardware">🔧 Hardware &amp; Físico</button>
       </div>
       <div class="search-box">
         <input type="text" id="search-input" class="search-input" placeholder="🔍 Filtrar projetos, tópicos, tags..." autocomplete="off">

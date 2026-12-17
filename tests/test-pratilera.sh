@@ -179,7 +179,7 @@ fi
 # 11. Validar campo category em todos os 27 projetos
 echo -n "-> 11. Verificando campo category válido em todos os 27 projetos... "
 if [ -f "$DATA_FILE" ]; then
-    INVALID_CATS=$(jq '[.[] | select(.category == null or (.category != "apps" and .category != "terminal" and .category != "indieweb" and .category != "editorial" and .category != "pesquisa" and .category != "governance"))] | length' "$DATA_FILE")
+    INVALID_CATS=$(jq '[.[] | select(.category == null or (.category != "apps" and .category != "terminal" and .category != "indieweb" and .category != "editorial" and .category != "pesquisa" and .category != "governance" and .category != "hardware"))] | length' "$DATA_FILE")
     if [ "$INVALID_CATS" -eq 0 ]; then
         echo "✅ OK (todos os 27 projetos possuem categoria canônica)"
     else

@@ -29,7 +29,7 @@ echo "================================================================="
 echo "🧪 [TESTE] Registro do app fuxico na Banca (#75)"
 echo "================================================================="
 
-DESC="Compartilhamento rápido de arquivos e encurtador de links sem burocracia nem complicação"
+DESC="Compartilhamento rápido de arquivos e encurtador de links: subiu, partilhou, está no ar"
 
 # 1. DEFAULT_APPS do gerador do catálogo unificado
 check "1. fuxico em DEFAULT_APPS de scripts/banca_catalog.py" python3 -c '
@@ -38,7 +38,7 @@ apps = {slug: (name, desc, cat) for slug, name, desc, cat in bc.DEFAULT_APPS}
 assert "fuxico" in apps, "fuxico ausente de DEFAULT_APPS (banca_catalog)"
 name, desc, cat = apps["fuxico"]
 assert name == "Fuxico", name
-assert desc == "Compartilhamento rápido de arquivos e encurtador de links sem burocracia nem complicação", desc
+assert desc == "Compartilhamento rápido de arquivos e encurtador de links: subiu, partilhou, está no ar", desc
 '
 
 # 2. DEFAULT_APPS do gerenciador de rotação/manifestos
@@ -71,7 +71,7 @@ import json
 data = json.load(open("site/downloads/fuxico/index.json", encoding="utf-8"))
 assert data["app"] == "fuxico", data.get("app")
 assert data["name"] == "Fuxico", data.get("name")
-assert data["description"] == "Compartilhamento rápido de arquivos e encurtador de links sem burocracia nem complicação", data.get("description")
+assert data["description"] == "Compartilhamento rápido de arquivos e encurtador de links: subiu, partilhou, está no ar", data.get("description")
 assert data["repo"] == "https://gambi.2lp.in/lumen/fuxico", data.get("repo")
 assert data["stable_latest"] == "" and data["nightly_latest"] == ""
 assert data["stables"] == [] and data["nightlies"] == []
@@ -85,7 +85,7 @@ assert "fuxico" in cat["apps"], "fuxico ausente do catalog.json"
 entry = cat["apps"]["fuxico"]
 meta = entry["metadata"]
 assert meta["name"] == "Fuxico", meta
-assert meta["description"] == "Compartilhamento rápido de arquivos e encurtador de links sem burocracia nem complicação", meta
+assert meta["description"] == "Compartilhamento rápido de arquivos e encurtador de links: subiu, partilhou, está no ar", meta
 assert meta["homepage"] == "https://2lp.in/fuxico", meta
 assert meta["repo"] == "https://gambi.2lp.in/lumen/fuxico", meta
 stable = entry["channels"]["stable"]
