@@ -29,8 +29,8 @@ with open('$DATA_FILE') as f:
     data = json.load(f)
 resenha = next((p for p in data if p.get('name') == 'resenha'), None)
 assert resenha is not None, 'resenha não encontrado em data/projects.json'
-assert resenha.get('slug') == 'lumenpink/resenha', f'slug {resenha.get(\"slug\")} != lumenpink/resenha'
-assert resenha.get('forge') == 'codeberg', 'forge != codeberg'
+assert resenha.get('slug') == 'lumen/resenha', f'slug {resenha.get(\"slug\")} != lumen/resenha'
+assert resenha.get('forge') == 'gambi', 'forge != gambi'
 assert resenha.get('category') == 'editorial', 'categoria != editorial'
 assert resenha.get('license') == 'GPL-3.0', 'license != GPL-3.0'
 assert 'markdown' in resenha.get('topics', []), 'tópico markdown ausente'

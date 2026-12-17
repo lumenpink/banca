@@ -12,6 +12,17 @@ if [ ! -f "$DATA_FILE" ]; then
     exit 1
 fi
 
+# Fail-fast de forja (ticket #83, GOST §2.3): forja fora do conjunto conhecido
+# aborta o build com erro nomeado — nunca gerar URL por omissão.
+jq -c '.[]' "$DATA_FILE" | while read -r _item; do
+    _name=$(echo "$_item" | jq -r '.name')
+    _forge=$(echo "$_item" | jq -r '.forge')
+    case "$_forge" in
+        gambi|github|codeberg|tildegit) ;;
+        *) echo "ERR_FORGE_DESCONHECIDA: verbete '$_name' usa forja '$_forge' (conhecidas: gambi, github, codeberg, tildegit)" >&2; exit 1 ;;
+    esac
+done
+
 mkdir -p site/assets/banners
 
 SYNC_RAWS=false
@@ -47,10 +58,14 @@ if [ "$SYNC_RAWS" = "true" ] && [ -n "$HTTP_GET" ]; then
         fi
 
         URLS=""
-        if [ "$FORGE" = "codeberg" ]; then
+        if [ "$FORGE" = "gambi" ]; then
+            URLS="https://gambi.2lp.in/${SLUG}/raw/branch/main/site/assets/poster.png https://gambi.2lp.in/${SLUG}/raw/branch/main/site/assets/og_preview.png"
+        elif [ "$FORGE" = "codeberg" ]; then
             URLS="https://codeberg.org/${SLUG}/raw/branch/main/site/assets/poster.png https://codeberg.org/${SLUG}/raw/branch/main/site/assets/og_preview.png"
         elif [ "$FORGE" = "github" ]; then
             URLS="https://raw.githubusercontent.com/${SLUG}/main/site/assets/poster.png https://raw.githubusercontent.com/${SLUG}/main/site/assets/og_preview.png"
+        elif [ "$FORGE" = "tildegit" ]; then
+            URLS="https://tildegit.org/${SLUG}/raw/branch/main/site/assets/poster.png https://tildegit.org/${SLUG}/raw/branch/main/site/assets/og_preview.png"
         fi
 
         for url in $URLS; do
@@ -102,10 +117,11 @@ PROJECTS_HTML=$(jq -r '
   "    </div>" +
   "    <div class=\"zine-actions\">" +
   "      <a href=\"" + 
-         (if .forge == "codeberg" then "https://codeberg.org/" + .slug
+         (if .forge == "gambi" then "https://gambi.2lp.in/" + .slug
+          elif .forge == "codeberg" then "https://codeberg.org/" + .slug
           elif .forge == "github" then "https://github.com/" + .slug
           elif .forge == "tildegit" then "https://tildegit.org/" + .slug
-          else "https://codeberg.org/" + .slug end) + 
+          else "https://gambi.2lp.in/" + .slug end) +
          "\" target=\"_blank\" rel=\"noopener\" class=\"btn btn-primary\">FONTE ↗</a>" +
   (if .website != "" then
     "      <a href=\"" + .website + "\" target=\"_blank\" rel=\"noopener\" class=\"btn btn-secondary\">DOCS / SITE ↗</a>"

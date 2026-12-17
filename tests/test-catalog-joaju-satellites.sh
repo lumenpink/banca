@@ -47,7 +47,7 @@ expected = {
 for name, meta in expected.items():
     proj = next((p for p in data if p.get('name') == name), None)
     assert proj is not None, f'{name} ausente em data/projects.json'
-    assert proj.get('slug') == f'lumenpink/{name}', f'slug incorreto para {name}'
+    assert proj.get('slug') == f'lumen/{name}', f'slug incorreto para {name}'
     assert proj.get('category') == meta['category'], f'categoria incorreta para {name}'
     assert proj.get('license') == meta['license'], f'licença incorreta para {name}'
     assert proj.get('banner') == f'assets/banners/{name}-banner.png', f'banner incorreto para {name}'
@@ -162,7 +162,7 @@ with open('$DATA_FILE') as f:
 sats = [p for p in data if p.get('name', '').startswith('joaju-')]
 assert len(sats) == 6
 for s in sats:
-    assert s.get('forge') == 'codeberg'
+    assert s.get('forge') == 'gambi'
     assert s.get('license') in ['GPL-3.0', 'Apache-2.0']
     # Mutação simulada: licença proprietária
     mut_lic = 'Proprietary'
