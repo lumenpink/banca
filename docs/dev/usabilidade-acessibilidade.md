@@ -55,3 +55,12 @@ nunca para texto nem fundo de texto.
 - Headers de segurança emitidos pelo Worker (`src/worker.js`), porque
   com `run_worker_first` o `site/_headers` não chega à resposta:
   HSTS, `nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY`.
+
+## Estado após a tranche 3 (2026-12-17)
+
+- `tests/test-usabilidade.sh`: 27 verificações verdes; mutações de
+  contraste e de caixinhas detetadas pelo teste (ph7).
+- Cartões servem WebP por `srcset` (~7–25 KB conforme o tamanho) em vez
+  dos PNG de origem; catálogo com 17 apps, todos com versões.
+- Pendente externo: o nightly da tatupeba (ver #102) depende do
+  despacho do Gossnab (gossnab#103), fora do âmbito da Banca.
