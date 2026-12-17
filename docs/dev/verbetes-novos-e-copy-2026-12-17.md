@@ -33,3 +33,10 @@ gerados por `scripts/gerar-banners-modelo.py`.
   testes) para não divergirem da vitrine.
 - guará recategorizado: nova categoria `hardware` (🔧), com filtro próprio
   (#113).
+
+## Rodapé canónico (ticket #106) e selo da norma
+Rodapé em duas linhas (GOST §9.4 / perfil Lilya): linha 1 identitária com link
+para travesti.2lp.in/pt/; linha 2 `Banca v{Versão Long} • por Lumen Pink •
+Brasil 🇧🇷 • [GPL-3.0](LICENSE)`, com a versão lida do ficheiro VERSION no
+build (`__VERSION_LONG__`). Fora: carimbo "DISTRIBUIDORA INDEPENDENTE" e o
+parágrafo das forjas. Selo do cabeçalho passa a NORMA GOST v3.2.0 (vigente).
