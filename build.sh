@@ -565,7 +565,7 @@ cat << 'EOF' > "$OUTPUT_HTML"
       box-shadow: 3px 3px 0 var(--ink);
     }
 
-    /* FOOTER */
+    /* FOOTER — canónico de duas linhas (GOST §9.4, ticket #106) */
     footer {
       margin-top: 4rem;
       background: var(--paper);
@@ -576,28 +576,18 @@ cat << 'EOF' > "$OUTPUT_HTML"
       transform: rotate(0.2deg);
     }
 
-    .footer-stamp {
-      display: inline-block;
-      background: var(--ink);
-      color: var(--pink-neon);
-      font-size: 1.1rem;
-      font-weight: 900;
-      padding: 0.5rem 1.2rem;
-      margin-bottom: 1rem;
-      letter-spacing: 1px;
+    .footer-line {
+      font-size: 0.95rem;
+      margin-bottom: 0.6rem;
     }
 
-    .footer-text {
-      font-size: 0.9rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .trans-pride {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
+    .footer-identity {
       font-weight: bold;
-      color: var(--pink);
+    }
+
+    .footer-line a {
+      color: #b3005c;
+      font-weight: bold;
     }
 
     .no-results {
@@ -630,7 +620,7 @@ cat << 'EOF' > "$OUTPUT_HTML"
         <span class="stat-pill" id="stat-total">__TOTAL_COUNT__ PROJETOS AUTORAIS</span>
         <span class="stat-pill" id="stat-comrades">★ __COMRADES_COUNT__ CCCP COMRADES</span>
         <span class="stat-pill">100% CÓDIGO LIVRE</span>
-        <span class="stat-pill">NORMA GOST v1.1.0</span>
+        <span class="stat-pill">NORMA GOST v3.2.0</span>
       </div>
 
       <div class="pratilera-card" style="margin-top: 1.5rem; background: #fff; border: 3px solid #000; box-shadow: 4px 4px 0 #000; padding: 1.2rem; text-align: left;">
@@ -688,13 +678,8 @@ cat << 'EOF' >> "$OUTPUT_HTML"
     </main>
 
     <footer>
-      <div class="footer-stamp">BANCA // DISTRIBUIDORA INDEPENDENTE</div>
-      <p class="footer-text">
-        Projetos mantidos no Codeberg, GitHub e TildeGit. Pôsteres e cartazes gerados via <strong>Navalha</strong>.
-      </p>
-      <p class="trans-pride">
-        <span>🏳️‍⚧️</span> Desenvolvido com carinho, estética de alta fricção e código soberano pela travesti latina Lumen Pink.
-      </p>
+      <p class="footer-line footer-identity">Orgulhosamente produzido por uma <a href="https://travesti.2lp.in/pt/" target="_blank" rel="noopener">travesti latina</a> 🏳️‍⚧️ :)</p>
+      <p class="footer-line footer-meta">Banca v__VERSION_LONG__ • por <a href="https://lumen.pink" target="_blank" rel="noopener">Lumen Pink</a> • Brasil 🇧🇷 • <a href="https://gambi.2lp.in/lumen/banca/src/branch/main/LICENSE" target="_blank" rel="noopener">GPL-3.0</a></p>
     </footer>
   </div>
 
@@ -770,7 +755,8 @@ cat << 'EOF' >> "$OUTPUT_HTML"
 </html>
 EOF
 
-sed -i "s/__TOTAL_COUNT__/$COUNT/g; s/__COMRADES_COUNT__/$COMRADES_COUNT/g" "$OUTPUT_HTML"
+VERSION_LONG=$(cat VERSION 2>/dev/null || echo "dev")
+sed -i "s/__TOTAL_COUNT__/$COUNT/g; s/__COMRADES_COUNT__/$COMRADES_COUNT/g; s/__VERSION_LONG__/$VERSION_LONG/g" "$OUTPUT_HTML"
 
 # Geração e sincronização de manifestos multi-arquitetura em site/downloads/
 if [ -f "scripts/rotate-downloads.py" ]; then
