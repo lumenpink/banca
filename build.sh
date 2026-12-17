@@ -93,14 +93,11 @@ PROJECTS_HTML=$(jq -r '
   .[] | 
   "<article class=\"zine-card" + (if .group == "comrades" then " is-comrade" else "" end) + "\" data-name=\"" + (.name | ascii_downcase) + "\" data-group=\"" + .group + "\" data-category=\"" + .category + "\" data-topics=\"" + (.topics | join(" ") | ascii_downcase) + "\" data-has-banner=\"" + (if .banner != "" then "true" else "false" end) + "\">" +
   "  <div class=\"zine-header\">" +
-  (if .group == "comrades" then "    <span class=\"badge comrade-badge\">★ CCCP COMRADE</span>" else "" end) +
   "    <span class=\"badge category-badge category-" + .category + "\">" + (if .category == "apps" then "📱 APPS" elif .category == "terminal" then "⚡ TERMINAL" elif .category == "indieweb" then "🌐 INDIEWEB" elif .category == "editorial" then "✂ EDITORIAL" elif .category == "pesquisa" then "📚 PESQUISA" elif .category == "governance" then "☭ GOST" elif .category == "hardware" then "🔧 HARDWARE" else .category end) + "</span>" +
-  "    <span class=\"badge forge-badge\">" + .forge + "</span>" +
-  "    <span class=\"badge license-badge\">" + .license + "</span>" +
   "  </div>" +
   "  <div class=\"zine-media\">" +
   (if .banner != "" then
-    "    <img src=\"" + .banner + "\" alt=\"Pôster de " + .name + "\" loading=\"lazy\" class=\"zine-poster\">"
+    "    <picture><source type=\"image/webp\" srcset=\"" + (.banner | sub("\\.(png|jpg)$"; "-600.webp")) + " 600w, " + (.banner | sub("\\.(png|jpg)$"; ".webp")) + " 1200w\" sizes=\"(max-width: 640px) 92vw, 388px\"><img src=\"" + .banner + "\" width=\"1200\" height=\"630\" class=\"zine-poster\" alt=\"\" loading=\"lazy\"></picture>"
   else
     "    <div class=\"standby-poster\"><div class=\"standby-stamp\">[ STANDBY ]</div><div class=\"standby-label\">AGUARDANDO PÔSTER</div></div>"
   end) +
@@ -110,7 +107,7 @@ PROJECTS_HTML=$(jq -r '
   "    <p class=\"zine-desc\">" + .description + "</p>" +
   "    <div class=\"zine-tags\">" +
   (if (.topics | length) > 0 then
-    ([.topics[] | "<span class=\"tag\">#" + . + "</span>"] | join(""))
+    ([.topics[0:4][] | "<span class=\"tag\">#" + . + "</span>"] | join(""))
    else
     "<span class=\"tag tag-empty\">#projeto-autoral</span>"
    end) +
@@ -151,6 +148,7 @@ cat << 'EOF' > "$OUTPUT_HTML"
   <meta property="og:description" content="Mostra e vitrine anti-design dos projetos e fanzines de código desenvolvidos por Lumen Pink.">
   <meta property="og:image" content="https://banca.2lp.in/assets/poster.png">
   <meta property="og:url" content="https://banca.2lp.in">
+  <link rel="canonical" href="https://banca.2lp.in/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="BANCA // Zines, Projetos &amp; Código Independente">
   <meta name="twitter:description" content="Mostra e vitrine anti-design dos projetos e fanzines de código desenvolvidos por Lumen Pink.">
@@ -164,6 +162,7 @@ cat << 'EOF' > "$OUTPUT_HTML"
       --paper: #ffffff;
       --ink: #111111;
       --pink: #ff007f;
+      --pink-strong: #d10068;
       --pink-neon: #ff1493;
       --yellow: #ffee00;
       --cyan: #00e5ff;
@@ -304,6 +303,7 @@ cat << 'EOF' > "$OUTPUT_HTML"
       font-size: 0.9rem;
       font-weight: bold;
       padding: 0.45rem 0.9rem;
+      min-height: 44px;
       cursor: pointer;
       box-shadow: 3px 3px 0 var(--ink);
       transition: all 0.1s ease;
@@ -317,7 +317,7 @@ cat << 'EOF' > "$OUTPUT_HTML"
     }
 
     .filter-btn.active {
-      background: var(--pink);
+      background: var(--pink-strong);
       color: #ffffff;
       box-shadow: 3px 3px 0 var(--ink);
     }
@@ -339,8 +339,49 @@ cat << 'EOF' > "$OUTPUT_HTML"
       box-shadow: inset 2px 2px 0 rgba(0,0,0,0.1);
     }
 
+    :focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 6px var(--yellow);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem; top: -100px;
+      z-index: 50;
+      background: var(--ink);
+      color: var(--yellow);
+      padding: 0.7rem 1.1rem;
+      font-weight: bold;
+      border: 2px solid var(--yellow);
+    }
+
+    .skip-link:focus-visible {
+      top: 1rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+      .zine-card:hover, .filter-btn:hover {
+        transform: none;
+      }
+    }
+
     .search-input:focus {
-      border-color: var(--pink);
+      border-color: var(--pink-strong);
       background: #ffffff;
       box-shadow: 3px 3px 0 var(--pink);
     }
@@ -384,28 +425,15 @@ cat << 'EOF' > "$OUTPUT_HTML"
     }
 
     .badge {
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       font-weight: bold;
       padding: 0.15rem 0.45rem;
       border: 1.5px solid var(--ink);
       text-transform: uppercase;
     }
 
-    .forge-badge {
-      background: #ffffff;
-    }
 
-    .license-badge {
-      background: var(--tape);
-    }
 
-    .comrade-badge {
-      background: var(--yellow);
-      color: var(--ink);
-      border-color: var(--ink);
-      font-weight: 900;
-      box-shadow: 2px 2px 0 var(--ink);
-    }
 
     .category-badge {
       font-weight: 800;
@@ -415,7 +443,7 @@ cat << 'EOF' > "$OUTPUT_HTML"
     .category-terminal { background: #111; color: #00f0ff; border-color: #00f0ff; }
     .category-indieweb { background: #00ff66; color: #000; border-color: #000; }
     .category-editorial { background: #ffd700; color: #000; border-color: #000; }
-    .category-pesquisa { background: #c28e46; color: #fff; border-color: #000; }
+    .category-pesquisa { background: #8a5a1d; color: #fff; border-color: #000; }
     .category-governance { background: var(--yellow); color: #000; border-color: #000; }
     .category-hardware { background: #ff8c42; color: #000; border-color: #000; }
 
@@ -519,7 +547,7 @@ cat << 'EOF' > "$OUTPUT_HTML"
     .tag-empty {
       background: transparent;
       border-style: dashed;
-      color: #777777;
+      color: #595959;
     }
 
     .zine-actions {
@@ -536,10 +564,13 @@ cat << 'EOF' > "$OUTPUT_HTML"
       font-weight: bold;
       text-decoration: none;
       padding: 0.45rem 0.8rem;
+      min-height: 44px;
       border: 2px solid var(--ink);
       text-align: center;
+      align-items: center;
+      justify-content: center;
       transition: all 0.1s ease;
-      display: inline-block;
+      display: inline-flex;
     }
 
     .btn-primary {
@@ -549,7 +580,7 @@ cat << 'EOF' > "$OUTPUT_HTML"
     }
 
     .btn-primary:hover {
-      background: var(--pink);
+      background: var(--pink-strong);
       color: #ffffff;
       box-shadow: 3px 3px 0 var(--ink);
     }
@@ -603,6 +634,7 @@ cat << 'EOF' > "$OUTPUT_HTML"
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#catalog-grid">Saltar para os projetos</a>
   <div class="container">
     <header>
       <div class="tape-top">DISTRIBUIÇÃO INDEPENDENTE // AMOSTRA PERMANENTE</div>
@@ -651,16 +683,17 @@ cat << 'EOF' > "$OUTPUT_HTML"
 
     <section class="controls-panel">
       <div class="filter-buttons">
-        <button class="filter-btn active" data-filter="all">★ Todos os Zines</button>
-        <button class="filter-btn" data-filter="apps">📱 Apps &amp; Som</button>
-        <button class="filter-btn" data-filter="terminal">⚡ Terminal &amp; CLI</button>
-        <button class="filter-btn" data-filter="indieweb">🌐 IndieWeb</button>
-        <button class="filter-btn" data-filter="editorial">✂ Editorial &amp; Arte</button>
-        <button class="filter-btn" data-filter="pesquisa">📚 Pesquisa &amp; Ciência</button>
-        <button class="filter-btn" data-filter="governance">☭ Governança Gosplan</button>
-        <button class="filter-btn" data-filter="hardware">🔧 Hardware &amp; Físico</button>
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">★ Todos os Zines</button>
+        <button class="filter-btn" data-filter="apps" aria-pressed="false">📱 Apps &amp; Som</button>
+        <button class="filter-btn" data-filter="terminal" aria-pressed="false">⚡ Terminal &amp; CLI</button>
+        <button class="filter-btn" data-filter="indieweb" aria-pressed="false">🌐 IndieWeb</button>
+        <button class="filter-btn" data-filter="editorial" aria-pressed="false">✂ Editorial &amp; Arte</button>
+        <button class="filter-btn" data-filter="pesquisa" aria-pressed="false">📚 Pesquisa &amp; Ciência</button>
+        <button class="filter-btn" data-filter="governance" aria-pressed="false">☭ Governança Gosplan</button>
+        <button class="filter-btn" data-filter="hardware" aria-pressed="false">🔧 Hardware &amp; Físico</button>
       </div>
       <div class="search-box">
+        <label class="sr-only" for="search-input">Filtrar projetos</label>
         <input type="text" id="search-input" class="search-input" placeholder="🔍 Filtrar projetos, tópicos, tags..." autocomplete="off">
       </div>
     </section>
@@ -672,6 +705,7 @@ EOF
 echo "$PROJECTS_HTML" >> "$OUTPUT_HTML"
 
 cat << 'EOF' >> "$OUTPUT_HTML"
+      <p class="sr-only" id="results-status" aria-live="polite"></p>
       <div class="no-results" id="no-results">
         [ NENHUM PROJETO ENCONTRADO PARA ESTA BUSCA ]
       </div>
@@ -689,6 +723,7 @@ cat << 'EOF' >> "$OUTPUT_HTML"
     const buttons = document.querySelectorAll('.filter-btn');
     const searchInput = document.getElementById('search-input');
     const noResults = document.getElementById('no-results');
+    const resultsStatus = document.getElementById('results-status');
 
     let activeFilter = 'all';
     let searchQuery = '';
@@ -732,13 +767,15 @@ cat << 'EOF' >> "$OUTPUT_HTML"
 
       if (noResults) {
         noResults.style.display = (visibleCount === 0) ? 'block' : 'none';
+        if (resultsStatus) resultsStatus.textContent = visibleCount + ' de ' + cards.length + ' projetos visíveis';
       }
     }
 
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
+        buttons.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         activeFilter = btn.dataset.filter;
         updateView();
       });

@@ -2,9 +2,9 @@
   "repo": {
     "name": "A Pratilera (Banca 2lp)",
     "description": "Loja e Repositório Autônomo de Aplicativos do Ecossistema 2lp. Fanzines, paredões, correio e ferramentas de calçada.",
-    "address": "https://bucket.2lp.in",
+    "address": "https://bucket.2lp.in/pratilera",
     "icon": "icon.png",
-    "timestamp": 1795540568820,
+    "timestamp": 1797503448291,
     "version": 20
   },
   "requests": {
@@ -32,9 +32,9 @@
           "icon": "icon.png"
         }
       },
-      "added": 1795540568820,
-      "lastUpdated": 1795540568820,
-      "suggestedVersionCode": "252",
+      "added": 1797503448291,
+      "lastUpdated": 1797503448291,
+      "suggestedVersionCode": "362",
       "authorName": "Lumen Pink",
       "license": "GPL-3.0",
       "categories": [
@@ -64,9 +64,9 @@
           "icon": "icon.png"
         }
       },
-      "added": 1795540568820,
-      "lastUpdated": 1795540568820,
-      "suggestedVersionCode": "252",
+      "added": 1797503448291,
+      "lastUpdated": 1797503448291,
+      "suggestedVersionCode": "345",
       "authorName": "Lumen Pink",
       "license": "GPL-3.0",
       "categories": [
@@ -96,9 +96,9 @@
           "icon": "icon.png"
         }
       },
-      "added": 1795540568820,
-      "lastUpdated": 1795540568820,
-      "suggestedVersionCode": "26112412",
+      "added": 1797503448291,
+      "lastUpdated": 1797503448291,
+      "suggestedVersionCode": "26121519",
       "authorName": "Lumen Pink",
       "license": "GPL-3.0",
       "categories": [
@@ -128,9 +128,9 @@
           "icon": "icon.png"
         }
       },
-      "added": 1795540568820,
-      "lastUpdated": 1795540568820,
-      "suggestedVersionCode": "70",
+      "added": 1797503448291,
+      "lastUpdated": 1797503448291,
+      "suggestedVersionCode": "107",
       "authorName": "Lumen Pink",
       "license": "CC0-1.0",
       "categories": [
@@ -150,20 +150,20 @@
       "localized": {
         "pt-BR": {
           "name": "Mandu",
-          "summary": "Editor e Visualizador Hiperlocal de Notas com Joaju",
-          "description": "Mandu é um editor de notas hiperlocal, soberano e multimodal com suporte a blocos ricos do Joaju e compilação de fórmulas Typst.\n\nProjetado para escrita acadêmica honesta, zettelkasten, diários e notas conectadas via links wiki [[nota]], com pesquisa instantânea em SQLite FTS5 e zero telemetria. Seus dados residem exclusivamente no armazenamento local do seu dispositivo, integrando-se perfeitamente com ferramentas de sincronização autônomas como o Syncthing.",
+          "summary": "Editor Brutalista de Notas & Conhecimento",
+          "description": "Editor brutalista de notas em texto puro com suporte a wikilinks, diagramas Joaju, compilação Typst e digitação touch ergonômica em Rust.",
           "icon": "icon.png"
         },
         "en-US": {
           "name": "Mandu",
-          "summary": "Hyperlocal and Sovereign Note Editor with Joaju",
-          "description": "Mandu is a hyperlocal, sovereign, and multimodal note editor featuring rich Joaju blocks and Typst formula compilation.\n\nDesigned for honest academic writing, zettelkasten, daily journaling, and interconnected notes via wiki links [[note]], with instant SQLite FTS5 search and zero telemetry. Your data stays strictly on your local device storage, integrating seamlessly with autonomous sync tools such as Syncthing.",
+          "summary": "Editor Brutalista de Notas & Conhecimento",
+          "description": "Editor brutalista de notas em texto puro com suporte a wikilinks, diagramas Joaju, compilação Typst e digitação touch ergonômica em Rust.",
           "icon": "icon.png"
         }
       },
-      "added": 1795540568820,
-      "lastUpdated": 1795540568820,
-      "suggestedVersionCode": "26112018",
+      "added": 1797503448291,
+      "lastUpdated": 1797503448291,
+      "suggestedVersionCode": "26112216",
       "authorName": "Lumen Pink",
       "license": "GPL-3.0",
       "categories": [
@@ -178,82 +178,82 @@
   "packages": {
     "in.twolp.lacraia.app": [
       {
-        "added": 1795540568820,
+        "added": 1797503448291,
         "apkName": "lacraia.apk",
-        "hash": "6bd2e7142f3b5229155ea6d5c10e00cee4f25560e31631b14083c34fa352d873",
+        "hash": "47bd749a5f9db99f621a5335808c78bd8e21b83af43ae7805669fc440a2388a8",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
         "packageName": "in.twolp.lacraia.app",
         "sig": "7beec8b0a6c7946b04d538543d495a82",
         "signer": "7beec8b0a6c7946b04d538543d495a8210ad6cfc1859f42e7180bcfbd38fe582",
-        "size": 6594867,
-        "versionCode": 252,
-        "versionName": "0.2.0-dev.348+20261120.7838352"
+        "size": 17310194,
+        "versionCode": 362,
+        "versionName": "0.2.0-dev.362+20261214.983d409"
       }
     ],
     "in.twolp.lacraia.simbiotyka": [
       {
-        "added": 1795540568820,
+        "added": 1797503448291,
         "apkName": "simbiotyka.apk",
-        "hash": "eb834e94e2a6c65e49e46eaad86b7e328a84b04c96ac8e2e21bea07ca4b7bae1",
+        "hash": "11e9dccf7464aaeb82b8371242b44f844567345e47fd553d54eff04a8b06ffff",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
         "packageName": "in.twolp.lacraia.simbiotyka",
         "sig": "7beec8b0a6c7946b04d538543d495a82",
         "signer": "7beec8b0a6c7946b04d538543d495a8210ad6cfc1859f42e7180bcfbd38fe582",
-        "size": 5226260,
-        "versionCode": 252,
-        "versionName": "0.2.0-dev.348+20261120.7838352"
+        "size": 5222164,
+        "versionCode": 345,
+        "versionName": "0.2.0-dev.362+20261214.983d409"
       }
     ],
     "in.twolp.lauda": [
       {
-        "added": 1795540568820,
+        "added": 1797503448291,
         "apkName": "lauda.apk",
-        "hash": "c9fc82394508dcf78edf7ee06803d8dbafcd61063f442792526e779bc48229af",
+        "hash": "2efa76637d20a7e04339b43d3b12faf2aca5e22c9aa7d7f520fc2d442e8be67f",
         "hashType": "sha256",
         "minSdkVersion": 24,
         "targetSdkVersion": 34,
         "packageName": "in.twolp.lauda",
         "sig": "7beec8b0a6c7946b04d538543d495a82",
         "signer": "7beec8b0a6c7946b04d538543d495a8210ad6cfc1859f42e7180bcfbd38fe582",
-        "size": 15671152,
-        "versionCode": 26112412,
-        "versionName": "0.6.0-dev.176+20261124.f4940fd"
+        "size": 15765360,
+        "versionCode": 26121519,
+        "versionName": "0.6.0-dev.262+20261212.d35409b"
       }
     ],
     "in.twolp.mocambo": [
       {
-        "added": 1795540568820,
+        "added": 1797503448291,
         "apkName": "mocambo.apk",
-        "hash": "ecea8d2be332f85588530dcddba1e1af581b806427ebc495be0bfcf0ab217d0d",
+        "hash": "43eefaf61a7004ae287c783a000852ae081af3727986142e3ce26bea30376375",
         "hashType": "sha256",
         "minSdkVersion": 24,
         "targetSdkVersion": 36,
         "packageName": "in.twolp.mocambo",
         "sig": "7beec8b0a6c7946b04d538543d495a82",
         "signer": "7beec8b0a6c7946b04d538543d495a8210ad6cfc1859f42e7180bcfbd38fe582",
-        "size": 49578190,
-        "versionCode": 70,
-        "versionName": "0.3.0-dev.92+20261121.3c189a7"
+        "size": 49997445,
+        "versionCode": 107,
+        "versionName": "0.3.0-dev.107+20261206.bb6dd59"
       }
     ],
     "in.twolp.mandu": [
       {
-        "added": 1795540568820,
+        "added": 1797503448291,
         "apkName": "mandu.apk",
-        "hash": "4c4a03942e4081fba53db05c9f78461e5d47329b63fed01447853d84b9362d94",
+        "hash": "0d8b1bbffba5452a3b629a709b808f128bb547df476c20273108c98244bf9565",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
         "packageName": "in.twolp.mandu",
         "sig": "7beec8b0a6c7946b04d538543d495a82",
         "signer": "7beec8b0a6c7946b04d538543d495a8210ad6cfc1859f42e7180bcfbd38fe582",
-        "size": 12029487,
-        "versionCode": 26112018,
-        "versionName": "0.1.0-dev.168+20261122.8923292"
+        "size": 12118494,
+        "versionCode": 26112216,
+        "versionName": "0.1.0-dev.171+20261127.a68521c"
       }
     ]
   }

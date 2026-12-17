@@ -1,6 +1,6 @@
 {
   "$schema": "./catalog.schema.json",
-  "updated_at": "2026-12-17T10:17:08.846171+00:00",
+  "updated_at": "2026-12-17T10:33:09.672937+00:00",
   "apps": {
     "cccp": {
       "metadata": {
@@ -1050,13 +1050,13 @@
         },
         "dev": {
           "label": "Versão Experimental",
-          "latest_version": "0.2.0-dev.345+20261120.98e174e-dev.20261120.f665632",
+          "latest_version": "0.2.0-dev.345+20261120.98e174e",
           "history_limit": 10,
           "versions": [
             {
-              "version": "0.2.0-dev.345+20261120.98e174e-dev.20261120.f665632",
+              "version": "0.2.0-dev.345+20261120.98e174e",
               "released_at": "2026-11-20T12:00:00Z",
-              "commit": "f665632",
+              "commit": "98e174e",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -1387,9 +1387,9 @@
               ]
             },
             {
-              "version": "0.2.0-dev.251+20261030.580f23f-dev.20261102.5be473e",
+              "version": "0.2.0-dev.251+20261030.580f23f",
               "released_at": "2026-11-02T12:00:00Z",
-              "commit": "5be473e",
+              "commit": "580f23f",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -3044,13 +3044,13 @@
         },
         "dev": {
           "label": "Versão Experimental",
-          "latest_version": "0.3.0-dev.88+20261119.109465c-dev.20261120.58761a5",
+          "latest_version": "0.3.0-dev.88+20261119.109465c",
           "history_limit": 10,
           "versions": [
             {
-              "version": "0.3.0-dev.88+20261119.109465c-dev.20261120.58761a5",
+              "version": "0.3.0-dev.88+20261119.109465c",
               "released_at": "2026-11-20T12:00:00Z",
-              "commit": "58761a5",
+              "commit": "109465c",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -3085,9 +3085,9 @@
               ]
             },
             {
-              "version": "0.3.0-dev.87+20261119.337d6c4-dev.20261119.109465c",
+              "version": "0.3.0-dev.87+20261119.337d6c4",
               "released_at": "2026-11-19T12:00:00Z",
-              "commit": "109465c",
+              "commit": "337d6c4",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -3122,9 +3122,9 @@
               ]
             },
             {
-              "version": "0.3.0-dev.74+20261118.5168adf-dev.20261118.61a48b2",
+              "version": "0.3.0-dev.74+20261118.5168adf",
               "released_at": "2026-11-18T12:00:00Z",
-              "commit": "61a48b2",
+              "commit": "5168adf",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -3159,9 +3159,9 @@
               ]
             },
             {
-              "version": "0.3.0-dev.70+20261116.bdb7367-dev.20261116.bd7d090",
+              "version": "0.3.0-dev.70+20261116.bdb7367",
               "released_at": "2026-11-16T12:00:00Z",
-              "commit": "bd7d090",
+              "commit": "bdb7367",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -3196,9 +3196,9 @@
               ]
             },
             {
-              "version": "0.3.0-dev.68+20261116.f82cd27-dev.20261116.771e9cb",
+              "version": "0.3.0-dev.68+20261116.f82cd27",
               "released_at": "2026-11-16T12:00:00Z",
-              "commit": "771e9cb",
+              "commit": "f82cd27",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -3233,9 +3233,9 @@
               ]
             },
             {
-              "version": "0.3.0-dev.66+20261115.bade2f9-dev.20261115.4330406",
+              "version": "0.3.0-dev.66+20261115.bade2f9",
               "released_at": "2026-11-15T12:00:00Z",
-              "commit": "4330406",
+              "commit": "bade2f9",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -3270,9 +3270,9 @@
               ]
             },
             {
-              "version": "0.3.0-dev.64+20261115.c3b7345-dev.20261115.4e37cd8",
+              "version": "0.3.0-dev.64+20261115.c3b7345",
               "released_at": "2026-11-15T12:00:00Z",
-              "commit": "4e37cd8",
+              "commit": "c3b7345",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -3307,9 +3307,9 @@
               ]
             },
             {
-              "version": "0.3.0-dev.58+20261115.1d4d12e-dev.20261115.1348bee",
+              "version": "0.3.0-dev.58+20261115.1d4d12e",
               "released_at": "2026-11-15T12:00:00Z",
-              "commit": "1348bee",
+              "commit": "1d4d12e",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -3344,9 +3344,9 @@
               ]
             },
             {
-              "version": "0.3.0-dev.52+20261115.a655433-dev.20261115.b4be9a2",
+              "version": "0.3.0-dev.52+20261115.a655433",
               "released_at": "2026-11-15T12:00:00Z",
-              "commit": "b4be9a2",
+              "commit": "a655433",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -3381,9 +3381,9 @@
               ]
             },
             {
-              "version": "0.3.0-dev.45+20261114.f828c99-dev.20261114.d169847",
+              "version": "0.3.0-dev.45+20261114.f828c99",
               "released_at": "2026-11-14T12:00:00Z",
-              "commit": "d169847",
+              "commit": "f828c99",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -4038,13 +4038,13 @@
         },
         "dev": {
           "label": "Versão Experimental",
-          "latest_version": "0.1.0-dev.84+20261120.d48c60a-dev.20261120.5576682",
+          "latest_version": "0.1.0-dev.84+20261120.d48c60a",
           "history_limit": 10,
           "versions": [
             {
-              "version": "0.1.0-dev.84+20261120.d48c60a-dev.20261120.5576682",
+              "version": "0.1.0-dev.84+20261120.d48c60a",
               "released_at": "2026-11-20T12:00:00Z",
-              "commit": "5576682",
+              "commit": "d48c60a",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -4079,9 +4079,9 @@
               ]
             },
             {
-              "version": "0.1.0-dev.34+20261025.7ab45fb-dev.20261119.d92bdbe",
+              "version": "0.1.0-dev.34+20261025.7ab45fb",
               "released_at": "2026-11-19T12:00:00Z",
-              "commit": "d92bdbe",
+              "commit": "7ab45fb",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -4116,9 +4116,9 @@
               ]
             },
             {
-              "version": "0.1.0-dev.34+20261025.7ab45fb-dev.20261119.ed562c0",
+              "version": "0.1.0-dev.34+20261025.7ab45fb",
               "released_at": "2026-11-19T12:00:00Z",
-              "commit": "ed562c0",
+              "commit": "7ab45fb",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -4153,9 +4153,9 @@
               ]
             },
             {
-              "version": "0.1.0-dev.34+20261025.7ab45fb-dev.20261118.ead3858",
+              "version": "0.1.0-dev.34+20261025.7ab45fb",
               "released_at": "2026-11-18T12:00:00Z",
-              "commit": "ead3858",
+              "commit": "7ab45fb",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -4190,9 +4190,9 @@
               ]
             },
             {
-              "version": "0.1.0-dev.34+20261025.7ab45fb-dev.20261118.214553c",
+              "version": "0.1.0-dev.34+20261025.7ab45fb",
               "released_at": "2026-11-18T12:00:00Z",
-              "commit": "214553c",
+              "commit": "7ab45fb",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -4227,9 +4227,9 @@
               ]
             },
             {
-              "version": "0.1.0-dev.34+20261025.7ab45fb-dev.20261118.8d32e35",
+              "version": "0.1.0-dev.34+20261025.7ab45fb",
               "released_at": "2026-11-18T12:00:00Z",
-              "commit": "8d32e35",
+              "commit": "7ab45fb",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -4264,9 +4264,9 @@
               ]
             },
             {
-              "version": "0.1.0-dev.34+20261025.7ab45fb-dev.20261117.f9b5080",
+              "version": "0.1.0-dev.34+20261025.7ab45fb",
               "released_at": "2026-11-17T12:00:00Z",
-              "commit": "f9b5080",
+              "commit": "7ab45fb",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -4301,9 +4301,9 @@
               ]
             },
             {
-              "version": "0.1.0-dev.34+20261025.7ab45fb-dev.20261117.b9e4fb9",
+              "version": "0.1.0-dev.34+20261025.7ab45fb",
               "released_at": "2026-11-17T12:00:00Z",
-              "commit": "b9e4fb9",
+              "commit": "7ab45fb",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -4338,9 +4338,9 @@
               ]
             },
             {
-              "version": "0.1.0-dev.34+20261025.7ab45fb-dev.20261025.bf658cf",
+              "version": "0.1.0-dev.34+20261025.7ab45fb",
               "released_at": "2026-10-25T12:00:00Z",
-              "commit": "bf658cf",
+              "commit": "7ab45fb",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -4375,9 +4375,9 @@
               ]
             },
             {
-              "version": "0.1.0-dev.24+20261023.f933e36-dev.20261024.76b0c43",
+              "version": "0.1.0-dev.24+20261023.f933e36",
               "released_at": "2026-10-24T12:00:00Z",
-              "commit": "76b0c43",
+              "commit": "f933e36",
               "assets": [
                 {
                   "target": "linux-x86_64",
@@ -4745,50 +4745,6 @@
               ]
             }
           ]
-        }
-      }
-    },
-    "tachinha": {
-      "metadata": {
-        "name": "Tachinha",
-        "description": "Gerador de sites estáticos ágil e minimalista em Rust",
-        "homepage": "https://2lp.in/tachinha",
-        "repo": "https://gambi.2lp.in/lumen/tachinha"
-      },
-      "channels": {
-        "stable": {
-          "label": "Versão Recomendada",
-          "latest_version": "",
-          "history_limit": 5,
-          "versions": []
-        },
-        "dev": {
-          "label": "Versão Experimental",
-          "latest_version": "",
-          "history_limit": 10,
-          "versions": []
-        }
-      }
-    },
-    "fuxico": {
-      "metadata": {
-        "name": "Fuxico",
-        "description": "Compartilhamento rápido de arquivos e encurtador de links: subiu, partilhou, está no ar",
-        "homepage": "https://2lp.in/fuxico",
-        "repo": "https://gambi.2lp.in/lumen/fuxico"
-      },
-      "channels": {
-        "stable": {
-          "label": "Versão Recomendada",
-          "latest_version": "",
-          "history_limit": 5,
-          "versions": []
-        },
-        "dev": {
-          "label": "Versão Experimental",
-          "latest_version": "",
-          "history_limit": 10,
-          "versions": []
         }
       }
     }

@@ -4,11 +4,11 @@
   "description": "Cockpit de som brutalista e jukebox comunitária",
   "repo": "https://gambi.2lp.in/lumen/lacraia",
   "stable_latest": "",
-  "nightly_latest": "0.2.0-dev.345+20261120.98e174e-dev.20261120.f665632",
+  "nightly_latest": "0.2.0-dev.345+20261120.98e174e",
   "stables": [],
   "nightlies": [
     {
-      "version": "0.2.0-dev.345+20261120.98e174e-dev.20261120.f665632",
+      "version": "0.2.0-dev.345+20261120.98e174e",
       "date": "2026-11-20",
       "sha256": "c6833d6dc30d5ba349e960896f095f939be498eb53c6af05f9b18aba4385a176",
       "url": "https://bucket.2lp.in/downloads/lacraia/nightly/lacraia-0.2.0-dev.345+20261120.98e174e-dev.20261120.f665632-linux-amd64.tar.gz",
@@ -215,7 +215,7 @@
       }
     },
     {
-      "version": "0.2.0-dev.251+20261030.580f23f-dev.20261102.5be473e",
+      "version": "0.2.0-dev.251+20261030.580f23f",
       "date": "2026-11-02",
       "sha256": "1c35ed91727f8383a89d1a8301d6f5892320606c45f2953dcbab77a0e817c5a1",
       "url": "https://bucket.2lp.in/downloads/lacraia/nightly/lacraia-0.2.0-dev.251+20261030.580f23f-dev.20261102.5be473e-linux-amd64.tar.gz",

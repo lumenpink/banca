@@ -4,11 +4,11 @@
   "description": "A extração atual do acervo Zotero para o cofre Obsidian: lê a biblioteca, resolve citekeys e páginas e gera as notas de referência que o Mandu e o Joaju leem",
   "repo": "https://gambi.2lp.in/lumen/tatupeba",
   "stable_latest": "",
-  "nightly_latest": "0.1.0-dev.84+20261120.d48c60a-dev.20261120.5576682",
+  "nightly_latest": "0.1.0-dev.84+20261120.d48c60a",
   "stables": [],
   "nightlies": [
     {
-      "version": "0.1.0-dev.84+20261120.d48c60a-dev.20261120.5576682",
+      "version": "0.1.0-dev.84+20261120.d48c60a",
       "date": "2026-11-20",
       "sha256": "e4df71330dcc64639a363cb8122d7efe9b2e27140368b038b7f5fa4a0870f5e3",
       "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.84+20261120.d48c60a-dev.20261120.5576682-linux-amd64.tar.gz",
@@ -31,7 +31,7 @@
       }
     },
     {
-      "version": "0.1.0-dev.34+20261025.7ab45fb-dev.20261119.d92bdbe",
+      "version": "0.1.0-dev.34+20261025.7ab45fb",
       "date": "2026-11-19",
       "sha256": "ca05a7b57bffb0c45c5c089a6e0d9ce9826b8773d8d8e8e7b590d936e89b837b",
       "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.34+20261025.7ab45fb-dev.20261119.d92bdbe-linux-amd64.tar.gz",
@@ -54,7 +54,7 @@
       }
     },
     {
-      "version": "0.1.0-dev.34+20261025.7ab45fb-dev.20261119.ed562c0",
+      "version": "0.1.0-dev.34+20261025.7ab45fb",
       "date": "2026-11-19",
       "sha256": "b7b8939269863abe5b921198b4f85c5143a980e1762ed8e41fced110c16ad9d1",
       "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.34+20261025.7ab45fb-dev.20261119.ed562c0-linux-amd64.tar.gz",
@@ -77,7 +77,7 @@
       }
     },
     {
-      "version": "0.1.0-dev.34+20261025.7ab45fb-dev.20261118.ead3858",
+      "version": "0.1.0-dev.34+20261025.7ab45fb",
       "date": "2026-11-18",
       "sha256": "433b9df339fa375ab4ad19e8b2d10c2e87e550b1641321e9e22b82eb318ef840",
       "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.34+20261025.7ab45fb-dev.20261118.ead3858-linux-amd64.tar.gz",
@@ -100,7 +100,7 @@
       }
     },
     {
-      "version": "0.1.0-dev.34+20261025.7ab45fb-dev.20261118.214553c",
+      "version": "0.1.0-dev.34+20261025.7ab45fb",
       "date": "2026-11-18",
       "sha256": "98aeff8692ccabfe21d2bbc8dac095dd7f8b7ee4dec6118e5edb331f61a0b705",
       "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.34+20261025.7ab45fb-dev.20261118.214553c-linux-amd64.tar.gz",
@@ -123,7 +123,7 @@
       }
     },
     {
-      "version": "0.1.0-dev.34+20261025.7ab45fb-dev.20261118.8d32e35",
+      "version": "0.1.0-dev.34+20261025.7ab45fb",
       "date": "2026-11-18",
       "sha256": "bdc4cfd5781e635142561ccec88e7bd5288ddfe2caa8b9301f1208fc7155f3b8",
       "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.34+20261025.7ab45fb-dev.20261118.8d32e35-linux-amd64.tar.gz",
@@ -146,7 +146,7 @@
       }
     },
     {
-      "version": "0.1.0-dev.34+20261025.7ab45fb-dev.20261117.f9b5080",
+      "version": "0.1.0-dev.34+20261025.7ab45fb",
       "date": "2026-11-17",
       "sha256": "88b111cbdda86a5d2954ca7eb9007626c389cba13d7c1740732f8c789ab0202a",
       "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.34+20261025.7ab45fb-dev.20261117.f9b5080-linux-amd64.tar.gz",
@@ -169,7 +169,7 @@
       }
     },
     {
-      "version": "0.1.0-dev.34+20261025.7ab45fb-dev.20261117.b9e4fb9",
+      "version": "0.1.0-dev.34+20261025.7ab45fb",
       "date": "2026-11-17",
       "sha256": "46d2e32891fb53e9f9f3264018057ee75994176628c672d0c0f92b70fbbd5745",
       "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.34+20261025.7ab45fb-dev.20261117.b9e4fb9-linux-amd64.tar.gz",
@@ -192,7 +192,7 @@
       }
     },
     {
-      "version": "0.1.0-dev.34+20261025.7ab45fb-dev.20261025.bf658cf",
+      "version": "0.1.0-dev.34+20261025.7ab45fb",
       "date": "2026-10-25",
       "sha256": "04ffb4db6d75018b265ebc8d8fd6c0c23f4ac05bcd490d2c302e42d9a667d175",
       "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.34+20261025.7ab45fb-dev.20261025.bf658cf-linux-amd64.tar.gz",
@@ -215,7 +215,7 @@
       }
     },
     {
-      "version": "0.1.0-dev.24+20261023.f933e36-dev.20261024.76b0c43",
+      "version": "0.1.0-dev.24+20261023.f933e36",
       "date": "2026-10-24",
       "sha256": "27902976e1e70e320c5a1745f8dfc92f3ebab53f41dc3abcb6097627354e9faf",
       "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.24+20261023.f933e36-dev.20261024.76b0c43-linux-amd64.tar.gz",
