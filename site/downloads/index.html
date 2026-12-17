@@ -672,7 +672,10 @@
         title: "Tatupeba",
         category: "Pesquisa & Zotero",
         desc: "A extração atual do acervo Zotero para o cofre Obsidian: lê a biblioteca, resolve citekeys e páginas e gera as notas de referência que o Mandu e o Joaju leem",
-        repo: "https://gambi.2lp.in/lumen/tatupeba"
+        repo: "https://gambi.2lp.in/lumen/tatupeba",
+        // banca#102: nightly suspenso — o manifesto nightly-latest não existe
+        // (404). Reverter quando voltar a responder 200 (gossnab#103 + re-despacho).
+        nightly_suspended: true
       },
       "jornaleira": {
         name: "jornaleira",
@@ -767,6 +770,17 @@
       document.getElementById("stable-curl-code").textContent = stableCmd;
       document.getElementById("nightly-curl-code").textContent = nightlyCmd;
 
+      // banca#102: canal nightly suspenso — sem botão, sem comando, sem link
+      if (app.nightly_suspended) {
+        const nb = document.getElementById("nightly-download-btn");
+        nb.classList.add("disabled");
+        nb.setAttribute("aria-disabled", "true");
+        nb.removeAttribute("href");
+        nb.textContent = "⚡ NIGHTLY TEMPORARIAMENTE INDISPONÍVEL";
+        document.getElementById("nightly-curl-code").textContent = `# ${app.name}: canal nightly temporariamente indisponível (banca#102)`;
+        document.getElementById("nightly-ver-text").textContent = "temporariamente indisponível";
+      }
+
       // Reset temporário de listas antes de fetch
       document.getElementById("stable-ver-text").textContent = "stable-latest";
       document.getElementById("nightly-ver-text").textContent = "nightly-latest";
@@ -818,7 +832,7 @@
           }
 
           // 2. Renderização do Canal Nightly
-          if (nightlies.length > 0 && manifest.nightly_latest) {
+          if (!app.nightly_suspended && nightlies.length > 0 && manifest.nightly_latest) {
             nightlyVer.textContent = manifest.nightly_latest;
             nightlyVer.style.color = "var(--ink)";
             nightlyBtn.classList.remove("disabled");
@@ -842,6 +856,12 @@
             nightlyBtn.removeAttribute("href");
             nightlyBtn.textContent = "SEM VERSÃO NIGHTLY";
             nightlyCurl.textContent = `# ${app.name}: canal nightly ainda não possui versão lançada`;
+            // banca#102: suspensão declarada tem precedência sobre "sem versão"
+            if (app.nightly_suspended) {
+              nightlyVer.textContent = "Nightly temporariamente indisponível";
+              nightlyBtn.textContent = "⚡ NIGHTLY TEMPORARIAMENTE INDISPONÍVEL";
+              nightlyCurl.textContent = `# ${app.name}: canal nightly temporariamente indisponível (banca#102)`;
+            }
           }
 
           // 3. Renderizar histórico estável (até 5)
@@ -874,7 +894,14 @@
           // 4. Renderizar histórico nightly (até 10)
           nightlyList.innerHTML = "";
           const nightliesSlice = nightlies.slice(0, 10);
-          if (nightliesSlice.length > 0) {
+          if (app.nightly_suspended) {
+            // banca#102: sem links nightly enquanto o canal estiver suspenso
+            nightlyList.innerHTML = `
+              <li class="history-item">
+                <span style="color:#777; font-style:italic;">Canal nightly temporariamente indisponível (banca#102)</span>
+              </li>
+            `;
+          } else if (nightliesSlice.length > 0) {
             nightliesSlice.forEach(item => {
               const art = item.artifacts?.[currentArch] || {};
               let targetUrl = art.binary_url || art.url || item.url || nightlyUrl;
@@ -907,7 +934,12 @@
             </li>
           `;
           const nightlyList = document.getElementById("nightly-history-list");
-          nightlyList.innerHTML = `
+          // banca#102: app com nightly suspenso não ganha link nightly-latest nem no fallback
+          nightlyList.innerHTML = app.nightly_suspended ? `
+            <li class="history-item">
+              <span style="color:#777; font-style:italic;">Canal nightly temporariamente indisponível (banca#102)</span>
+            </li>
+          ` : `
             <li class="history-item">
               <a href="${nightlyUrl}">nightly-latest (${currentArch})</a>
               <span class="history-meta">automático</span>
