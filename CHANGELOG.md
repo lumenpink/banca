@@ -21,6 +21,7 @@
   - (pratilera) extrair metadados reais dos apks via aapt (closes #24)
 
 ### Features
+  - (a11y) tranche 3 de usabilidade: contraste AA (pink-strong #d10068), foco visível, prefers-reduced-motion, skip link, ARIA na busca/filtros/resultados, topo dos cartões só com categoria e ≤4 tags, picture/WebP com srcset e alt decorativo, alvos de 44px, headers de segurança no Worker, SEO básico, ícones com tamanhos reais, catálogo sem apps ocos nem sufixo -dev duplicado e index-v1 sincronizado (closes #85, #90, #91, #92, #93, #94, #96, #97, #98, #99, #100, #101, #107)
   - (banners) modelo de banner GOST §9.3 em docs/dev/modelo-de-banner.md e os 53 banners refeitos: fundo temático por projeto + nome + tagline, sem badges/URL impressos; cccp e navalha normalizados para 1200x630; geradores antigos aposentados; variantes WebP (closes #103, #104, #111, #112, #95)
   - (vitrine) 14 verbetes novos (trama, quati, esporo, iranse, fera-do-futebol, lirica, joaju-lirica, simbiotyka, gossnab, kombinat, lunokhod, gosplan, kollontai, lilya) com banners no modelo novo e categoria hardware (closes #86, #87, #88, #89, #113)
   - (copy) descrições revistas da fonte primária, vocabulário colaborativo e menção factual a IA (closes #84, #105, #108, #109, #110)
