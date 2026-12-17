@@ -108,12 +108,18 @@ def sha256_file(path: Path) -> str:
 LOCALES = ["pt-BR", "en-US"]
 DENSITY_DPIS = [120, 160, 240, 320, 480, 640]
 
-def sanitize_icon_8bit(src_path: Path, dst_path: Path):
-    """Garante que a imagem PNG gravada tenha profundidade estrita de 8 bits por canal RGBA (Android Skia / Coil compliant)."""
+def sanitize_icon_8bit(src_path: Path, dst_path: Path, size: int = None):
+    """Garante que a imagem PNG gravada tenha profundidade estrita de 8 bits por canal RGBA (Android Skia / Coil compliant).
+
+    Com `size`, redimensiona de facto para size x size — as pastas
+    icons-<dpi> têm de conter ficheiros com o tamanho nominal, não
+    cópias do original (banca#98)."""
     try:
         from PIL import Image
         with Image.open(src_path) as im:
             im_rgba = im.convert("RGBA")
+            if size and im_rgba.size != (size, size):
+                im_rgba = im_rgba.resize((size, size))
             dst_path.parent.mkdir(parents=True, exist_ok=True)
             im_rgba.save(dst_path, format="PNG")
     except Exception:
@@ -333,8 +339,8 @@ def sync_density_and_root_icons():
         
         # 2. Replicar para cada pasta de densidade icons-<dpi>/ em site/pratilera/ e site/
         for dpi in DENSITY_DPIS:
-            sanitize_icon_8bit(src, PRATILERA_DIR / f"icons-{dpi}" / filename)
-            sanitize_icon_8bit(src, SITE_DIR / f"icons-{dpi}" / filename)
+            sanitize_icon_8bit(src, PRATILERA_DIR / f"icons-{dpi}" / filename, size=dpi)
+            sanitize_icon_8bit(src, SITE_DIR / f"icons-{dpi}" / filename, size=dpi)
 
         # 3. Replicar para pasta icons/ em site/pratilera/ e site/
         sanitize_icon_8bit(src, ICONS_DIR / filename)
