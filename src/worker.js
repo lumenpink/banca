@@ -49,6 +49,26 @@ export function resolveRoute(urlString) {
   return { kind: "asset" };
 }
 
+
+const SECURITY_HEADERS = {
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+};
+
+export function withSecurityHeaders(response) {
+  const headers = new Headers(response.headers);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
+    if (!headers.has(k)) headers.set(k, v);
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export default {
   async fetch(request, env) {
     const route = resolveRoute(request.url);
@@ -70,10 +90,13 @@ export default {
       );
       if (upstreamRes.status !== 404 || !env?.ASSETS) {
         if (!isIndex) {
-          return upstreamRes;
+          return withSecurityHeaders(upstreamRes);
         }
         const headers = new Headers(upstreamRes.headers);
         headers.set("Cache-Control", "no-store, must-revalidate");
+        for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
+          if (!headers.has(k)) headers.set(k, v);
+        }
         return new Response(upstreamRes.body, {
           status: upstreamRes.status,
           statusText: upstreamRes.statusText,
@@ -82,9 +105,9 @@ export default {
       }
       const assetUrl = new URL(request.url);
       assetUrl.pathname = route.fallbackAssetPath;
-      return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+      return withSecurityHeaders(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
     }
 
-    return env.ASSETS.fetch(request);
+    return withSecurityHeaders(await env.ASSETS.fetch(request));
   },
 };

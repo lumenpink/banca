@@ -15,6 +15,15 @@ from pathlib import Path
 
 SHA256_REGEX = re.compile(r"^[a-f0-9]{64}$")
 
+DUP_DEV_SUFFIX = re.compile(r"^(.+\+\d{8}\.[0-9a-f]+)-dev\.\d{8}\.[0-9a-f]+$")
+
+
+def normalize_version(v_str):
+    """Colapsa o sufixo -dev duplicado (…+data.hash-dev.data.hash) que a
+    esteira antiga gerava ao concatenar duas versoes dev (banca#94)."""
+    m = DUP_DEV_SUFFIX.match(v_str or "")
+    return m.group(1) if m else v_str
+
 DEFAULT_APPS = [
     ("cccp", "CCCP CLI", "Guardião de Conventional Commits e governança GOST", "governance"),
     ("navalha", "Navalha", "Despachante e canivete suíço para deploy e automação", "devops"),
@@ -245,7 +254,7 @@ def convert_manifest_to_channel_versions(app_slug, entries, channel, limit):
     for entry in entries[:limit]:
         if not isinstance(entry, dict):
             continue
-        v_str = entry.get("version", "")
+        v_str = normalize_version(entry.get("version", ""))
         if not v_str:
             continue
         released_at = entry.get("date", "")
@@ -313,6 +322,12 @@ def generate_unified_catalog(downloads_dir):
             if dev_versions
             else manifest_data.get("nightly_latest", "")
         )
+
+        if not stable_versions and not dev_versions and not stable_latest and not dev_latest:
+            # App sem nenhuma versao publicada nao entra no catalogo (banca#94:
+            # tachinha e fuxico estavam ocos nos dois canais).
+            print(f"- {slug}: sem versoes, fora do catalogo")
+            continue
 
         apps_dict[slug] = {
             "metadata": {
