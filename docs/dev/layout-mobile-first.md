@@ -69,3 +69,12 @@ tickets #85/#90/#91/#92).
 presença dos breakpoints `min-width`, ausência de `minmax(340px` sem
 `min()`, ausência de `min-width` >0 fora de media query nas regras
 críticas, grelha fluida, e os invariantes da tranche 3 intactos.
+`tests/test-mobile-first-mutacao.sh` reintroduz as três regressões
+(grelha nu, `min-width` na base, breakpoint removido) e exige que o
+teste principal falhe nas três.
+
+Resultado do ciclo (#120): teste principal 22/22, mutações 3/3, suites
+vizinhas verdes e recálculo de layout sem overflow a 320/360/390/430px
+(coluna da grelha igual ao conteúdo útil: 296/336/366/406px), com o
+desktop de 1280px preservado (3 cartões por linha, paddings plenos a
+partir de 640px).
