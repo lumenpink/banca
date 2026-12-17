@@ -21,6 +21,7 @@
   - (pratilera) extrair metadados reais dos apks via aapt (closes #24)
 
 ### Features
+  - (banners) modelo de banner GOST §9.3 em docs/dev/modelo-de-banner.md e os 53 banners refeitos: fundo temático por projeto + nome + tagline, sem badges/URL impressos; cccp e navalha normalizados para 1200x630; geradores antigos aposentados; variantes WebP (closes #103, #104, #111, #112, #95)
   - (vitrine) 14 verbetes novos (trama, quati, esporo, iranse, fera-do-futebol, lirica, joaju-lirica, simbiotyka, gossnab, kombinat, lunokhod, gosplan, kollontai, lilya) com banners no modelo novo e categoria hardware (closes #86, #87, #88, #89, #113)
   - (copy) descrições revistas da fonte primária, vocabulário colaborativo e menção factual a IA (closes #84, #105, #108, #109, #110)
   - (pipeline) implementar esteira de dispatch serializada e orquestracao de deploy (closes #57)

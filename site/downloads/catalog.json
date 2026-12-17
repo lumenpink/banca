@@ -1,6 +1,6 @@
 {
   "$schema": "./catalog.schema.json",
-  "updated_at": "2026-12-17T10:05:22.686991+00:00",
+  "updated_at": "2026-12-17T10:17:08.846171+00:00",
   "apps": {
     "cccp": {
       "metadata": {
