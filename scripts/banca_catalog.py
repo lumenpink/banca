@@ -30,11 +30,11 @@ DEFAULT_APPS = [
     ("mocambo", "Mocambo", "Cofre de arquivos, documentos e fotos", "storage"),
     ("hendu", "Hendu", "Bot de acessibilidade e audiodescrição comunitária", "accessibility"),
     ("mandu", "Mandu", "Editor brutalista de notas em texto puro, Markdown e Joaju", "editorial"),
-    ("tatupeba", "Tatupeba", "Extrator e sincronizador contínuo do acervo Zotero para o cofre Obsidian e base de conhecimento", "pesquisa"),
+    ("tatupeba", "Tatupeba", "A extração atual do acervo Zotero para o cofre Obsidian: lê a biblioteca, resolve citekeys e páginas e gera as notas de referência que o Mandu e o Joaju leem", "pesquisa"),
     ("jornaleira", "Jornaleira", "Gestor central de aplicativos e auto-update da Banca", "system"),
     ("pult", "Pult", "Estação de trabalho TUI e mediadora de contexto AST", "terminal"),
     ("tachinha", "Tachinha", "Gerador de sites estáticos ágil e minimalista em Rust", "editorial"),
-    ("fuxico", "Fuxico", "Compartilhamento rápido de arquivos e encurtador de links sem burocracia nem complicação", "indieweb")
+    ("fuxico", "Fuxico", "Compartilhamento rápido de arquivos e encurtador de links: subiu, partilhou, está no ar", "indieweb")
 ]
 
 

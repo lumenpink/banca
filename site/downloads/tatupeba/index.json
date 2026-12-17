@@ -1,7 +1,7 @@
 {
   "app": "tatupeba",
   "name": "Tatupeba",
-  "description": "Extrator e sincronizador contínuo do acervo Zotero para o cofre Obsidian e base de conhecimento",
+  "description": "A extração atual do acervo Zotero para o cofre Obsidian: lê a biblioteca, resolve citekeys e páginas e gera as notas de referência que o Mandu e o Joaju leem",
   "repo": "https://gambi.2lp.in/lumen/tatupeba",
   "stable_latest": "",
   "nightly_latest": "0.1.0-dev.84+20261120.d48c60a-dev.20261120.5576682",

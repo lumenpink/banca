@@ -31,7 +31,7 @@ echo "================================================================="
 echo "🧪 [TESTE] Verbete do tatupeba na Banca (#77)"
 echo "================================================================="
 
-DESC="Extrator e sincronizador contínuo do acervo Zotero para o cofre Obsidian e base de conhecimento"
+DESC="A extração atual do acervo Zotero para o cofre Obsidian: lê a biblioteca, resolve citekeys e páginas e gera as notas de referência que o Mandu e o Joaju leem"
 
 # 1. DEFAULT_APPS do gerador do catálogo unificado
 check "1. tatupeba correto em DEFAULT_APPS de scripts/banca_catalog.py" python3 -c '
@@ -40,7 +40,7 @@ apps = {slug: (name, desc, cat) for slug, name, desc, cat in bc.DEFAULT_APPS}
 assert "tatupeba" in apps, "tatupeba ausente de DEFAULT_APPS (banca_catalog)"
 name, desc, cat = apps["tatupeba"]
 assert name == "Tatupeba", name
-assert desc == "Extrator e sincronizador contínuo do acervo Zotero para o cofre Obsidian e base de conhecimento", desc
+assert desc == "A extração atual do acervo Zotero para o cofre Obsidian: lê a biblioteca, resolve citekeys e páginas e gera as notas de referência que o Mandu e o Joaju leem", desc
 assert cat == "pesquisa", cat
 '
 
@@ -53,7 +53,7 @@ spec.loader.exec_module(mod)
 apps = {slug: (name, desc, cat) for slug, name, desc, cat in mod.DEFAULT_APPS}
 assert "tatupeba" in apps, "tatupeba ausente de DEFAULT_APPS (rotate-downloads)"
 name, desc, cat = apps["tatupeba"]
-assert desc == "Extrator e sincronizador contínuo do acervo Zotero para o cofre Obsidian e base de conhecimento", desc
+assert desc == "A extração atual do acervo Zotero para o cofre Obsidian: lê a biblioteca, resolve citekeys e páginas e gera as notas de referência que o Mandu e o Joaju leem", desc
 assert cat == "pesquisa", cat
 '
 
@@ -61,7 +61,7 @@ assert cat == "pesquisa", cat
 check "3. [MANIFESTO] downloads/tatupeba/index.json com descrição correta" python3 -c '
 import json
 man = json.load(open("site/downloads/tatupeba/index.json", encoding="utf-8"))
-assert man["description"] == "Extrator e sincronizador contínuo do acervo Zotero para o cofre Obsidian e base de conhecimento", man["description"]
+assert man["description"] == "A extração atual do acervo Zotero para o cofre Obsidian: lê a biblioteca, resolve citekeys e páginas e gera as notas de referência que o Mandu e o Joaju leem", man["description"]
 '
 
 # 4. catalog.json versionado com o verbete correto
@@ -69,7 +69,7 @@ check "4. [CATÁLOGO] catalog.json exibe o tatupeba como extrator do Zotero" pyt
 import json
 cat = json.load(open("site/downloads/catalog.json", encoding="utf-8"))
 meta = cat["apps"]["tatupeba"]["metadata"]
-assert meta["description"] == "Extrator e sincronizador contínuo do acervo Zotero para o cofre Obsidian e base de conhecimento", meta["description"]
+assert meta["description"] == "A extração atual do acervo Zotero para o cofre Obsidian: lê a biblioteca, resolve citekeys e páginas e gera as notas de referência que o Mandu e o Joaju leem", meta["description"]
 '
 
 # 5. Verbete versionado é idêntico ao que o gerador unificado produz
@@ -97,7 +97,7 @@ html = open("site/downloads/index.html", encoding="utf-8").read()
 assert "Blindagem" not in html, "vitrine ainda fala em Blindagem"
 assert "firewall" not in html.lower(), "vitrine ainda fala em firewall"
 assert "\"tatupeba\": {" in html, "verbete do tatupeba ausente em APP_REGISTRY"
-assert "Extrator e sincronizador contínuo do acervo Zotero" in html, "descrição correta ausente da vitrine"
+assert "A extração atual do acervo Zotero" in html, "descrição correta ausente da vitrine"
 '
 
 # 7. Nenhuma superfície versionada mantém o texto errado

@@ -106,7 +106,7 @@ echo -n "-> 4. Verificando renderização dos 6 satélites na vitrine site/index
 if [ -f "$SITE_HTML" ]; then
     HTML_OK=true
     for name in "${SATELLITES[@]}"; do
-        if ! grep -qi "$name" "$SITE_HTML" || ! grep -q "lumenpink/$name" "$SITE_HTML"; then
+        if ! grep -qi "$name" "$SITE_HTML" || ! grep -q "gambi.2lp.in/lumen/$name" "$SITE_HTML"; then
             HTML_OK=false
             break
         fi

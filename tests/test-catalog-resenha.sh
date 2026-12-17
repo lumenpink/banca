@@ -74,7 +74,7 @@ fi
 # 4. Validar renderização do cartão na vitrine compilada
 echo -n "-> 4. Verificando renderização do Resenha na vitrine site/index.html... "
 if [ -f "$SITE_HTML" ]; then
-    if grep -qi "resenha" "$SITE_HTML" && grep -q "lumenpink/resenha" "$SITE_HTML"; then
+    if grep -qi "resenha" "$SITE_HTML" && grep -q "gambi.2lp.in/lumen/resenha" "$SITE_HTML"; then
         echo "✅ OK"
     else
         echo "❌ FALHOU (Resenha não encontrado em site/index.html)"
