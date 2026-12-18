@@ -18,25 +18,32 @@ perde.
 
 ## Desenho
 
-Job `deploy-worker` em `.forgejo/workflows/ci.yml`:
+Jobs em `.forgejo/workflows/ci.yml` — dois, porque nenhuma imagem
+existente constrói **e** publica sem instalar ferramentas (facto
+conferido nos Dockerfiles do gost-ci): a `gost-ci-deploy` (node 24 +
+`wrangler@latest` + cccp, catálogo do gost-ci) não tem `python3` nem
+`jq`, e a `gost-ci-banca` não tem wrangler. Instalar no workflow é
+proibido (CI hermética, GOST), por isso os assets viajam por
+artifact entre os dois jobs:
 
-- **Imagem:** `ghcr.io/lumenpink/gost-ci-deploy` (node 24 +
-  `wrangler@latest` + cccp pré-instalados, catálogo do gost-ci).
-  É proibido instalar ferramentas no workflow (CI hermética, GOST).
-- **Gatilho:** `needs: [test]` e `if: github.ref == 'refs/heads/main'`
-  — corre em todos os pushes para a main, incluindo os do
-  `dispatch.yml`. O deploy do wrangler é idempotente: assets
+1. **`deploy-worker-assets`** — imagem `gost-ci-banca`,
+   `needs: [test]`, só na main: checkout → `./build.sh` + `python3
+   scripts/gerar-pratilera.py` (os assets `./site` completos e
+   iguais aos do bundle do Kombinat) → `upload-artifact` do `site/`.
+2. **`deploy-worker`** — imagem `ghcr.io/lumenpink/gost-ci-deploy`,
+   `needs: [deploy-worker-assets]`, só na main: checkout →
+   `download-artifact` para `site/` → `wrangler deploy` (lê o
+   `wrangler.jsonc`: Worker `banca`, assets `./site` com binding
+   `ASSETS` e `run_worker_first`).
+
+- **Gatilho:** corre em todos os pushes para a main, incluindo os
+  do `dispatch.yml`. O deploy do wrangler é idempotente: assets
   idênticos não mudam nada, e correr sempre elimina a classe de
   erros "a condição de mudança saltou o deploy que importava".
 - **Credencial:** `CLOUDFLARE_API_TOKEN` referenciado do segredo do
   repo (`${{ secrets.CLOUDFLARE_API_TOKEN }}`), o mesmo que o
   `dispatch.yml` já usa. O valor nunca aparece no repo, em logs
   escritos à mão ou em tickets.
-- **Passos:** checkout → `./build.sh` + `python3
-  scripts/gerar-pratilera.py` (os assets `./site` completos e iguais
-  aos do bundle do Kombinat) → `wrangler deploy` (lê o
-  `wrangler.jsonc`: Worker `banca`, assets `./site` com binding
-  `ASSETS` e `run_worker_first`).
 - **Concorrência com o `deploy-site`:** os dois jobs publicam o
   mesmo conteúdo gerado deterministicamente da mesma main (um via
   bundle/Kombinat, outro via wrangler). Não há divergência possível
