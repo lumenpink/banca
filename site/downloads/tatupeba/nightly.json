@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "project": "tatupeba",
+  "channel": "nightly",
+  "version": "0.1.0-dev.88+20261124.85d3b1f",
+  "published_at": "2026-12-14T12:00:00Z",
+  "artifacts": [
+    {
+      "platform": "linux-amd64",
+      "name": "tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-linux-amd64",
+      "url": "https://banca.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-linux-amd64",
+      "sha256": "7b81f78e290a46bae4f660ceaf91f5aded1c2ce6c328db7ce1a2b0840e158e40",
+      "size": 109275312
+    },
+    {
+      "platform": "linux-arm64",
+      "name": "tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-linux-arm64",
+      "url": "https://banca.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-linux-arm64",
+      "sha256": "2bebaf4d9bd0b011675d53382d832239e7040f3ed81c2542d9b1166c6b4aa536",
+      "size": 109366264
+    },
+    {
+      "platform": "windows-amd64",
+      "name": "tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-windows-amd64",
+      "url": "https://banca.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-windows-amd64",
+      "sha256": "ae821e86871862518a3f60a4917b4fdaff67e7d16086e1f577bf8948f081bae2",
+      "size": 115436032
+    }
+  ]
+}

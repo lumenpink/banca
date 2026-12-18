@@ -4,9 +4,32 @@
   "description": "A extração atual do acervo Zotero para o cofre Obsidian: lê a biblioteca, resolve citekeys e páginas e gera as notas de referência que o Mandu e o Joaju leem",
   "repo": "https://gambi.2lp.in/lumen/tatupeba",
   "stable_latest": "",
-  "nightly_latest": "0.1.0-dev.84+20261120.d48c60a",
+  "nightly_latest": "0.1.0-dev.88+20261124.85d3b1f",
   "stables": [],
   "nightlies": [
+    {
+      "version": "0.1.0-dev.88+20261124.85d3b1f",
+      "date": "2026-12-14",
+      "sha256": "7b81f78e290a46bae4f660ceaf91f5aded1c2ce6c328db7ce1a2b0840e158e40",
+      "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-linux-amd64",
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-linux-amd64",
+          "binary_url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-linux-amd64",
+          "sha256": "7b81f78e290a46bae4f660ceaf91f5aded1c2ce6c328db7ce1a2b0840e158e40"
+        },
+        "linux-arm64": {
+          "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-linux-arm64",
+          "binary_url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-linux-arm64",
+          "sha256": "2bebaf4d9bd0b011675d53382d832239e7040f3ed81c2542d9b1166c6b4aa536"
+        },
+        "windows-x86_64": {
+          "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-windows-amd64",
+          "binary_url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-windows-amd64",
+          "sha256": "ae821e86871862518a3f60a4917b4fdaff67e7d16086e1f577bf8948f081bae2"
+        }
+      }
+    },
     {
       "version": "0.1.0-dev.84+20261120.d48c60a",
       "date": "2026-11-20",
@@ -211,29 +234,6 @@
           "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.34+20261025.7ab45fb-dev.20261025.bf658cf-windows-amd64.zip",
           "binary_url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.34+20261025.7ab45fb-dev.20261025.bf658cf-windows-amd64.zip",
           "sha256": "91bfa0d657a2663d1639a0b57d09d81356c05bd013018a450510bb10105004b2"
-        }
-      }
-    },
-    {
-      "version": "0.1.0-dev.24+20261023.f933e36",
-      "date": "2026-10-24",
-      "sha256": "27902976e1e70e320c5a1745f8dfc92f3ebab53f41dc3abcb6097627354e9faf",
-      "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.24+20261023.f933e36-dev.20261024.76b0c43-linux-amd64.tar.gz",
-      "artifacts": {
-        "linux-amd64": {
-          "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.24+20261023.f933e36-dev.20261024.76b0c43-linux-amd64.tar.gz",
-          "binary_url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.24+20261023.f933e36-dev.20261024.76b0c43-linux-amd64.tar.gz",
-          "sha256": "27902976e1e70e320c5a1745f8dfc92f3ebab53f41dc3abcb6097627354e9faf"
-        },
-        "linux-arm64": {
-          "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.24+20261023.f933e36-dev.20261024.76b0c43-linux-arm64.tar.gz",
-          "binary_url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.24+20261023.f933e36-dev.20261024.76b0c43-linux-arm64.tar.gz",
-          "sha256": "3d3131e6d5db0d5d62f5e6978234b67a02964ac3a17c5a302db32ad79d39b810"
-        },
-        "windows-x86_64": {
-          "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.24+20261023.f933e36-dev.20261024.76b0c43-windows-amd64.zip",
-          "binary_url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.24+20261023.f933e36-dev.20261024.76b0c43-windows-amd64.zip",
-          "sha256": "c248d3d37f8fa26b226c8f44aeb6034c6b0c646b528c171f8c146ebe01dd764f"
         }
       }
     }
