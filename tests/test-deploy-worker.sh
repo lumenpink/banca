@@ -22,6 +22,8 @@
 # Mutação (ph7, ciclo v2): detetadas 3/3 — needs trocado para [test],
 # bundle site.tar.gz→site.zip (apanhada após reforço da verificação
 # do URL completo), artifact reintroduzido.
+# Mutação (ph7, ciclo _headers): SAMEORIGIN reintroduzido no
+# site/_headers — detetada pelas verificações de coerência.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
