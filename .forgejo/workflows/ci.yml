@@ -12,7 +12,7 @@ jobs:
     name: "Validate Banca Site & Build"
     runs-on: ubuntu-latest
     container:
-      image: gambi.2lp.in/lumen/gost-ci-banca:latest
+      image: ghcr.io/lumenpink/gost-ci-banca:latest
     steps:
       - uses: actions/checkout@v4
       - name: "Verify Essential Files & Build"
@@ -37,7 +37,7 @@ jobs:
     name: "Publish Banca Site Bundle to Generic Packages"
     runs-on: ubuntu-latest
     container:
-      image: gambi.2lp.in/lumen/gost-ci-banca:latest
+      image: ghcr.io/lumenpink/gost-ci-banca:latest
     needs: [test]
     if: github.ref == 'refs/heads/main'
     steps:
