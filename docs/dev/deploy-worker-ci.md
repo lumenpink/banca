@@ -81,6 +81,18 @@ Job `deploy-worker` em `.forgejo/workflows/ci.yml`:
   main com o wrangler a publicar + os quatro headers em
   `banca.2lp.in`) é postada integralmente no ticket após o merge.
 
+## Verificação (ciclo v2 do banca#93)
+
+- `tests/test-deploy-worker.sh`: 13/13 (contrato v2).
+- Mutação manual: 3/3 detetadas (needs trocado, bundle trocado —
+  esta exigiu reforçar a verificação para o URL completo —,
+  artifact reintroduzido).
+- Bundle do registo provado à mão antes do desenho: download
+  anónimo do `site.tar.gz` da versão atual (49 MB, 474 entradas,
+  conteúdo = raiz do site).
+- `cccp check --strict` local: 23/24, mesma falha pré-existente
+  KOLLONTAI-018.
+
 ## Verificação (ciclo do banca#93)
 
 - `tests/test-deploy-worker.sh`: 17/17 (contrato dos dois jobs).
