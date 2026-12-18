@@ -35,7 +35,19 @@ export function resolveRoute(urlString) {
   }
 
   if (path.startsWith("/downloads/")) {
-    return { kind: "redirect", location: `${BUCKET_ORIGIN}${path}${url.search}`, status: 302 };
+    // Redirect seletivo (banca#123, contrato:
+    // docs/dev/worker-redirect-seletivo-123.md): só arquivos sob canal
+    // vivem no bucket. Manifestos (catalog.json, <app>/index.json,
+    // <app>/nightly.json, <app>/stable.json) e a vitrine são assets do
+    // site — redirecioná-los quebra os updaters em silêncio.
+    const segments = path.split("/").filter(Boolean);
+    const isChannelFile =
+      segments.length >= 4 &&
+      ["stable", "nightly", "stable-latest", "nightly-latest"].includes(segments[2]);
+    if (isChannelFile) {
+      return { kind: "redirect", location: `${BUCKET_ORIGIN}${path}${url.search}`, status: 302 };
+    }
+    return { kind: "asset" };
   }
 
   if (path.startsWith("/pratilera/") && path.length > "/pratilera/".length) {
