@@ -19,6 +19,9 @@
 # - O job só corre na main.
 # Mutação (ph7, ciclo v1): detetadas 3 mutações sobre o ci.yml —
 # wrangler deploy→whoami, imagem trocada, segredo trocado.
+# Mutação (ph7, ciclo v2): detetadas 3/3 — needs trocado para [test],
+# bundle site.tar.gz→site.zip (apanhada após reforço da verificação
+# do URL completo), artifact reintroduzido.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -65,7 +68,7 @@ if [ -f "$FJ_CI" ]; then
     check "job referencia o segredo CLOUDFLARE_API_TOKEN" \
         in_job 'secrets\.CLOUDFLARE_API_TOKEN'
     check "job baixa o bundle site.tar.gz do registo genérico" \
-        in_job 'api/packages/lumen/generic/banca'
+        in_job 'api/packages/lumen/generic/banca/[^"]*/site\.tar\.gz'
     check "job deriva a versão do ficheiro VERSION" \
         in_job 'cat VERSION'
     check "job descompacta o bundle (tar -xzf)" \
