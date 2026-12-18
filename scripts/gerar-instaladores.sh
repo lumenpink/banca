@@ -39,7 +39,11 @@ APPS=(
 # gerado um aviso de indisponibilidade. Para reverter: retirar o app desta
 # lista, retirar a guarda correspondente no instalador genérico abaixo e
 # regenerar. Ver docs/dev/tatupeba-nightly-suspenso-102.md
-NIGHTLY_SUSPENDED_APPS=("tatupeba")
+# REVERSÃO (banca#123, 2026-12-18): a suspensão do tatupeba foi revertida —
+# gossnab#103 corrigido e entrega completada, nightly.json (canal v1) a
+# responder 200 e aliases nightly-latest do bucket restaurados. A lista
+# fica vazia; o mecanismo mantém-se para suspensões futuras.
+NIGHTLY_SUSPENDED_APPS=()
 
 nightly_suspended() {
   local candidate="$1" suspended
@@ -314,14 +318,6 @@ for arg in "$@"; do
             ;;
     esac
 done
-
-# banca#102: canal nightly suspenso (manifesto nightly-latest inexistente).
-# Manter em sincronia com NIGHTLY_SUSPENDED_APPS no topo deste gerador.
-if [ "$CHANNEL" = "nightly" ] && [ "$APP" = "tatupeba" ]; then
-    printf "\n\033[1;33m[AVISO BANCA]\033[0m O canal nightly do tatupeba está temporariamente indisponível (banca#102).\n" >&2
-    printf "Usa o canal estável: curl -fsSL https://banca.2lp.in/install.sh | sh -s -- tatupeba\n\n" >&2
-    exit 1
-fi
 
 BANCA_URL="https://banca.2lp.in"
 
