@@ -43,3 +43,59 @@ test("banca.2lp.in/pratilera/* proxies to bucket /pratilera/* and aliases redire
 
   assert.deepEqual(resolveRoute("https://banca.2lp.in/"), { kind: "asset" });
 });
+
+test("banca#123: /downloads/* só redireciona arquivos sob canal; manifestos e vitrine são asset", () => {
+  // Arquivos sob canal → redirect 302 para o bucket (os quatro canais)
+  for (const channel of ["stable", "nightly", "stable-latest", "nightly-latest"]) {
+    assert.deepEqual(
+      resolveRoute(`https://banca.2lp.in/downloads/tatupeba/${channel}/tatupeba-linux-amd64`),
+      {
+        kind: "redirect",
+        location: `https://bucket.2lp.in/downloads/tatupeba/${channel}/tatupeba-linux-amd64`,
+        status: 302,
+      },
+      `canal ${channel} deve redirecionar`,
+    );
+  }
+
+  // Query string preservada no redirect
+  assert.deepEqual(
+    resolveRoute("https://banca.2lp.in/downloads/lauda/nightly/lauda.tar.gz?x=1"),
+    {
+      kind: "redirect",
+      location: "https://bucket.2lp.in/downloads/lauda/nightly/lauda.tar.gz?x=1",
+      status: 302,
+    },
+  );
+
+  // Manifestos → asset (nunca redirect): vivem em site/downloads/, não no bucket
+  for (const path of [
+    "/downloads/catalog.json",
+    "/downloads/tatupeba/index.json",
+    "/downloads/tatupeba/nightly.json",
+    "/downloads/tatupeba/stable.json",
+    "/downloads/lauda/index.json",
+  ]) {
+    assert.deepEqual(
+      resolveRoute(`https://banca.2lp.in${path}`),
+      { kind: "asset" },
+      `${path} deve ser asset`,
+    );
+  }
+
+  // Vitrine → asset
+  assert.deepEqual(resolveRoute("https://banca.2lp.in/downloads/"), { kind: "asset" });
+  assert.deepEqual(resolveRoute("https://banca.2lp.in/downloads/index.html"), {
+    kind: "asset",
+  });
+
+  // Raiz de canal sem arquivo não é artefato → asset (só arquivo sob
+  // canal redireciona; mutação ph7: limiar de segmentos 4→3 sobrevivia
+  // sem este caso)
+  assert.deepEqual(resolveRoute("https://banca.2lp.in/downloads/tatupeba/nightly"), {
+    kind: "asset",
+  });
+  assert.deepEqual(resolveRoute("https://banca.2lp.in/downloads/tatupeba/nightly/"), {
+    kind: "asset",
+  });
+});
