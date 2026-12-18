@@ -18,23 +18,30 @@ perde.
 
 ## Desenho
 
-Jobs em `.forgejo/workflows/ci.yml` — dois, porque nenhuma imagem
-existente constrói **e** publica sem instalar ferramentas (facto
-conferido nos Dockerfiles do gost-ci): a `gost-ci-deploy` (node 24 +
-`wrangler@latest` + cccp, catálogo do gost-ci) não tem `python3` nem
-`jq`, e a `gost-ci-banca` não tem wrangler. Instalar no workflow é
-proibido (CI hermética, GOST), por isso os assets viajam por
-artifact entre os dois jobs:
+Job `deploy-worker` em `.forgejo/workflows/ci.yml`:
 
-1. **`deploy-worker-assets`** — imagem `gost-ci-banca`,
-   `needs: [test]`, só na main: checkout → `./build.sh` + `python3
-   scripts/gerar-pratilera.py` (os assets `./site` completos e
-   iguais aos do bundle do Kombinat) → `upload-artifact` do `site/`.
-2. **`deploy-worker`** — imagem `ghcr.io/lumenpink/gost-ci-deploy`,
-   `needs: [deploy-worker-assets]`, só na main: checkout →
-   `download-artifact` para `site/` → `wrangler deploy` (lê o
-   `wrangler.jsonc`: Worker `banca`, assets `./site` com binding
-   `ASSETS` e `run_worker_first`).
+- **Imagem:** `ghcr.io/lumenpink/gost-ci-deploy` (node 24 +
+  `wrangler@latest` + cccp pré-instalados, catálogo do gost-ci).
+  É proibido instalar ferramentas no workflow (CI hermética, GOST).
+  A imagem de deploy não tem `python3` nem `jq` (facto conferido no
+  Dockerfile do gost-ci), por isso este job **não constrói** o site.
+- **Fonte dos assets:** o bundle que o job `deploy-site` (que
+  constrói com a imagem `gost-ci-banca`) acabou de publicar no
+  registo genérico da Gambi com `cccp package upload site`:
+  `api/packages/lumen/generic/banca/<VERSION>/site.tar.gz`,
+  leitura pública anónima. O job baixa esse tarball, descompacta
+  para `site/` e corre `wrangler deploy` (lê o `wrangler.jsonc`:
+  Worker `banca`, assets `./site` com binding `ASSETS` e
+  `run_worker_first`). O Worker publica assim **exatamente** o
+  mesmo artefacto que o Kombinat serve — a igualdade de conteúdo é
+  por identidade, não por construção paralela.
+- **Ordem:** `needs: [deploy-site]` (que por sua vez precisa do
+  `test`) — o bundle deste commit já existe quando o deploy corre.
+- **Histórico:** a primeira versão deste desenho (PR #124) usava
+  dois jobs com entrega por `actions/upload-artifact@v4`; o run da
+  main 467 falhou nesse passo (o protocolo de artifacts v4 não é
+  suportado por esta versão da forja/runner) e o desenho foi
+  substituído por este, sem artifacts.
 
 - **Gatilho:** corre em todos os pushes para a main, incluindo os
   do `dispatch.yml`. O deploy do wrangler é idempotente: assets
@@ -44,14 +51,12 @@ artifact entre os dois jobs:
   repo (`${{ secrets.CLOUDFLARE_API_TOKEN }}`), o mesmo que o
   `dispatch.yml` já usa. O valor nunca aparece no repo, em logs
   escritos à mão ou em tickets.
-- **Concorrência com o `deploy-site`:** os dois jobs publicam o
-  mesmo conteúdo gerado deterministicamente da mesma main (um via
-  bundle/Kombinat, outro via wrangler). Não há divergência possível
-  de conteúdo; a ordem entre eles é irrelevante porque ambos
-  convergem para o mesmo estado. Decisão: **sem** `needs` entre os
-  dois e sem grupo de concorrência partilhado — serializar só
-  acrescentaria latência sem eliminar risco real. O caminho do
-  bundle do Kombinat não muda.
+- **Concorrência com o `deploy-site`:** o `deploy-worker` depende
+  dele (`needs`) porque consome o bundle que ele publica — a
+  serialização aqui é dependência de dados, não precaução. Fora
+  isso, os dois caminhos publicam o mesmo artefacto e convergem
+  para o mesmo estado; sem grupo de concorrência partilhado.
+  O caminho do bundle do Kombinat não muda.
 
 ## Aceite
 
@@ -62,6 +67,15 @@ artifact entre os dois jobs:
    `X-Frame-Options: DENY`, `Referrer-Policy`.
 3. Rotas íntegras: raiz 200, alias `/pratilera/` e redirect de
    `/downloads/` como antes.
+
+## Laudo (ph9, ciclo v2 do banca#93)
+
+- **Resumo:** o desenho v1 falhou no run da main 467
+  (upload-artifact v4 não suportado nesta forja/runner); o v2
+  elimina os artifacts — o `deploy-worker` consome o bundle do
+  registo genérico publicado pelo `deploy-site`.
+- **Solução e validação:** ver Desenho (Histórico) e Verificação
+  v2. A prova ao vivo é postada no ticket após o merge.
 
 ## Laudo (ph9, ciclo do banca#93)
 
@@ -75,6 +89,18 @@ artifact entre os dois jobs:
 - **Validação:** ver secção Verificação; a prova ao vivo (run da
   main com o wrangler a publicar + os quatro headers em
   `banca.2lp.in`) é postada integralmente no ticket após o merge.
+
+## Verificação (ciclo v2 do banca#93)
+
+- `tests/test-deploy-worker.sh`: 13/13 (contrato v2).
+- Mutação manual: 3/3 detetadas (needs trocado, bundle trocado —
+  esta exigiu reforçar a verificação para o URL completo —,
+  artifact reintroduzido).
+- Bundle do registo provado à mão antes do desenho: download
+  anónimo do `site.tar.gz` da versão atual (49 MB, 474 entradas,
+  conteúdo = raiz do site).
+- `cccp check --strict` local: 23/24, mesma falha pré-existente
+  KOLLONTAI-018.
 
 ## Verificação (ciclo do banca#93)
 
