@@ -63,6 +63,18 @@ artifact entre os dois jobs:
 3. Rotas íntegras: raiz 200, alias `/pratilera/` e redirect de
    `/downloads/` como antes.
 
+## Verificação (ciclo do banca#93)
+
+- `tests/test-deploy-worker.sh`: 17/17 (contrato dos dois jobs).
+- Mutação manual: 3/3 detetadas (wrangler deploy removido, imagem
+  trocada, segredo trocado).
+- Suites vizinhas verdes: `test-github-workflow.sh`,
+  `test-ci-deploy-pratilera.sh`.
+- `cccp check --strict` local: 23/24; a única falha é a
+  KOLLONTAI-018 (hook `commit-msg` ausente nesta máquina —
+  pré-existente, o runtime força `core.hooksPath=/dev/null`; na CI
+  o job `test` instala os hooks antes de conferir).
+
 ## Decisões recusadas
 
 - **Deploy manual único (wrangler local):** bloqueado por falta de
