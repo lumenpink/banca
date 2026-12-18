@@ -58,6 +58,16 @@ Job `deploy-worker` em `.forgejo/workflows/ci.yml`:
   para o mesmo estado; sem grupo de concorrência partilhado.
   O caminho do bundle do Kombinat não muda.
 
+## Coerência das duas camadas de headers
+
+Os headers chegam por duas camadas: o Worker (`src/worker.js`) e o
+`site/_headers` dos assets estáticos. Na prova ao vivo do v2, três
+headers bateram certo e o `X-Frame-Options` veio `SAMEORIGIN` — o
+valor do `_headers`, que prevalece nos assets, divergia do `DENY`
+do Worker. Regra deste contrato: **as duas camadas declaram os
+mesmos valores**, e o canónico é o da GOST §9.5 (`DENY`). O
+`tests/test-deploy-worker.sh` verifica a coerência.
+
 ## Aceite
 
 1. Run da main com o job `deploy-worker` executado e o log do
