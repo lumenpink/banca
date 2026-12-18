@@ -1,0 +1,102 @@
+# Deploy do Worker pela CI da Banca (contrato — banca#93)
+
+## Problema
+
+O `src/worker.js` emite os headers de segurança (HSTS,
+`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
+`Referrer-Policy`), mas a publicação da Banca só fazia
+`cccp package upload site` (job `deploy-site` do
+`.forgejo/workflows/ci.yml`): o Kombinat publica o bundle de assets e
+nunca redeploya o Worker. Resultado provado ao vivo em 2026-12-17:
+código mergeado e testado, headers ausentes na resposta de
+`https://banca.2lp.in/`.
+
+Deploy manual não é resolução: o fluxo de app novo já passa pela CI
+(release → `dispatch.yml` atualiza o catálogo e dá push na main →
+`ci.yml` corre na main), e qualquer passo manual nesse caminho se
+perde.
+
+## Desenho
+
+Jobs em `.forgejo/workflows/ci.yml` — dois, porque nenhuma imagem
+existente constrói **e** publica sem instalar ferramentas (facto
+conferido nos Dockerfiles do gost-ci): a `gost-ci-deploy` (node 24 +
+`wrangler@latest` + cccp, catálogo do gost-ci) não tem `python3` nem
+`jq`, e a `gost-ci-banca` não tem wrangler. Instalar no workflow é
+proibido (CI hermética, GOST), por isso os assets viajam por
+artifact entre os dois jobs:
+
+1. **`deploy-worker-assets`** — imagem `gost-ci-banca`,
+   `needs: [test]`, só na main: checkout → `./build.sh` + `python3
+   scripts/gerar-pratilera.py` (os assets `./site` completos e
+   iguais aos do bundle do Kombinat) → `upload-artifact` do `site/`.
+2. **`deploy-worker`** — imagem `ghcr.io/lumenpink/gost-ci-deploy`,
+   `needs: [deploy-worker-assets]`, só na main: checkout →
+   `download-artifact` para `site/` → `wrangler deploy` (lê o
+   `wrangler.jsonc`: Worker `banca`, assets `./site` com binding
+   `ASSETS` e `run_worker_first`).
+
+- **Gatilho:** corre em todos os pushes para a main, incluindo os
+  do `dispatch.yml`. O deploy do wrangler é idempotente: assets
+  idênticos não mudam nada, e correr sempre elimina a classe de
+  erros "a condição de mudança saltou o deploy que importava".
+- **Credencial:** `CLOUDFLARE_API_TOKEN` referenciado do segredo do
+  repo (`${{ secrets.CLOUDFLARE_API_TOKEN }}`), o mesmo que o
+  `dispatch.yml` já usa. O valor nunca aparece no repo, em logs
+  escritos à mão ou em tickets.
+- **Concorrência com o `deploy-site`:** os dois jobs publicam o
+  mesmo conteúdo gerado deterministicamente da mesma main (um via
+  bundle/Kombinat, outro via wrangler). Não há divergência possível
+  de conteúdo; a ordem entre eles é irrelevante porque ambos
+  convergem para o mesmo estado. Decisão: **sem** `needs` entre os
+  dois e sem grupo de concorrência partilhado — serializar só
+  acrescentaria latência sem eliminar risco real. O caminho do
+  bundle do Kombinat não muda.
+
+## Aceite
+
+1. Run da main com o job `deploy-worker` executado e o log do
+   wrangler a mostrar a publicação (versão do Worker/URL).
+2. `curl -sI https://banca.2lp.in/` com os quatro headers:
+   `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`,
+   `X-Frame-Options: DENY`, `Referrer-Policy`.
+3. Rotas íntegras: raiz 200, alias `/pratilera/` e redirect de
+   `/downloads/` como antes.
+
+## Laudo (ph9, ciclo do banca#93)
+
+- **Resumo:** o Worker nunca era redeployado (a publicação só
+  subia o bundle de assets); a resolução aprovada pela Lumen põe o
+  deploy do Worker na CI da própria Banca, sem passo manual.
+- **Solução:** jobs `deploy-worker-assets` + `deploy-worker` no
+  `ci.yml` (ver Desenho), correndo em todos os pushes para a main,
+  incluindo os do `dispatch.yml`.
+- **Decisões recusadas:** ver secção própria abaixo.
+- **Validação:** ver secção Verificação; a prova ao vivo (run da
+  main com o wrangler a publicar + os quatro headers em
+  `banca.2lp.in`) é postada integralmente no ticket após o merge.
+
+## Verificação (ciclo do banca#93)
+
+- `tests/test-deploy-worker.sh`: 17/17 (contrato dos dois jobs).
+- Mutação manual: 3/3 detetadas (wrangler deploy removido, imagem
+  trocada, segredo trocado).
+- Suites vizinhas verdes: `test-github-workflow.sh`,
+  `test-ci-deploy-pratilera.sh`.
+- `cccp check --strict` local: 23/24; a única falha é a
+  KOLLONTAI-018 (hook `commit-msg` ausente nesta máquina —
+  pré-existente, o runtime força `core.hooksPath=/dev/null`; na CI
+  o job `test` instala os hooks antes de conferir).
+
+## Decisões recusadas
+
+- **Deploy manual único (wrangler local):** bloqueado por falta de
+  credencial fora da forja e, mesmo quando possível, não resolve o
+  fluxo contínuo — cada mudança futura ao Worker cairia no mesmo
+  buraco.
+- **Condicionar o job a mudanças em `src/worker.js`/`wrangler.jsonc`:**
+  frágil (paths mal configurados saltam deploy em silêncio) e
+  desnecessário dado o deploy ser idempotente.
+- **Redeploy a partir do Kombinat (kombinat#67):** substituído por
+  este desenho — a CI da Banca já tem o segredo e a imagem certa;
+  o Kombinat segue dono apenas do bundle de assets.

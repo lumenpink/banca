@@ -51,3 +51,49 @@ jobs:
           GAMBI_2LP_IN_TOKEN: ${{ secrets.REGISTRY_TOKEN || secrets.GAMBI_2LP_IN_TOKEN || secrets.FORGEJO_TOKEN || secrets.GIT_2LP_TOKEN }}
         run: |
           cccp package upload site
+
+  # Deploy do Worker (banca#93, contrato: docs/dev/deploy-worker-ci.md)
+  # O bundle do Kombinat (deploy-site) publica os assets mas nunca
+  # redeploya o Worker — sem este job, mudanças em src/worker.js
+  # (headers de segurança) nunca chegam ao vivo. Os assets constroem
+  # na imagem gost-ci-banca (única com jq/python3) e viajam por
+  # artifact para o job do wrangler, na imagem gost-ci-deploy.
+  deploy-worker-assets:
+    name: "Build Site Assets for Worker Deploy"
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/lumenpink/gost-ci-banca:latest
+    needs: [test]
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - name: "Build Site & Regenerate Pratilera Catalog"
+        run: |
+          ./build.sh
+          python3 scripts/gerar-pratilera.py
+      - name: "Upload Built Site as Artifact"
+        uses: actions/upload-artifact@v4
+        with:
+          name: banca-site
+          path: site
+          if-no-files-found: error
+
+  deploy-worker:
+    name: "Deploy Banca Worker (Cloudflare)"
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/lumenpink/gost-ci-deploy:latest
+    needs: [deploy-worker-assets]
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - name: "Download Built Site Artifact"
+        uses: actions/download-artifact@v4
+        with:
+          name: banca-site
+          path: site
+      - name: "Deploy Worker & Assets (wrangler)"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          wrangler deploy
