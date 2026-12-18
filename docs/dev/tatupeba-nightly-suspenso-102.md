@@ -58,3 +58,26 @@ reverte-se assim:
 
 O ticket banca#102 **não fecha** com este paliativo: fecha quando o
 manifesto existir de verdade e a reversão acima estiver ao vivo.
+
+## Reversão executada (banca#123, 2026-12-18)
+
+Condições verificadas ao vivo antes de reverter:
+
+- gossnab#103 corrigido e mergeado; a entrega do tatupeba completou-se
+  (6 objetos no bucket).
+- `GET banca.2lp.in/downloads/tatupeba/nightly.json` → **200** como
+  asset, com o manifesto de canal v1 da versão
+  `0.1.0-dev.88+20261124.85d3b1f` (curadoria do banca#123) — a condição
+  de fecho nomeada neste documento, lida sobre o manifesto de canal.
+- Aliases do bucket restaurados:
+  `bucket.2lp.in/downloads/tatupeba/nightly-latest/tatupeba-linux-amd64`
+  e `-linux-arm64` → 200 (o `nightly-latest/manifest.json` segue 404,
+  mas segue 404 para **todos** os apps, incluindo os saudáveis — não é
+  uma peça que exista na camada de aliases; o instalador resolve pelo
+  `index.json` e cai para o alias por arquitetura).
+
+Reversão aplicada: `"tatupeba"` fora de `NIGHTLY_SUSPENDED_APPS`, guarda
+fora do modelo do instalador genérico, `nightly_suspended: true` fora
+do verbete, instaladores regenerados. Os testes
+`test-tatupeba-nightly-suspenso.sh` e o seu gémeo de mutação foram
+invertidos: passam a guardar o estado revertido.

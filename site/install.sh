@@ -27,14 +27,6 @@ for arg in "$@"; do
     esac
 done
 
-# banca#102: canal nightly suspenso (manifesto nightly-latest inexistente).
-# Manter em sincronia com NIGHTLY_SUSPENDED_APPS no topo deste gerador.
-if [ "$CHANNEL" = "nightly" ] && [ "$APP" = "tatupeba" ]; then
-    printf "\n\033[1;33m[AVISO BANCA]\033[0m O canal nightly do tatupeba está temporariamente indisponível (banca#102).\n" >&2
-    printf "Usa o canal estável: curl -fsSL https://banca.2lp.in/install.sh | sh -s -- tatupeba\n\n" >&2
-    exit 1
-fi
-
 BANCA_URL="https://banca.2lp.in"
 
 # 1. Rejeição incondicional de sistemas Apple / Darwin
