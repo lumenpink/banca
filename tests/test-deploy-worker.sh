@@ -14,6 +14,9 @@
 # - A credencial é o segredo do repo CLOUDFLARE_API_TOKEN, referenciado
 #   via ${{ secrets.CLOUDFLARE_API_TOKEN }} — nunca um valor literal.
 # - Ambos os jobs só correm na main, a jusante do job test.
+# Mutação (ph7, manual): detetadas as 3 mutações sobre o ci.yml —
+# wrangler deploy→whoami, imagem do worker trocada, segredo trocado;
+# ficheiro restaurado e suite verde depois de cada uma.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
