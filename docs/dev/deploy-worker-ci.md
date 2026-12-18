@@ -63,6 +63,19 @@ artifact entre os dois jobs:
 3. Rotas íntegras: raiz 200, alias `/pratilera/` e redirect de
    `/downloads/` como antes.
 
+## Laudo (ph9, ciclo do banca#93)
+
+- **Resumo:** o Worker nunca era redeployado (a publicação só
+  subia o bundle de assets); a resolução aprovada pela Lumen põe o
+  deploy do Worker na CI da própria Banca, sem passo manual.
+- **Solução:** jobs `deploy-worker-assets` + `deploy-worker` no
+  `ci.yml` (ver Desenho), correndo em todos os pushes para a main,
+  incluindo os do `dispatch.yml`.
+- **Decisões recusadas:** ver secção própria abaixo.
+- **Validação:** ver secção Verificação; a prova ao vivo (run da
+  main com o wrangler a publicar + os quatro headers em
+  `banca.2lp.in`) é postada integralmente no ticket após o merge.
+
 ## Verificação (ciclo do banca#93)
 
 - `tests/test-deploy-worker.sh`: 17/17 (contrato dos dois jobs).
