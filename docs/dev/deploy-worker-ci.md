@@ -58,6 +58,16 @@ Job `deploy-worker` em `.forgejo/workflows/ci.yml`:
   para o mesmo estado; sem grupo de concorrência partilhado.
   O caminho do bundle do Kombinat não muda.
 
+## Coerência das duas camadas de headers
+
+Os headers chegam por duas camadas: o Worker (`src/worker.js`) e o
+`site/_headers` dos assets estáticos. Na prova ao vivo do v2, três
+headers bateram certo e o `X-Frame-Options` veio `SAMEORIGIN` — o
+valor do `_headers`, que prevalece nos assets, divergia do `DENY`
+do Worker. Regra deste contrato: **as duas camadas declaram os
+mesmos valores**, e o canónico é o da GOST §9.5 (`DENY`). O
+`tests/test-deploy-worker.sh` verifica a coerência.
+
 ## Aceite
 
 1. Run da main com o job `deploy-worker` executado e o log do
@@ -67,6 +77,21 @@ Job `deploy-worker` em `.forgejo/workflows/ci.yml`:
    `X-Frame-Options: DENY`, `Referrer-Policy`.
 3. Rotas íntegras: raiz 200, alias `/pratilera/` e redirect de
    `/downloads/` como antes.
+
+## Verificação (ciclo _headers do banca#93)
+
+- `tests/test-deploy-worker.sh`: 16/16, com as 3 verificações de
+  coerência Worker × `_headers`.
+- Mutação: `SAMEORIGIN` reintroduzido no `_headers` — detetada.
+- `cccp check --strict` local: 23/24 (KOLLONTAI-018 pré-existente).
+
+## Laudo (ph9, ciclo _headers do banca#93)
+
+- **Resumo:** a prova ao vivo do v2 apanhou o `X-Frame-Options`
+  divergente entre as duas camadas; o `_headers` foi alinhado
+  para `DENY` e a coerência passou a ser verificada por teste.
+- **Validação:** ver Verificação (ciclo _headers). A prova ao
+  vivo final (quatro headers, com DENY) é postada no ticket.
 
 ## Laudo (ph9, ciclo v2 do banca#93)
 
