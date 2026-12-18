@@ -85,6 +85,14 @@ mesmos valores**, e o canónico é o da GOST §9.5 (`DENY`). O
 - Mutação: `SAMEORIGIN` reintroduzido no `_headers` — detetada.
 - `cccp check --strict` local: 23/24 (KOLLONTAI-018 pré-existente).
 
+## Laudo (ph9, ciclo _headers do banca#93)
+
+- **Resumo:** a prova ao vivo do v2 apanhou o `X-Frame-Options`
+  divergente entre as duas camadas; o `_headers` foi alinhado
+  para `DENY` e a coerência passou a ser verificada por teste.
+- **Validação:** ver Verificação (ciclo _headers). A prova ao
+  vivo final (quatro headers, com DENY) é postada no ticket.
+
 ## Laudo (ph9, ciclo v2 do banca#93)
 
 - **Resumo:** o desenho v1 falhou no run da main 467
