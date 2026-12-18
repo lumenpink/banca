@@ -81,6 +81,14 @@ if [ -f "$FJ_CI" ]; then
         bash -c "! grep -qE 'npm (install|i) |npx |pip install|apt-get|apk add' <<< \"\$JOB_BLOCK\""
     check "nenhum token Cloudflare literal no workflow" \
         bash -c "! grep -qE 'CLOUDFLARE_API_TOKEN:[[:space:]][A-Za-z0-9_-]{20,}' '$FJ_CI'"
+    # Coerência das duas camadas de headers (Worker × site/_headers):
+    # o _headers prevalece nos assets — valores divergentes vencem o Worker.
+    check "_headers declara X-Frame-Options: DENY (como o Worker)" \
+        grep -q "X-Frame-Options: DENY" site/_headers
+    check "_headers sem X-Frame-Options divergente (SAMEORIGIN fora)" \
+        bash -c "! grep -q 'X-Frame-Options: SAMEORIGIN' site/_headers"
+    check "Worker declara X-Frame-Options DENY" \
+        grep -q '"X-Frame-Options": "DENY"' src/worker.js
 fi
 
 echo "================================================================="
