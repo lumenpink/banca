@@ -68,6 +68,15 @@ Job `deploy-worker` em `.forgejo/workflows/ci.yml`:
 3. Rotas íntegras: raiz 200, alias `/pratilera/` e redirect de
    `/downloads/` como antes.
 
+## Laudo (ph9, ciclo v2 do banca#93)
+
+- **Resumo:** o desenho v1 falhou no run da main 467
+  (upload-artifact v4 não suportado nesta forja/runner); o v2
+  elimina os artifacts — o `deploy-worker` consome o bundle do
+  registo genérico publicado pelo `deploy-site`.
+- **Solução e validação:** ver Desenho (Histórico) e Verificação
+  v2. A prova ao vivo é postada no ticket após o merge.
+
 ## Laudo (ph9, ciclo do banca#93)
 
 - **Resumo:** o Worker nunca era redeployado (a publicação só
