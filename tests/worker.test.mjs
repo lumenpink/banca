@@ -88,4 +88,14 @@ test("banca#123: /downloads/* só redireciona arquivos sob canal; manifestos e v
   assert.deepEqual(resolveRoute("https://banca.2lp.in/downloads/index.html"), {
     kind: "asset",
   });
+
+  // Raiz de canal sem arquivo não é artefato → asset (só arquivo sob
+  // canal redireciona; mutação ph7: limiar de segmentos 4→3 sobrevivia
+  // sem este caso)
+  assert.deepEqual(resolveRoute("https://banca.2lp.in/downloads/tatupeba/nightly"), {
+    kind: "asset",
+  });
+  assert.deepEqual(resolveRoute("https://banca.2lp.in/downloads/tatupeba/nightly/"), {
+    kind: "asset",
+  });
 });

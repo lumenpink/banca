@@ -11,6 +11,9 @@
 # A lógica vive em src/worker.js (resolveRoute) e a suíte executável é
 # tests/worker.test.mjs (node:test); este script é o ponto de entrada
 # no formato da casa (tests/test-*.sh).
+# Mutação (ph7): detetadas 3/3 — redirect total sem filtro de canal,
+# canal nightly-latest fora da lista, limiar de segmentos 4→3 (esta
+# última exigiu o caso da raiz de canal sem arquivo).
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
