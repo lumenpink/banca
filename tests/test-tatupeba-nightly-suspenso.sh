@@ -1,8 +1,10 @@
 #!/bin/sh
-# Ticket #102 — Suspensão temporária do nightly do tatupeba.
-# O manifesto/alias nightly-latest do tatupeba está inexistente (404);
-# nenhuma superfície gerada da Banca pode oferecê-lo. Os nightlies dos
-# outros apps têm de continuar intactos. Ver docs/dev/tatupeba-nightly-suspenso-102.md
+# Ticket #102 — Suspensão temporária do nightly do tatupeba: REVERTIDA
+# pelo banca#123 em 2026-12-18 (gossnab#103 corrigido, entrega completada,
+# nightly.json do canal v1 a responder 200 e aliases nightly-latest
+# restaurados). Este teste guarda o estado REVERTIDO: nenhuma superfície
+# da Banca pode voltar a suspender o nightly do tatupeba sem decisão
+# nova. Ver docs/dev/tatupeba-nightly-suspenso-102.md
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -13,23 +15,21 @@ check() { # desc, comando...
 }
 check_not() { desc="$1"; shift; if "$@" >/dev/null 2>&1; then echo "FAIL - $desc"; FAIL=1; else echo "ok - $desc"; fi }
 
-# 1. O gerador declara a lista de suspensão apontando para o #102
-check "gerador declara NIGHTLY_SUSPENDED_APPS com tatupeba" \
+# 1. O gerador NÃO lista o tatupeba como suspenso
+check_not "gerador sem tatupeba em NIGHTLY_SUSPENDED_APPS" \
   grep -q 'NIGHTLY_SUSPENDED_APPS=("tatupeba")' scripts/gerar-instaladores.sh
-check "gerador referencia o ticket #102" \
-  grep -q 'banca#102' scripts/gerar-instaladores.sh
+check "gerador declara NIGHTLY_SUSPENDED_APPS vazio" \
+  grep -q 'NIGHTLY_SUSPENDED_APPS=()' scripts/gerar-instaladores.sh
 
-# 2. O instalador nightly do tatupeba é um aviso de indisponibilidade
+# 2. O instalador nightly do tatupeba é um instalador a sério
 check "tatupeba-nightly existe" test -f site/install/tatupeba-nightly
-check "tatupeba-nightly anuncia indisponibilidade" \
-  grep -qi 'indispon' site/install/tatupeba-nightly
-check "tatupeba-nightly referencia o #102" \
-  grep -q '102' site/install/tatupeba-nightly
-check_not "tatupeba-nightly NÃO contém lógica nightly-latest" \
+check "tatupeba-nightly contém lógica nightly-latest" \
   grep -q 'nightly-latest' site/install/tatupeba-nightly
+check_not "tatupeba-nightly NÃO anuncia indisponibilidade" \
+  grep -qi 'indispon' site/install/tatupeba-nightly
 
-# 3. O instalador genérico recusa tatupeba --nightly
-check "install.sh guarda tatupeba+nightly" \
+# 3. O instalador genérico NÃO recusa tatupeba --nightly
+check_not "install.sh sem guarda tatupeba+nightly" \
   grep -q 'APP" = "tatupeba"' site/install.sh
 
 # 4. Os nightlies dos outros apps continuam intactos
@@ -42,13 +42,9 @@ done
 check "instalador estável do tatupeba intacto" \
   grep -q 'CHANNEL="stable"' site/install/tatupeba
 
-# 6. A página de downloads suspende o nightly do tatupeba — e só o dele
-check "downloads/index.html marca nightly_suspended no tatupeba" \
+# 6. A página de downloads não suspende nightly de nenhum app
+check_not "downloads/index.html sem nightly_suspended: true" \
   grep -q 'nightly_suspended: true' site/downloads/index.html
-check "downloads/index.html referencia o #102" \
-  grep -q 'banca#102' site/downloads/index.html
-count=$(grep -c 'nightly_suspended: true' site/downloads/index.html || true)
-if [ "$count" = "1" ]; then echo "ok - só um app com nightly_suspended"; else echo "FAIL - nightly_suspended aparece $count vezes (esperado 1)"; FAIL=1; fi
 
-if [ "$FAIL" -ne 0 ]; then echo "❌ test-tatupeba-nightly-suspenso FALHOU"; exit 1; fi
-echo "🎉 test-tatupeba-nightly-suspenso passou"
+if [ "$FAIL" -ne 0 ]; then echo "❌ test-tatupeba-nightly-suspenso (reversão) FALHOU"; exit 1; fi
+echo "🎉 test-tatupeba-nightly-suspenso (reversão) passou"
