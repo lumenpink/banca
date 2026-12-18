@@ -78,6 +78,13 @@ mesmos valores**, e o canónico é o da GOST §9.5 (`DENY`). O
 3. Rotas íntegras: raiz 200, alias `/pratilera/` e redirect de
    `/downloads/` como antes.
 
+## Verificação (ciclo _headers do banca#93)
+
+- `tests/test-deploy-worker.sh`: 16/16, com as 3 verificações de
+  coerência Worker × `_headers`.
+- Mutação: `SAMEORIGIN` reintroduzido no `_headers` — detetada.
+- `cccp check --strict` local: 23/24 (KOLLONTAI-018 pré-existente).
+
 ## Laudo (ph9, ciclo v2 do banca#93)
 
 - **Resumo:** o desenho v1 falhou no run da main 467
