@@ -1,6 +1,6 @@
 {
   "$schema": "./catalog.schema.json",
-  "updated_at": "2026-12-17T10:33:09.672937+00:00",
+  "updated_at": "2026-12-18T17:47:19.672062+00:00",
   "apps": {
     "cccp": {
       "metadata": {
@@ -4038,9 +4038,46 @@
         },
         "dev": {
           "label": "Versão Experimental",
-          "latest_version": "0.1.0-dev.84+20261120.d48c60a",
+          "latest_version": "0.1.0-dev.88+20261124.85d3b1f",
           "history_limit": 10,
           "versions": [
+            {
+              "version": "0.1.0-dev.88+20261124.85d3b1f",
+              "released_at": "2026-12-14T12:00:00Z",
+              "commit": "85d3b1f",
+              "assets": [
+                {
+                  "target": "linux-x86_64",
+                  "type": "binary",
+                  "format": "raw",
+                  "filename": "tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-linux-amd64",
+                  "alias": "tatupeba-dev-latest-linux-x86_64",
+                  "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-linux-amd64",
+                  "alias_url": "https://dist.2lp.in/tatupeba/dev/tatupeba-dev-latest-linux-x86_64",
+                  "sha256": "7b81f78e290a46bae4f660ceaf91f5aded1c2ce6c328db7ce1a2b0840e158e40"
+                },
+                {
+                  "target": "linux-arm64",
+                  "type": "binary",
+                  "format": "raw",
+                  "filename": "tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-linux-arm64",
+                  "alias": "tatupeba-dev-latest-linux-arm64",
+                  "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-linux-arm64",
+                  "alias_url": "https://dist.2lp.in/tatupeba/dev/tatupeba-dev-latest-linux-arm64",
+                  "sha256": "2bebaf4d9bd0b011675d53382d832239e7040f3ed81c2542d9b1166c6b4aa536"
+                },
+                {
+                  "target": "windows-x86_64",
+                  "type": "binary",
+                  "format": "raw",
+                  "filename": "tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-windows-amd64",
+                  "alias": "tatupeba-dev-latest-windows-x86_64",
+                  "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.88+20261124.85d3b1f-dev.20261214.9b6c869-windows-amd64",
+                  "alias_url": "https://dist.2lp.in/tatupeba/dev/tatupeba-dev-latest-windows-x86_64",
+                  "sha256": "ae821e86871862518a3f60a4917b4fdaff67e7d16086e1f577bf8948f081bae2"
+                }
+              ]
+            },
             {
               "version": "0.1.0-dev.84+20261120.d48c60a",
               "released_at": "2026-11-20T12:00:00Z",
@@ -4371,43 +4408,6 @@
                   "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.34+20261025.7ab45fb-dev.20261025.bf658cf-windows-amd64.zip",
                   "alias_url": "https://dist.2lp.in/tatupeba/dev/tatupeba-dev-latest-windows-x86_64.zip",
                   "sha256": "91bfa0d657a2663d1639a0b57d09d81356c05bd013018a450510bb10105004b2"
-                }
-              ]
-            },
-            {
-              "version": "0.1.0-dev.24+20261023.f933e36",
-              "released_at": "2026-10-24T12:00:00Z",
-              "commit": "f933e36",
-              "assets": [
-                {
-                  "target": "linux-x86_64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "tatupeba-0.1.0-dev.24+20261023.f933e36-dev.20261024.76b0c43-linux-amd64.tar.gz",
-                  "alias": "tatupeba-dev-latest-linux-x86_64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.24+20261023.f933e36-dev.20261024.76b0c43-linux-amd64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/tatupeba/dev/tatupeba-dev-latest-linux-x86_64.tar.gz",
-                  "sha256": "27902976e1e70e320c5a1745f8dfc92f3ebab53f41dc3abcb6097627354e9faf"
-                },
-                {
-                  "target": "linux-arm64",
-                  "type": "archive",
-                  "format": "tar.gz",
-                  "filename": "tatupeba-0.1.0-dev.24+20261023.f933e36-dev.20261024.76b0c43-linux-arm64.tar.gz",
-                  "alias": "tatupeba-dev-latest-linux-arm64.tar.gz",
-                  "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.24+20261023.f933e36-dev.20261024.76b0c43-linux-arm64.tar.gz",
-                  "alias_url": "https://dist.2lp.in/tatupeba/dev/tatupeba-dev-latest-linux-arm64.tar.gz",
-                  "sha256": "3d3131e6d5db0d5d62f5e6978234b67a02964ac3a17c5a302db32ad79d39b810"
-                },
-                {
-                  "target": "windows-x86_64",
-                  "type": "archive",
-                  "format": "zip",
-                  "filename": "tatupeba-0.1.0-dev.24+20261023.f933e36-dev.20261024.76b0c43-windows-amd64.zip",
-                  "alias": "tatupeba-dev-latest-windows-x86_64.zip",
-                  "url": "https://bucket.2lp.in/downloads/tatupeba/nightly/tatupeba-0.1.0-dev.24+20261023.f933e36-dev.20261024.76b0c43-windows-amd64.zip",
-                  "alias_url": "https://dist.2lp.in/tatupeba/dev/tatupeba-dev-latest-windows-x86_64.zip",
-                  "sha256": "c248d3d37f8fa26b226c8f44aeb6034c6b0c646b528c171f8c146ebe01dd764f"
                 }
               ]
             }
