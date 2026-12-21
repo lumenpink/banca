@@ -149,3 +149,15 @@ três, o fluxo acima roda de ponta a ponta sem passo manual.
   rotacionar segredo (tulipa-infra#270), com prova de 200 de
   dentro do contêiner pra banca, lacraia e lauda. Prova final
   da entrega ponta a ponta no banca#131.
+- 2026-12-21: passado o 401, a delivery morria no download do
+  bundle: o cliente HTTP do `kn` abortava o corpo em 10 MiB e
+  o `site.tar.gz` da Banca tem ~47 MiB (diagnóstico no
+  tulipa-infra#274). Conserto no Kombinat (kombinat#84):
+  download do bundle em streaming pra ficheiro temporário,
+  com o digest do manifesto conferido sobre o stream antes da
+  extração. `kn` novo reimplantado no servidor
+  (tulipa-infra#276) e conferido pelo SHA-256 do binário
+  (`456b20e1…`) no contêiner e no host — a identidade da build
+  é o hash, não a string de `kn --version`, que segue a do
+  `VERSION` da main do kombinat. Nova prova ponta a ponta no
+  banca#131.
