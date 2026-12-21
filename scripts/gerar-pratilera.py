@@ -21,20 +21,20 @@ ICONS_DIR = PRATILERA_DIR / "icons"
 CACHE_APK_DIR = REPO_ROOT / ".cache" / "apks"
 
 APPS_METADATA = {
-    "in.twolp.lacraia": {
+    "in.twolp.lacraia.app": {
         "name": "La Craia",
         "summary": "Cockpit Brutalista de Som & Jukebox",
         "description": "Paredão digital, jukebox e controlador de rádio comunitária autônoma para sistemas de som de alta potência.",
-        "icon": "in.twolp.lacraia.png",
+        "icon": "in.twolp.lacraia.app.png",
         "categories": ["Multimedia", "Audio"],
         "apk_filename": "lacraia.apk",
         "version_name": "0.2.0",
-        "version_code": 362,
+        "version_code": 1,
         "min_sdk": 26,
         "target_sdk": 34,
         "license": "GPL-3.0",
         "web_url": "https://lacraia.2lp.in",
-        "source_code": "https://gambi.2lp.in/lumen/lacraia"
+        "source_code": "https://codeberg.org/lumenpink/lacraia"
     },
     "in.twolp.lacraia.simbiotyka": {
         "name": "Simbiótyka",
@@ -161,7 +161,7 @@ def import_external_apks():
     # Importar ícones oficiais do repositório lacraia se presentes
     lacraia_assets = lacraia_dir / "site" / "assets"
     if (lacraia_assets / "icon.png").exists():
-        sanitize_icon_8bit(lacraia_assets / "icon.png", ICONS_DIR / "in.twolp.lacraia.png")
+        sanitize_icon_8bit(lacraia_assets / "icon.png", ICONS_DIR / "in.twolp.lacraia.app.png")
         print("-> Importado ícone oficial da Lacraia: site/assets/icon.png")
     if (lacraia_assets / "simbiotyka.png").exists():
         sanitize_icon_8bit(lacraia_assets / "simbiotyka.png", ICONS_DIR / "in.twolp.lacraia.simbiotyka.png")

@@ -298,7 +298,7 @@ def main():
 
     # 2. Lacraia
     img_lacraia = render_lacraia(with_kamina=False)
-    lacraia_target = ICONS_DIR / "in.twolp.lacraia.png"
+    lacraia_target = ICONS_DIR / "in.twolp.lacraia.app.png"
     lacraia_target.parent.mkdir(parents=True, exist_ok=True)
     img_lacraia.save(lacraia_target, format="PNG")
     print(f"✅ Lacraia salva em: {lacraia_target}")

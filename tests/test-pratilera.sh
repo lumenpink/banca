@@ -297,7 +297,7 @@ fi
 echo -n "-> 17. Verificando diretórios de densidade icons-<dpi> e ícones para Droid-ify... "
 DENSITY_FAIL=0
 DPIS=(120 160 240 320 480 640)
-REQUIRED_ICONS=("in.twolp.lacraia.png" "in.twolp.lacraia.simbiotyka.png" "in.twolp.lauda.png" "pratilera.png" "icon.png")
+REQUIRED_ICONS=("in.twolp.lacraia.app.png" "in.twolp.lacraia.simbiotyka.png" "in.twolp.lauda.png" "pratilera.png" "icon.png")
 
 for dpi in "${DPIS[@]}"; do
     DPI_DIR="$PRATILERA_DIR/icons-$dpi"
@@ -331,7 +331,7 @@ fi
 # 18. Validar metadados Fastlane (bloco localized no index-v1 e pastas <pkg>/<locale>/icon.png)
 echo -n "-> 18. Verificando metadados Fastlane (localized e pastas <pkg>/<locale>/icon.png)... "
 FASTLANE_FAIL=0
-PACKAGES=("in.twolp.lacraia" "in.twolp.lacraia.simbiotyka" "in.twolp.lauda" "in.twolp.mandu")
+PACKAGES=("in.twolp.lacraia.app" "in.twolp.lacraia.simbiotyka" "in.twolp.lauda" "in.twolp.mandu")
 LOCALES=("pt-BR" "en-US")
 
 # 1. Verificar index-v1.json para localized
@@ -366,7 +366,7 @@ if [ ! -f "$SITE_DIR/icons/icon.png" ] || [ "$(wc -c < "$SITE_DIR/icons/icon.png
     FASTLANE_FAIL=1
 fi
 
-if [ ! -f "$SITE_DIR/icons-480/in.twolp.lacraia.png" ] || [ "$(wc -c < "$SITE_DIR/icons-480/in.twolp.lacraia.png" | tr -d ' ')" -lt 1024 ]; then
+if [ ! -f "$SITE_DIR/icons-480/in.twolp.lacraia.app.png" ] || [ "$(wc -c < "$SITE_DIR/icons-480/in.twolp.lacraia.app.png" | tr -d ' ')" -lt 1024 ]; then
     FASTLANE_FAIL=1
 fi
 
@@ -586,14 +586,14 @@ else:
         if not (has_veneno and has_fucsia):
             errors.append("pratilera.png nao contem paleta modular fucsia/veneno")
 
-# 2. Validar Lacraia (in.twolp.lacraia.png)
-lac_icon = icons_dir / "in.twolp.lacraia.png"
+# 2. Validar Lacraia (in.twolp.lacraia.app.png)
+lac_icon = icons_dir / "in.twolp.lacraia.app.png"
 if not lac_icon.exists():
-    errors.append("in.twolp.lacraia.png ausente")
+    errors.append("in.twolp.lacraia.app.png ausente")
 else:
     with Image.open(lac_icon) as im:
         if im.size != (512, 512) or im.mode != "RGBA":
-            errors.append(f"in.twolp.lacraia.png formato invalido: {im.size} {im.mode}")
+            errors.append(f"in.twolp.lacraia.app.png formato invalido: {im.size} {im.mode}")
         # Verificar respiro das antenas: pixel (64, 64) no canto deve ser transparente ou fundo, nao ponta amarela
         p = im.getpixel((64, 64))
         if p[3] > 0 and (p[0] > 180 and p[1] > 200): # ponta amarela colada no canto
@@ -702,7 +702,7 @@ if addr != "https://bucket.2lp.in/pratilera":
 
 packages = data.get("packages", {})
 expected_apks = {
-    "in.twolp.lacraia": "lacraia.apk",
+    "in.twolp.lacraia.app": "lacraia.apk",
     "in.twolp.lacraia.simbiotyka": "simbiotyka.apk",
     "in.twolp.lauda": "lauda.apk",
     "in.twolp.mocambo": "mocambo.apk"
@@ -768,7 +768,7 @@ idx_path = Path("site/pratilera/index-v1.json")
 with open(idx_path, encoding="utf-8") as f:
     data = json.load(f)
 
-for pkg in ["in.twolp.lacraia", "in.twolp.lacraia.simbiotyka", "in.twolp.lauda", "in.twolp.mocambo"]:
+for pkg in ["in.twolp.lacraia.app", "in.twolp.lacraia.simbiotyka", "in.twolp.lauda", "in.twolp.mocambo"]:
     entries = data.get("packages", {}).get(pkg, [])
     if not entries:
         print("Pacote " + pkg + " sem entrada de versao")
@@ -809,15 +809,7 @@ import json
 with open(idx_file, encoding="utf-8") as f:
     d = json.load(f)
 
-# 2b. Validar que o pacote antigo in.twolp.lacraia.app NAO consta do indice (Ticket #130)
-if "in.twolp.lacraia.app" in d.get("packages", {}):
-    print("Pacote antigo in.twolp.lacraia.app ainda presente em packages (Ticket #130)")
-    sys.exit(1)
-if any(a.get("packageName") == "in.twolp.lacraia.app" for a in d.get("apps", [])):
-    print("Pacote antigo in.twolp.lacraia.app ainda presente em apps (Ticket #130)")
-    sys.exit(1)
-
-for pkg in ["in.twolp.lacraia", "in.twolp.lacraia.simbiotyka"]:
+for pkg in ["in.twolp.lacraia.app", "in.twolp.lacraia.simbiotyka"]:
     ver = d.get("packages", {}).get(pkg, [{}])[0].get("versionName", "")
     if not ver.startswith("0.2.0-dev."):
         print(f"Pacote {pkg} não possui versionName canônico dev: {ver}")
