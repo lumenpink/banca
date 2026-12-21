@@ -38,3 +38,14 @@ Pratilera em 2026-12-20). Foi dessa semente que nasceu a entrada órfã
 A remoção da entrada órfã que já está no índice vivo é da operação de
 remoção do kombinat#69; este ticket só impede a volta dela pela via do
 fallback (semente).
+
+## Registo de execução (2026-12-20)
+
+- Vermelho provado à mão (a prova automática da spec-207 é Rust-only e
+  este repo não tem `Cargo.toml`): o teste novo falhou na árvore sem o
+  conserto e o índice gerado em scratch continha o pacote antigo.
+- Verde: índice gerado em scratch com `in.twolp.lacraia`
+  (versionCode 362), sem `in.twolp.lacraia.app`, demais apps iguais.
+- Mutação 3/3 em `tests/test-pratilera-semente-130-mutacao.sh`.
+- O índice vivo segue com a entrada órfã até à operação do
+  kombinat#69 — dependência registada no ticket.
