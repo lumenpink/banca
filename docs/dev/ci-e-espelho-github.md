@@ -80,17 +80,24 @@ mergeados e este workflow ligado):
    usa `gh` sem checkout declara `GH_REPO` (ou `--repo` em cada
    comando); o teste de contrato do workflow apanha a regressão.
    A release `latest` tem de estar **sempre publicada (nunca
-   draft)**: asset de release draft não é descarregável pela URL
-   pública (`releases/download/latest/...` responde 404), a tag
-   `latest` não se resolve e o Kombinat não busca o bundle — a
-   delivery morre em silêncio com a ponta congelada (falha do run
-   da main 50894305879, pós-merge do PR #137: checks, publish e
-   notify verdes, delivery inexistente). Regra permanente: todo o
-   passo que cria ou usa a release `latest` (jobs `publish` e
-   `notify`) promove-a explicitamente com
-   `gh release edit latest --draft=false`, de forma idempotente a
-   cada run — nunca se cria release com `--draft`, e a promoção
-   também destrava uma release draft herdada de runs anteriores,
+   draft) e nunca pre-release**: asset de release draft não é
+   descarregável pela URL pública, e o caminho
+   `releases/latest/download/<asset>` — o que o Kombinat monta
+   para buscar o manifesto — **só resolve releases estáveis**:
+   com a `latest` marcada pre-release, esse caminho responde 404
+   e a delivery morre na leitura do manifesto com
+   `ERR_SITE_MANIFEST_UNREACHABLE`, com a ponta congelada (falha
+   do run da main 50894305879, pós-merge do PR #137: checks,
+   publish e notify verdes, delivery inexistente; e diagnóstico
+   do tulipa-infra#266: a `latest` herdada estava marcada
+   pre-release porque os próprios jobs a criavam com
+   `gh release create latest --prerelease`). Regra permanente:
+   nunca se cria a release com `--prerelease`; todo o passo que
+   cria ou usa a release `latest` (jobs `publish` e `notify`)
+   promove-a explicitamente com
+   `gh release edit latest --draft=false --prerelease=false`,
+   de forma idempotente a cada run — a promoção também destrava
+   uma release draft ou pre-release herdada de runs anteriores,
    sem passo manual. O teste de contrato do workflow apanha a
    regressão.
 4. O Gossnab despacha `kn delivery --app banca --channel dev
