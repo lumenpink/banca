@@ -29,13 +29,18 @@ WORKFLOW_DISPATCH=".forgejo/workflows/dispatch.yml"
 
 check "1. Verificando existência de $SCRIPT_PIPELINE" test -f "$SCRIPT_PIPELINE"
 
-check "2. Verificando existência do workflow $WORKFLOW_DISPATCH" test -f "$WORKFLOW_DISPATCH"
+# O dispatch.yml foi aposentado no banca#131 (2026-12-20): a
+# curadoria pós-publicação migra pro Kombinat (kombinat#78). O
+# pipeline segue no repo como a lógica de curadoria que o desenho
+# novo referencia; o que se guarda aqui é a ausência do gatilho
+# antigo e a presença do pipeline.
+check "2. Workflow de dispatch aposentado ($WORKFLOW_DISPATCH ausente)" test ! -f "$WORKFLOW_DISPATCH"
 
-check "3. Verificando configuração de concorrência serial no workflow" grep -q "group: \"update-catalog\"" "$WORKFLOW_DISPATCH"
+check "3. Nenhum workflow define repository_dispatch" bash -c "! grep -rq 'repository_dispatch' .github/workflows/ 2>/dev/null"
 
-check "4. Verificando cancel-in-progress falso para fila ordenada" grep -q "cancel-in-progress: false" "$WORKFLOW_DISPATCH"
+check "4. Pipeline de curadoria segue versionado no repo" grep -q "def run_pipeline" "$SCRIPT_PIPELINE"
 
-check "5. Verificando evento repository_dispatch configurado" grep -q "repository_dispatch:" "$WORKFLOW_DISPATCH"
+check "5. Contrato de publicação aponta a curadoria pro Kombinat" grep -q "kombinat#78" docs/dev/ci-e-espelho-github.md
 
 check "6. Executando suíte interna de testes unitários em $SCRIPT_PIPELINE" python3 -m unittest "$SCRIPT_PIPELINE"
 

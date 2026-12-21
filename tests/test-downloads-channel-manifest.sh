@@ -185,8 +185,10 @@ with tempfile.TemporaryDirectory() as td:
     assert art["url"] == "https://banca.2lp.in/downloads/mocambo/nightly/mocambo-0.3.0-dev.20261213.9696405-linux-amd64"
 '
 
-# O dispatch versiona os manifestos de canal junto do catálogo
-check "7. dispatch.yml versiona site/downloads/*/<canal>.json" grep -q 'site/downloads/\*/\*.json' .forgejo/workflows/dispatch.yml
+# O dispatch.yml foi aposentado no banca#131: quem versiona os
+# manifestos de canal é o ciclo normal do repo (a curadoria nova é
+# o kombinat#78). Guarda-se a ausência do workflow antigo.
+check "7. dispatch.yml aposentado (banca#131)" test ! -f .forgejo/workflows/dispatch.yml
 
 echo "================================================================="
 if [ "$FAIL" -gt 0 ]; then
