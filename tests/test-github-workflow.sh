@@ -3,9 +3,12 @@
 # 🧪 [TESTE] Contrato da CI no GitHub Actions (#80, estado final do #131)
 # ==============================================================================
 # Contrato permanente: docs/dev/ci-e-espelho-github.md
-# - O .github/workflows/ci.yml é o ÚNICO workflow do repo e contém
-#   SOMENTE os checks, com guarda de servidor, imagem do GHCR e
-#   nenhum segredo. Publish, deploy e dispatch são do Kombinat.
+# - O .github/workflows/ci.yml é o ÚNICO workflow do repo: checks
+#   (guarda de servidor, imagem do GHCR, nenhum segredo), o job
+#   publish (bundle + descritor na release latest) e o job final
+#   notify (ci_ready pro Gossnab, OIDC, endereço/audiência por
+#   variável do repo — sem variável, pula como verde). Deploy e
+#   curadoria são do Kombinat.
 # - .forgejo/workflows/ não existe (banca#131): o Actions da Gambi
 #   foi desligado e os workflows da forja foram removidos.
 set -euo pipefail
@@ -76,6 +79,34 @@ check "nenhum workflow referencia o host antigo da Gambi" \
     bash -c "! grep -rq '$OLD_IMAGE' .github/workflows/"
 check "publish é do Kombinat (contrato aponta kombinat#77)" \
     grep -q "kombinat#77" docs/dev/ci-e-espelho-github.md
+
+if [ -f "$GH_WORKFLOW" ]; then
+    check "workflow tem job publish (bundle + descritor)" \
+        grep -qE '^[[:space:]]+publish:' "$GH_WORKFLOW"
+    check "workflow tem job final notify (ci_ready)" \
+        grep -qE '^[[:space:]]+notify:' "$GH_WORKFLOW"
+    check "notify lê o Gossnab de variável do repo (GOSSNAB_URL)" \
+        grep -q 'vars.GOSSNAB_URL' "$GH_WORKFLOW"
+    check "notify lê a audiência de variável do repo (GOSSNAB_AUDIENCE)" \
+        grep -q 'vars.GOSSNAB_AUDIENCE' "$GH_WORKFLOW"
+    check "notify pula como verde sem as variáveis" \
+        grep -q "vars.GOSSNAB_URL != ''" "$GH_WORKFLOW"
+    check "workflow não hardcoda o endereço do Gossnab" \
+        bash -c "! grep -q 'gossnab\.2lp\.in' '$GH_WORKFLOW'"
+    check "bundle carrega a árvore site/" \
+        grep -q 'site/' "$GH_WORKFLOW"
+    check "bundle carrega o módulo do Worker (src/worker.js)" \
+        grep -q 'src/worker.js' "$GH_WORKFLOW"
+    check "bundle carrega o wrangler.jsonc" \
+        grep -q 'wrangler.jsonc' "$GH_WORKFLOW"
+    check "workflow emite descritor e manifesto ci_ready" \
+        bash -c "grep -q 'ci-manifest.json' '$GH_WORKFLOW'"
+    check "notify autentica por OIDC (id-token)" \
+        grep -q 'id-token: write' "$GH_WORKFLOW"
+fi
+
+check "delivery.toml declara o manifest_url do ci_ready" \
+    grep -q 'manifest_url' .gost/delivery.toml
 check "curadoria é do Kombinat (contrato aponta kombinat#78)" \
     grep -q "kombinat#78" docs/dev/ci-e-espelho-github.md
 
