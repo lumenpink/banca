@@ -117,6 +117,19 @@ if [ -f "$GH_WORKFLOW" ]; then
         bash -c "awk '/^  notify:/{f=1} f{print}' '$GH_WORKFLOW' | grep -qE 'GH_REPO:[[:space:]]*\\\$\\{\\{ github.repository \\}\\}' || awk '/^  notify:/{f=1} f{print}' '$GH_WORKFLOW' | grep -q 'gh release.*--repo'"
     check "publish só roda em push na main" \
         grep -q "github.ref == 'refs/heads/main'" "$GH_WORKFLOW"
+    # Classe de erro do run 50894305879: release `latest` draft —
+    # asset de draft não é descarregável pela URL pública
+    # (releases/download/latest/... = 404), a tag não se resolve
+    # e a delivery do Kombinat morre em silêncio com a ponta
+    # congelada. Todo o passo que cria ou usa a release tem de a
+    # promover a publicada, de forma idempotente (contrato em
+    # docs/dev/ci-e-espelho-github.md).
+    check "workflow nunca cria release draft (--draft solto ou =true)" \
+        bash -c "! grep -qE -- '--draft(=true|[[:space:]]|\$)' '$GH_WORKFLOW'"
+    check "publish promove a release latest a publicada (--draft=false)" \
+        bash -c "awk '/^  publish:/{f=1} /^  notify:/{f=0} f{print}' '$GH_WORKFLOW' | grep -q 'gh release edit latest --draft=false'"
+    check "notify promove a release latest a publicada (--draft=false)" \
+        bash -c "awk '/^  notify:/{f=1} f{print}' '$GH_WORKFLOW' | grep -q 'gh release edit latest --draft=false'"
 fi
 
 check "delivery.toml declara o manifest_url do ci_ready" \
