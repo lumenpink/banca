@@ -105,3 +105,9 @@ três, o fluxo acima roda de ponta a ponta sem passo manual.
   offload aditivo, superseded por este contrato.
 - 2026-12-20: Actions da Gambi desligado (estancada) e remoção
   do `.forgejo/workflows/` (banca#131).
+- 2026-12-21: provisões concluídas e conferidas (veículo
+  tulipa-infra#261): variáveis `GOSSNAB_URL`/`GOSSNAB_AUDIENCE`
+  cadastradas no repo do GitHub, credenciais da Cloudflare
+  presentes no ambiente do gossnabd e `kn` novo implantado no
+  servidor. Entrega ponta a ponta ativada; prova ao vivo e fecho
+  no banca#131.
