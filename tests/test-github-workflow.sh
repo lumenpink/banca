@@ -103,6 +103,18 @@ if [ -f "$GH_WORKFLOW" ]; then
         bash -c "grep -q 'ci-manifest.json' '$GH_WORKFLOW'"
     check "notify autentica por OIDC (id-token)" \
         grep -q 'id-token: write' "$GH_WORKFLOW"
+    # Classe de erro do run 50892588107: job que usa `gh` sem
+    # checkout morre com "fatal: not a git repository" — o gh
+    # precisa de GH_REPO (ou --repo) declarado no job.
+    # Mutação dirigida (ph7, banca#131): remover a linha GH_REPO
+    # e trocá-la pelo repo em literal matam exatamente a terceira
+    # verificação abaixo (33/34 nos dois mutantes).
+    check "notify não faz checkout (job leve, só artefatos)" \
+        bash -c "! awk '/^  notify:/{f=1} f{print}' '$GH_WORKFLOW' | grep -q 'actions/checkout'"
+    check "notify usa gh (publica o manifesto na release)" \
+        bash -c "awk '/^  notify:/{f=1} f{print}' '$GH_WORKFLOW' | grep -q 'gh release'"
+    check "notify declara GH_REPO pro gh (sem contexto de git)" \
+        bash -c "awk '/^  notify:/{f=1} f{print}' '$GH_WORKFLOW' | grep -qE 'GH_REPO:[[:space:]]*\\\$\\{\\{ github.repository \\}\\}' || awk '/^  notify:/{f=1} f{print}' '$GH_WORKFLOW' | grep -q 'gh release.*--repo'"
     check "publish só roda em push na main" \
         grep -q "github.ref == 'refs/heads/main'" "$GH_WORKFLOW"
 fi

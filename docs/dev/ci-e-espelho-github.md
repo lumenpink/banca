@@ -70,6 +70,15 @@ mergeados e este workflow ligado):
    manifesto `ci_ready`, publica-o na mesma release `latest`
    (fonte da recuperação do Gossnab) e avisa o Gossnab uma única
    vez por (repo, SHA).
+   O job `notify` **não faz checkout**: ele só consome artefatos
+   dos jobs anteriores e ficheiros que ele próprio gera. Por
+   isso, todo o comando `gh` dele resolve o repositório pela
+   variável de ambiente `GH_REPO: ${{ github.repository }}`
+   declarada no job — sem contexto de git, o `gh` morre com
+   "fatal: not a git repository" (falha do run da main
+   50892588107, pós-merge do PR #136). Regra permanente: job que
+   usa `gh` sem checkout declara `GH_REPO` (ou `--repo` em cada
+   comando); o teste de contrato do workflow apanha a regressão.
 4. O Gossnab despacha `kn delivery --app banca --channel dev
    --version <versão>` (despacho `cd` do gossnab#111).
 5. O Kombinat confere o despacho vivo (app + SHA do manifesto),

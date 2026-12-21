@@ -133,6 +133,11 @@ jobs:
     needs: [test, publish]
     if: success() && vars.GOSSNAB_URL != '' && vars.GOSSNAB_AUDIENCE != ''
     runs-on: ubuntu-latest
+    # Sem checkout neste job: o gh resolve o repo por GH_REPO
+    # (sem contexto de git ele morre com "not a git repository" —
+    # falha do run 50892588107). Cobre todos os comandos gh do job.
+    env:
+      GH_REPO: ${{ github.repository }}
     permissions:
       contents: write
       id-token: write
