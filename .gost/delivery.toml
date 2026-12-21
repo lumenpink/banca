@@ -2,8 +2,13 @@
 # Frente de site: o Kombinat publica o Worker `banca` (script +
 # assets) a partir do bundle do manifesto ci_ready — contrato em
 # docs/dev/ci-e-espelho-github.md, implementação no kombinat#77.
+# O manifest_url é a URL padronizada do manifesto publicado pela
+# CI (release latest do espelho no GitHub): é ele que liga a
+# frente ao caminho do manifesto; sem ele, o Kombinat seguiria
+# pelo bundle do registo genérico da Gambi.
 [sites]
 name = "banca"
 domain = "banca.2lp.in"
 target = "cloudflare-pages"
 dir = "site"
+manifest_url = "https://github.com/lumenpink/banca/releases/latest/download/ci-manifest.json"
