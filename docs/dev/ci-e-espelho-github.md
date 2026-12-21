@@ -51,40 +51,50 @@ Kombinat.
 | Job aposentado | Destino | Estado |
 |---|---|---|
 | `test` (checks) | `.github/workflows/ci.yml` | executado |
-| `deploy-site` (bundle pro Kombinat) | Kombinat — delivery de site do manifesto `ci_ready` (kombinat#77) | pendente do kombinat#77 |
-| `deploy-worker` (`wrangler deploy`) | Kombinat — publicação de Worker script+assets (kombinat#77) | pendente do kombinat#77 |
-| `curate-and-deploy` (dispatch.yml) | Kombinat — curadoria pós-publicação dos apps (kombinat#78) | pendente do kombinat#78 |
+| `deploy-site` (bundle pro Kombinat) | Kombinat — delivery de site do manifesto `ci_ready` (kombinat#77) | executado (kombinat#77, PR #81) |
+| `deploy-worker` (`wrangler deploy`) | Kombinat — publicação de Worker script+assets (kombinat#77) | executado (kombinat#77, PR #81) |
+| `curate-and-deploy` (dispatch.yml) | Kombinat — curadoria pós-publicação dos apps (kombinat#78) | executado (kombinat#78, PR #82) |
 
-O fluxo alvo, quando o kombinat#77 pousar:
+O fluxo vigente (de 2026-12-21, com o kombinat#77 e o #78
+mergeados e este workflow ligado):
 
 1. Merge na main da Gambi → push mirror pro GitHub → checks verdes
-   no run do GitHub Actions do SHA exato.
-2. Job final `notify` no workflow do GitHub (molde do gossnab#112,
-   autenticação OIDC do gossnab#119 — sem segredo compartilhado):
-   publica o manifesto `ci_ready` e avisa o Gossnab uma única vez
-   por (repo, SHA). O manifesto declara o artefato `site`: o
-   bundle com a árvore `site/`, o `src/worker.js` e o
-   `wrangler.jsonc`, com `location` e `digest` sha256.
-3. O Gossnab despacha `kn delivery --app banca --channel dev
+   no run do GitHub Actions do SHA exato (job `test`).
+2. Job `publish` (só em push na main): baixa o bundle montado pelo
+   job de checks (`site/` + `src/worker.js` + `wrangler.jsonc`,
+   empacotado como `site.tar.gz`), publica-o como asset da release
+   fixa `latest` do GitHub e emite o descritor do artefato `site`
+   (`location` na release, `digest` sha256, versão do `VERSION`).
+3. Job final `notify` (molde do gossnab#112, autenticação OIDC do
+   gossnab#119/#120 — sem segredo compartilhado): monta o
+   manifesto `ci_ready`, publica-o na mesma release `latest`
+   (fonte da recuperação do Gossnab) e avisa o Gossnab uma única
+   vez por (repo, SHA).
+4. O Gossnab despacha `kn delivery --app banca --channel dev
    --version <versão>` (despacho `cd` do gossnab#111).
-4. O Kombinat baixa o bundle da `location`, confere o digest e
-   publica o Worker completo (módulo + assets) via API da
-   Cloudflare, conforme a frente `[sites]` do
-   `.gost/delivery.toml`.
+5. O Kombinat confere o despacho vivo (app + SHA do manifesto),
+   baixa o bundle da `location`, confere o digest e publica o
+   Worker completo (módulo + assets) via API da Cloudflare,
+   conforme a frente `[sites]` do `.gost/delivery.toml`
+   (`manifest_url` declarado).
 
-Enquanto o kombinat#77 não pousa, **a Banca não tem caminho de
-publicação**: o site vivo fica congelado no último deploy (o do
-merge do PR #129, em 2026-12-18). Isto é estado conhecido e
-registado no banca#131 — não é falha silenciosa. O passo de
-servidor associado (confirmar `CLOUDFLARE_ACCOUNT_ID`/
-`CLOUDFLARE_API_TOKEN` no ambiente do Kombinat, com permissão de
-Workers Scripts) é da Lumen/AGY e está nomeado no kombinat#77,
-sem valor de segredo em ticket nenhum.
+**Desacoplamento (regra da casa de 2026-12-21, gossnab#124):**
+o endereço e a audiência do Gossnab vêm das variáveis do repo
+no GitHub (`vars.GOSSNAB_URL`, `vars.GOSSNAB_AUDIENCE`) — nada
+de endereço da infra em literal neste workflow. Sem as variáveis
+setadas, o job `notify` é **pulado como verde**: um clone sem a
+infra roda a esteira inteira verde, sem notificar ninguém.
 
-O job `notify` e a montagem do bundle entram no
-`.github/workflows/ci.yml` como passo final desta migração,
-junto do aceite ao vivo do kombinat#77 — ligá-los antes faria o
-Gossnab despachar uma delivery cuja ponta ainda não existe.
+**Dependências de provisão (fora deste repo, sem segredo aqui):**
+(i) setar `GOSSNAB_URL` e `GOSSNAB_AUDIENCE` nas variáveis do
+repo `lumenpink/banca` no GitHub (valores públicos do contrato:
+a URL e a audiência do Gossnab) — passo de quem tem a UI/admin
+do GitHub (Lumen/AGY); sem isso o `notify` pula verde e nenhuma
+delivery é despachada; (ii) confirmar `CLOUDFLARE_ACCOUNT_ID`/
+`CLOUDFLARE_API_TOKEN` no ambiente do Kombinat no servidor, com
+permissão de Workers Scripts (nomeado no kombinat#77); (iii) o
+binário do Kombinat com o #77/#78 implantado no servidor. Com as
+três, o fluxo acima roda de ponta a ponta sem passo manual.
 
 ## Histórico
 

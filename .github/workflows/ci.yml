@@ -1,11 +1,12 @@
-# Workflow de checks da Banca — o unico workflow do repo (banca#131).
+# Workflow da Banca — o unico workflow do repo (banca#131).
 # Contrato: docs/dev/ci-e-espelho-github.md
-# Os checks rodam SO aqui, no GitHub Actions, na imagem hermetica
-# publicada no GHCR. Nao ha .forgejo/workflows/: publicacao e
-# despacho sao do Kombinat, disparado pelo Gossnab no pos-verde
-# (ci_ready, gossnab#111) — o job final `notify` entra neste
-# arquivo junto do aceite do kombinat#77. Nenhum segredo aqui.
-name: CI (checks)
+# Checks, publish do bundle e notify rodam SO aqui, no GitHub
+# Actions; deploy e curadoria sao do Kombinat, disparado pelo
+# Gossnab no pos-verde (ci_ready, gossnab#111). O notify le o
+# endereco e a audiencia do Gossnab das variaveis do repo
+# (gossnab#124): sem elas, ele e pulado como verde e um clone
+# sem a infra roda a esteira inteira verde. Nenhum segredo aqui.
+name: CI
 
 on:
   push:
@@ -55,3 +56,115 @@ jobs:
       # segredo, nenhum publish/dispatch fora de casa.
       - name: "Contract Test (CI)"
         run: ./tests/test-github-workflow.sh
+
+      # Bundle da entrega (kombinat#77): a arvore site/ ja construida
+      # pelo build acima + o modulo do Worker e o wrangler.jsonc.
+      # Quem publica e o Kombinat, a partir do manifesto ci_ready;
+      # aqui o bundle so e montado e guardado pro job publish.
+      - name: "Montar bundle do site (site + Worker)"
+        run: |
+          rm -rf bundle-src && mkdir -p bundle-src/src
+          cp -r site bundle-src/site
+          cp src/worker.js bundle-src/src/worker.js
+          cp wrangler.jsonc bundle-src/wrangler.jsonc
+          tar -czf site.tar.gz -C bundle-src site src/worker.js wrangler.jsonc
+          ls -lh site.tar.gz
+
+      - name: "Guardar bundle pro job publish"
+        uses: actions/upload-artifact@v4
+        with:
+          name: bundle-banca
+          path: site.tar.gz
+          if-no-files-found: error
+
+  # Publica o bundle como asset da release fixa `latest` e emite o
+  # descritor que o notify monta em manifesto. Runner padrao (tem
+  # gh e jq); nenhum segredo alem do GITHUB_TOKEN.
+  publish:
+    name: "Publish Bundle & Descriptor"
+    needs: [test]
+    if: success() && github.server_url == 'https://github.com' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v4
+
+      - name: "Baixar o bundle"
+        uses: actions/download-artifact@v4
+        with:
+          name: bundle-banca
+          path: bundle
+
+      - name: "Publicar o bundle na release latest"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --prerelease --title "latest (CI)"
+          gh release upload latest bundle/site.tar.gz --clobber
+
+      - name: "Emitir o descritor do artefato site"
+        run: |
+          VERSION=$(head -n 1 VERSION | tr -d ' \r\n')
+          DIGEST="sha256:$(sha256sum bundle/site.tar.gz | cut -d' ' -f1)"
+          mkdir -p descriptors
+          jq -n --arg type "site" --arg name "site.tar.gz" --arg version "$VERSION" \
+            --arg location "https://github.com/${{ github.repository }}/releases/download/latest/site.tar.gz" \
+            --arg digest "$DIGEST" \
+            '{type: $type, name: $name, version: $version, location: $location, digest: $digest}' \
+            > descriptors/site.tar.gz.json
+          cat descriptors/site.tar.gz.json
+
+      - name: "Guardar descritor pro notify"
+        uses: actions/upload-artifact@v4
+        with:
+          name: descriptor-banca
+          path: descriptors/*.json
+          if-no-files-found: error
+
+  notify:
+    # Fase final canonica (gossnab#112): avisa o Gossnab uma unica
+    # vez por (repo, SHA), com o manifesto de artefatos.
+    # Autenticacao pelo token OIDC efemero do run (gossnab#120 —
+    # sem segredo de notify em repo nenhum) e endpoint/audiencia
+    # por variavel do repo (gossnab#124): sem as variaveis, o job
+    # e pulado como verde.
+    needs: [test, publish]
+    if: success() && vars.GOSSNAB_URL != '' && vars.GOSSNAB_AUDIENCE != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Baixar os descritores dos artefatos
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: descriptor-*
+          path: descriptors
+          merge-multiple: true
+      - name: Montar o manifesto
+        id: manifest
+        run: |
+          count=$(find descriptors -name '*.json' 2>/dev/null | wc -l)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" -gt 0 ]; then
+            jq -s '{repo: "${{ github.repository }}", sha: "${{ github.sha }}", artifacts: .}' descriptors/*.json > ci-manifest.json
+          fi
+      - name: Publicar o manifesto na release latest
+        if: steps.manifest.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --prerelease --title "latest (CI)"
+          gh release upload latest ci-manifest.json --clobber
+      - name: Notificar o Gossnab (ci_ready)
+        if: steps.manifest.outputs.count != '0'
+        run: |
+          token=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=${{ vars.GOSSNAB_AUDIENCE }}" | jq -r .value)
+          curl -fsS -X POST "${{ vars.GOSSNAB_URL }}/api/v1/webhooks/github" \
+            -H "X-GitHub-Event: ci_ready" \
+            -H "Authorization: Bearer $token" \
+            -H "Content-Type: application/json" \
+            --data-binary @ci-manifest.json
