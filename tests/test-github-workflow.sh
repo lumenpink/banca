@@ -134,6 +134,22 @@ if [ -f "$GH_WORKFLOW" ]; then
         bash -c "awk '/^  publish:/{f=1} /^  notify:/{f=0} f{print}' '$GH_WORKFLOW' | grep -q 'gh release edit latest --draft=false'"
     check "notify promove a release latest a publicada (--draft=false)" \
         bash -c "awk '/^  notify:/{f=1} f{print}' '$GH_WORKFLOW' | grep -q 'gh release edit latest --draft=false'"
+    # Classe de erro do tulipa-infra#266: release `latest` marcada
+    # pre-release — o caminho releases/latest/download/<asset>,
+    # que o Kombinat monta pra buscar o manifesto, só resolve
+    # releases estáveis e responde 404; a delivery morre na
+    # leitura do manifesto (ERR_SITE_MANIFEST_UNREACHABLE). A
+    # marca nasceu nos próprios jobs, que criavam a release com
+    # `gh release create latest --prerelease`. Regra: nunca criar
+    # com --prerelease e promover com --prerelease=false junto do
+    # --draft=false, idempotente (contrato em
+    # docs/dev/ci-e-espelho-github.md).
+    check "workflow nunca cria release pre-release (--prerelease solto ou =true)" \
+        bash -c "! grep -qE -- '--prerelease(=true|[[:space:]]|\\$)' '$GH_WORKFLOW'"
+    check "publish promove a release latest a não-pre-release (--prerelease=false)" \
+        bash -c "awk '/^  publish:/{f=1} /^  notify:/{f=0} f{print}' '$GH_WORKFLOW' | grep -q 'gh release edit latest --draft=false --prerelease=false'"
+    check "notify promove a release latest a não-pre-release (--prerelease=false)" \
+        bash -c "awk '/^  notify:/{f=1} f{print}' '$GH_WORKFLOW' | grep -q 'gh release edit latest --draft=false --prerelease=false'"
 fi
 
 check "delivery.toml declara o manifest_url do ci_ready" \
