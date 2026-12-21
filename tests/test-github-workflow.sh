@@ -124,6 +124,10 @@ if [ -f "$GH_WORKFLOW" ]; then
     # congelada. Todo o passo que cria ou usa a release tem de a
     # promover a publicada, de forma idempotente (contrato em
     # docs/dev/ci-e-espelho-github.md).
+    # Mutação dirigida (ph7, banca#131): remover a promoção do
+    # publish mata a 2ª verificação; trocar --draft=false por
+    # --draft=true no notify mata a 1ª e a 3ª; remover a promoção
+    # do notify mata a 3ª — 3/3 mortos.
     check "workflow nunca cria release draft (--draft solto ou =true)" \
         bash -c "! grep -qE -- '--draft(=true|[[:space:]]|\$)' '$GH_WORKFLOW'"
     check "publish promove a release latest a publicada (--draft=false)" \
