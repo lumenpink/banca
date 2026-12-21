@@ -79,6 +79,20 @@ mergeados e este workflow ligado):
    50892588107, pós-merge do PR #136). Regra permanente: job que
    usa `gh` sem checkout declara `GH_REPO` (ou `--repo` em cada
    comando); o teste de contrato do workflow apanha a regressão.
+   A release `latest` tem de estar **sempre publicada (nunca
+   draft)**: asset de release draft não é descarregável pela URL
+   pública (`releases/download/latest/...` responde 404), a tag
+   `latest` não se resolve e o Kombinat não busca o bundle — a
+   delivery morre em silêncio com a ponta congelada (falha do run
+   da main 50894305879, pós-merge do PR #137: checks, publish e
+   notify verdes, delivery inexistente). Regra permanente: todo o
+   passo que cria ou usa a release `latest` (jobs `publish` e
+   `notify`) promove-a explicitamente com
+   `gh release edit latest --draft=false`, de forma idempotente a
+   cada run — nunca se cria release com `--draft`, e a promoção
+   também destrava uma release draft herdada de runs anteriores,
+   sem passo manual. O teste de contrato do workflow apanha a
+   regressão.
 4. O Gossnab despacha `kn delivery --app banca --channel dev
    --version <versão>` (despacho `cd` do gossnab#111).
 5. O Kombinat confere o despacho vivo (app + SHA do manifesto),
