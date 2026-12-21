@@ -1,4 +1,9 @@
 # Manifesto declarativo de entrega contínua (CD)
+# Frente de site: o Kombinat publica o Worker `banca` (script +
+# assets) a partir do bundle do manifesto ci_ready — contrato em
+# docs/dev/ci-e-espelho-github.md, implementação no kombinat#77.
 [sites]
+name = "banca"
+domain = "banca.2lp.in"
 target = "cloudflare-pages"
 dir = "site"

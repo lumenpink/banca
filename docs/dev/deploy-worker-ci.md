@@ -1,5 +1,12 @@
 # Deploy do Worker pela CI da Banca (contrato — banca#93)
 
+> **APOSENTADO em 2026-12-20 (banca#131).** O job `deploy-worker`
+> saiu junto com todo o `.forgejo/workflows/`. O deploy do Worker
+> migra pro Kombinat (publicação de script+assets a partir do
+> manifesto `ci_ready`), no kombinat#77; o contrato vigente é
+> `docs/dev/ci-e-espelho-github.md`. Este documento fica como
+> registo histórico do desenho do #93.
+
 ## Problema
 
 O `src/worker.js` emite os headers de segurança (HSTS,
