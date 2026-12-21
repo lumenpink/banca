@@ -96,13 +96,15 @@ if [ -f "$GH_WORKFLOW" ]; then
     check "bundle carrega a árvore site/" \
         grep -q 'site/' "$GH_WORKFLOW"
     check "bundle carrega o módulo do Worker (src/worker.js)" \
-        grep -q 'src/worker.js' "$GH_WORKFLOW"
+        grep -q 'cp src/worker.js bundle-src/src/worker.js' "$GH_WORKFLOW"
     check "bundle carrega o wrangler.jsonc" \
-        grep -q 'wrangler.jsonc' "$GH_WORKFLOW"
+        grep -q 'cp wrangler.jsonc bundle-src/wrangler.jsonc' "$GH_WORKFLOW"
     check "workflow emite descritor e manifesto ci_ready" \
         bash -c "grep -q 'ci-manifest.json' '$GH_WORKFLOW'"
     check "notify autentica por OIDC (id-token)" \
         grep -q 'id-token: write' "$GH_WORKFLOW"
+    check "publish só roda em push na main" \
+        grep -q "github.ref == 'refs/heads/main'" "$GH_WORKFLOW"
 fi
 
 check "delivery.toml declara o manifest_url do ci_ready" \
