@@ -141,3 +141,11 @@ três, o fluxo acima roda de ponta a ponta sem passo manual.
   presentes no ambiente do gossnabd e `kn` novo implantado no
   servidor. Entrega ponta a ponta ativada; prova ao vivo e fecho
   no banca#131.
+- 2026-12-21: a conferência do despacho vivo pelo Kombinat
+  (`GET /api/v1/dispatches`) exige escopo `read` no token de
+  serviço `kombinat` do Gossnab — a entrada era só `write` e a
+  delivery morria com 401 nessa conferência (diagnóstico no
+  tulipa-infra#267). Entrada corrigida pra `read,write`, sem
+  rotacionar segredo (tulipa-infra#270), com prova de 200 de
+  dentro do contêiner pra banca, lacraia e lauda. Prova final
+  da entrega ponta a ponta no banca#131.
