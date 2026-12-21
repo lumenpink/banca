@@ -144,6 +144,10 @@ if [ -f "$GH_WORKFLOW" ]; then
     # com --prerelease e promover com --prerelease=false junto do
     # --draft=false, idempotente (contrato em
     # docs/dev/ci-e-espelho-github.md).
+    # Mutação dirigida (ph7, banca#131): repor --prerelease no
+    # create mata a 1ª verificação; remover --prerelease=false do
+    # edit do publish mata a 2ª; remover do notify mata a 3ª —
+    # 3/3 mortos.
     check "workflow nunca cria release pre-release (--prerelease solto ou =true)" \
         bash -c "! grep -qE -- '--prerelease(=true|[[:space:]]|\\$)' '$GH_WORKFLOW'"
     check "publish promove a release latest a não-pre-release (--prerelease=false)" \
