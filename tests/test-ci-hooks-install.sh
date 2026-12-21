@@ -27,14 +27,14 @@ echo "================================================================="
 echo "🧪 [TESTE] Hooks do Maestro no CI (#65)"
 echo "================================================================="
 
-CI_WORKFLOW=".forgejo/workflows/ci.yml"
+CI_WORKFLOW=".github/workflows/ci.yml"
 
 check "1. Verificando existência de $CI_WORKFLOW" test -f "$CI_WORKFLOW"
 
 check "2. Verificando cccp hook -i antes de cccp check --strict" python3 -c '
 import sys
 
-with open(".forgejo/workflows/ci.yml") as f:
+with open(".github/workflows/ci.yml") as f:
     content = f.read()
 
 idx_hook = content.find("cccp hook -i")

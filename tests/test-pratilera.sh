@@ -540,7 +540,7 @@ fi
 
 # 25. Validar provimento de aapt e dependências no workflow de CI (Ticket #27 e #28)
 echo -n "-> 25. Verificando provimento de aapt e ambiente atômico no CI... "
-CI_FILE="$REPO_ROOT/.forgejo/workflows/ci.yml"
+CI_FILE="$REPO_ROOT/.github/workflows/ci.yml"
 if [ -f "$CI_FILE" ] && (grep -q "gost-ci-banca" "$CI_FILE" || grep -q "aapt" "$CI_FILE"); then
     echo "✅ OK (aapt provido via sub-imagem atômica ou declaração no CI)"
 else
@@ -548,7 +548,7 @@ else
     FAILURES=$((FAILURES + 1))
 fi
 
-# 26. Validar containerização atômica do job de teste em .forgejo/workflows/ci.yml (Ticket #28)
+# 26. Validar containerização atômica do job de teste no workflow de checks do GitHub (Ticket #28)
 echo -n "-> 26. Verificando uso de sub-imagem atômica gost-ci-banca no CI... "
 if [ -f "$CI_FILE" ] && grep -q "image: ghcr.io/lumenpink/gost-ci-banca:latest" "$CI_FILE"; then
     echo "✅ OK (sub-imagem atômica gost-ci-banca declarada)"
@@ -742,19 +742,19 @@ fi
 
 # 30. Validar resiliência de metadados da Pratilera e gatilho workflow_dispatch no CI
 echo -n "-> 30. Verificando resiliência de metadados sem APKs no disco e workflow_dispatch no CI... "
-WORKFLOW_FILE="$REPO_ROOT/.forgejo/workflows/ci.yml"
+WORKFLOW_FILE="$REPO_ROOT/.github/workflows/ci.yml"
 METADATA_RESILIENCE_TEST=$(python3 -c '
 import sys, json
 from pathlib import Path
 
 # 1. Validar workflow_dispatch no CI
-wf_path = Path(".forgejo/workflows/ci.yml")
+wf_path = Path(".github/workflows/ci.yml")
 if not wf_path.exists():
-    print(".forgejo/workflows/ci.yml ausente")
+    print(".github/workflows/ci.yml ausente")
     sys.exit(1)
 wf_text = wf_path.read_text(encoding="utf-8")
 if "workflow_dispatch:" not in wf_text and "workflow_dispatch" not in wf_text:
-    print("workflow_dispatch ausente em .forgejo/workflows/ci.yml")
+    print("workflow_dispatch ausente em .github/workflows/ci.yml")
     sys.exit(1)
 
 # 2. Validar que nenhum APK pesado (> 25MB) reside em site/ (limite Workers)

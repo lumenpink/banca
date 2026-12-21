@@ -1,10 +1,10 @@
-# Espelho de checks pro GitHub Actions.
+# Workflow de checks da Banca — o unico workflow do repo (banca#131).
 # Contrato: docs/dev/ci-e-espelho-github.md
-# Canonico (Gambi): .forgejo/workflows/ci.yml — este arquivo espelha
-# SOMENTE o job de checks (`test`) de la, na mesma imagem hermetica
-# publicada no GHCR. O job `deploy-site` (publish do bundle pro
-# Kombinat) e o dispatch.yml inteiro nao rodam aqui: publicacao e
-# despacho continuam exclusivos de casa. Nenhum segredo neste arquivo.
+# Os checks rodam SO aqui, no GitHub Actions, na imagem hermetica
+# publicada no GHCR. Nao ha .forgejo/workflows/: publicacao e
+# despacho sao do Kombinat, disparado pelo Gossnab no pos-verde
+# (ci_ready, gossnab#111) — o job final `notify` entra neste
+# arquivo junto do aceite do kombinat#77. Nenhum segredo aqui.
 name: CI (checks)
 
 on:
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Passo so do espelho (contrato, ticket #80): em job de conteiner o
+      # Passo especifico do GitHub (contrato, ticket #80): em job de conteiner o
       # safe.directory que o checkout registra vale so pra HOME temporaria
       # dele; sem registrar de novo, o git do conteiner recusa o workspace
       # por dubious ownership e o cccp nao encontra o repositorio.
@@ -50,8 +50,8 @@ jobs:
           ./tests/test-pratilera.sh
           echo "All essential files, static build and Pratilera F-Droid store validated successfully."
 
-      # Passo so do espelho (contrato, ticket #80): confere o proprio
-      # contrato do espelho a cada run — guarda, imagem GHCR, nenhum
+      # Passo especifico do GitHub (contrato, ticket #80): confere o proprio
+      # contrato da CI a cada run — guarda, imagem GHCR, nenhum
       # segredo, nenhum publish/dispatch fora de casa.
-      - name: "Contract Test (Mirror)"
+      - name: "Contract Test (CI)"
         run: ./tests/test-github-workflow.sh
