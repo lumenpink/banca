@@ -6,6 +6,7 @@
   - (ci) fluxo ci_ready ligado: job publish (bundle site+Worker na release latest + descritor) e job final notify (manifesto pro Gossnab por OIDC, endereço/audiência por variáveis do repo, skip verde sem elas); delivery.toml declara o manifest_url — deploy e curadoria passam a ser do Kombinat (kombinat#77/#78) (ref #131)
 
 ### Fixes
+  - (ci) job notify declara GH_REPO: sem checkout, o gh resolve o repo pelo ambiente — conserta a publicação do manifesto ci_ready na release latest, que morria com "not a git repository" (run 50892588107) (ref #131)
   - (vitrine) rodapé canónico de duas linhas (GOST §9.4) com versão do VERSION e selo NORMA GOST v3.2.0 (closes #106)
   - (vitrine) migrar forge/slug dos verbetes para a Gambi e fail-fast de forja desconhecida no build (closes #82, #83)
   - (ci) delegar deploy do site da Banca ao Kombinat via Generic Packages (`cccp package upload site`) (closes #66)
