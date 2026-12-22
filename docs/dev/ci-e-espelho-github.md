@@ -161,3 +161,24 @@ três, o fluxo acima roda de ponta a ponta sem passo manual.
   é o hash, não a string de `kn --version`, que segue a do
   `VERSION` da main do kombinat. Nova prova ponta a ponta no
   banca#131.
+- 2026-12-21/22: com o streaming no lugar, a delivery chegou à
+  Cloudflare pela primeira vez — e o Worker publicado lançava
+  exceção (HTTP 500, erro 1101) em todas as rotas: o
+  `publish_worker_site` do Kombinat omitia o binding de assets
+  do metadata do PUT, `env.ASSETS` ficava `undefined` e o
+  `worker.js` rebentava em toda rota de asset (diagnóstico no
+  tulipa-infra#277, com a exceção capturada via tail). A Lumen
+  decidiu não restaurar a ponta por fora do fluxo: a vitrine
+  volta por esta delivery ou não volta. Conserto no Kombinat
+  (kombinat#86): o PUT passa a incluir o binding declarado no
+  `wrangler.jsonc` (`{name, type: "assets"}`), com o tratamento
+  de `_headers`/`_redirects` no runtime de assets. `kn` novo
+  reimplantado no servidor (tulipa-infra#279) e conferido pelo
+  SHA-256 do binário (`810f3b64…`) no contêiner e no host.
+  Dois defeitos irmãos achados no mesmo diagnóstico seguem
+  como frentes próprias, fora do fecho do #131: o bookkeeping
+  do despacho (passo final sem `Authorization`, despacho
+  `failed` apesar de delivery com sucesso — kombinat#87) e a
+  curadoria estruturalmente pulada pra sites (a frente
+  `[sites]` nunca seta `published_for_catalog` — kombinat#88).
+  Prova final ponta a ponta no banca#131.
