@@ -672,8 +672,9 @@ def build_index_v1():
     index_v1_path = PRATILERA_DIR / "index-v1.json"
     with open(index_v1_path, "w", encoding="utf-8") as f:
         json.dump(index_v1, f, indent=2, ensure_ascii=False)
-    shutil.copy2(index_v1_path, SITE_DIR / "index-v1.json")
-    print(f"✅ Gerado {index_v1_path} e espelhado em {SITE_DIR / 'index-v1.json'}")
+    # banca#146: sem espelho pra raiz de site/ — o índice canônico vive só
+    # em /pratilera (contrato: docs/dev/indice-raiz-pratilera-146.md).
+    print(f"✅ Gerado {index_v1_path}")
 
     # Remove qualquer index-v2/entry.json residual para garantir conformidade estrita com Index V1
     (PRATILERA_DIR / "entry.json").unlink(missing_ok=True)
@@ -757,8 +758,8 @@ def package_and_sign_jar():
 
     # Verificar assinatura
     subprocess.run(["jarsigner", "-verify", str(jar_path)], check=True)
-    shutil.copy2(jar_path, SITE_DIR / "index-v1.jar")
-    print(f"✅ Assinatura verificada com sucesso em {jar_path} e espelhado em {SITE_DIR / 'index-v1.jar'}")
+    # banca#146: sem espelho pra raiz de site/ — idem generate_index_v1().
+    print(f"✅ Assinatura verificada com sucesso em {jar_path}")
 
 def update_redirects():
     redirects_file = SITE_DIR / "_redirects"

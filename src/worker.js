@@ -34,6 +34,13 @@ export function resolveRoute(urlString) {
     }
   }
 
+  // Índice F-Droid da raiz → canônico /pratilera (banca#146, contrato:
+  // docs/dev/indice-raiz-pratilera-146.md): a raiz não serve cópia do
+  // índice — redireciona pro canônico, como os aliases acima.
+  if (path === "/index-v1.jar" || path === "/index-v1.json") {
+    return { kind: "redirect", location: `${url.origin}/pratilera${path}`, status: 301 };
+  }
+
   if (path.startsWith("/downloads/")) {
     // Redirect seletivo (banca#123, contrato:
     // docs/dev/worker-redirect-seletivo-123.md): só arquivos sob canal
