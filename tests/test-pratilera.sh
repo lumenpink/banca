@@ -927,6 +927,25 @@ else
     FAILURES=$((FAILURES + 1))
 fi
 
+# 34. (banca#146) Raiz sem cópia do índice: o gerador não espelha index-v1.*
+# pra raiz de site/ e os ficheiros da raiz não existem — o índice canônico
+# vive só em /pratilera (contrato: docs/dev/indice-raiz-pratilera-146.md).
+echo -n "-> 34. Verificando ausência do índice na raiz de site/... "
+T34_OK=1
+if grep -q 'SITE_DIR / "index-v1' "$REPO_ROOT/scripts/gerar-pratilera.py"; then
+    echo "❌ FALHOU (gerar-pratilera.py voltou a espelhar index-v1.* pra raiz)"
+    T34_OK=0
+fi
+if [ -e "$SITE_DIR/index-v1.jar" ] || [ -e "$SITE_DIR/index-v1.json" ]; then
+    echo "❌ FALHOU (site/index-v1.jar ou site/index-v1.json presente na raiz)"
+    T34_OK=0
+fi
+if [ $T34_OK -eq 1 ]; then
+    echo "✅ OK (sem espelho pra raiz; índice só em /pratilera)"
+else
+    FAILURES=$((FAILURES + 1))
+fi
+
 echo "================================================================="
 if [ $FAILURES -eq 0 ]; then
     echo "🎉 TODOS OS TESTES DA VITRINE PASSARAM!"

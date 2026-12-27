@@ -44,6 +44,20 @@ test("banca.2lp.in/pratilera/* proxies to bucket /pratilera/* and aliases redire
   assert.deepEqual(resolveRoute("https://banca.2lp.in/"), { kind: "asset" });
 });
 
+test("banca#146: índice F-Droid da raiz redireciona pro canônico /pratilera (301)", () => {
+  assert.deepEqual(resolveRoute("https://banca.2lp.in/index-v1.jar"), {
+    kind: "redirect",
+    location: "https://banca.2lp.in/pratilera/index-v1.jar",
+    status: 301,
+  });
+
+  assert.deepEqual(resolveRoute("https://banca.2lp.in/index-v1.json"), {
+    kind: "redirect",
+    location: "https://banca.2lp.in/pratilera/index-v1.json",
+    status: 301,
+  });
+});
+
 test("banca#123: /downloads/* só redireciona arquivos sob canal; manifestos e vitrine são asset", () => {
   // Arquivos sob canal → redirect 302 para o bucket (os quatro canais)
   for (const channel of ["stable", "nightly", "stable-latest", "nightly-latest"]) {
