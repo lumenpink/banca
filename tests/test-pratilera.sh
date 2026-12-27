@@ -930,6 +930,9 @@ fi
 # 34. (banca#146) Raiz sem cópia do índice: o gerador não espelha index-v1.*
 # pra raiz de site/ e os ficheiros da raiz não existem — o índice canônico
 # vive só em /pratilera (contrato: docs/dev/indice-raiz-pratilera-146.md).
+# Mutação dirigida (ph7, banca#146): repor um copy2 de espelho no
+# gerar-pratilera.py mata esta guarda; restaurar site/index-v1.json
+# idem — 2/2 mortos.
 echo -n "-> 34. Verificando ausência do índice na raiz de site/... "
 T34_OK=1
 if grep -q 'SITE_DIR / "index-v1' "$REPO_ROOT/scripts/gerar-pratilera.py"; then

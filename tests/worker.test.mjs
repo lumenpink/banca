@@ -44,6 +44,8 @@ test("banca.2lp.in/pratilera/* proxies to bucket /pratilera/* and aliases redire
   assert.deepEqual(resolveRoute("https://banca.2lp.in/"), { kind: "asset" });
 });
 
+// Mutação dirigida (ph7, banca#146): remover o bloco de redirect de
+// /index-v1.* em src/worker.js mata este teste (3 pass / 1 fail) — 1/1 morto.
 test("banca#146: índice F-Droid da raiz redireciona pro canônico /pratilera (301)", () => {
   assert.deepEqual(resolveRoute("https://banca.2lp.in/index-v1.jar"), {
     kind: "redirect",
